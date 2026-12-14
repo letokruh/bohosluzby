@@ -78,6 +78,24 @@ describe('applyCorrections', () => {
     expect(shards.c.a.x).toEqual([['2026-12-01', '07:00', 'česky', 0, 'mše sv.', 'roráty']])
   })
 
+  // Christmas pass, 14 Dec 2026: the registry already lists some Christmas Masses as dated rows
+  // ("s koledami"). The notice's Mass name must reach that row, or the Vánoce view (which finds
+  // rows by půlnoční/štědrovečerní/…) misses the Mass; the registry's note stays after it.
+  it('a notice for a dated row the registry already has puts its Mass name first, keeps the registry note, once', () => {
+    const shards = { c: { a: { u: '2026-11-01', p: '', pa: '', c: [], s: [], x: [['2026-12-24', '22:00', 'česky', 0, 'mše sv.', 's koledami'], ['2026-12-25', '9:00', 'česky', 0, 'mše svatá', '']] } } }
+    const fix = [
+      { id: 'a', date: '2026-12-24', add: [['22:00', 'mše sv.', 'vigilie']], source: 'https://x.cz', source_date: 'o' },
+      { id: 'a', date: '2026-12-25', add: [['09:00', 'mše sv.', 'slavnost Narození Páně']], source: 'https://x.cz', source_date: 'o' },
+    ]
+    applyCorrections(shards, fix, '2026-12-14')
+    expect(shards.c.a.x).toEqual([
+      ['2026-12-24', '22:00', 'česky', 0, 'mše sv.', 'vigilie, s koledami'],
+      ['2026-12-25', '9:00', 'česky', 0, 'mše svatá', 'slavnost Narození Páně'],
+    ])
+    applyCorrections(shards, fix, '2026-12-14')
+    expect(shards.c.a.x[0][5]).toBe('vigilie, s koledami') // idempotent
+  })
+
   it('adds a dated one-off and drops a weekly Mass on that date only', () => {
     const shards = { c: { a: entry() } }
     const { applied, missing } = applyCorrections(
