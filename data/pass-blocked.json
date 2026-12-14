@@ -115,6 +115,16 @@
    "site": "http://www.faby.cz",
    "reason": "HTTP 403 'Přístup zakázán' page on the home page and on the INFO download (28 Nov and 1 Dec)",
    "seen": "2026-12-01"
+  },
+  {
+   "site": "https://farnostuh.cz",
+   "reason": "Cloudflare challenge (14 Dec 2026)",
+   "seen": "2026-12-14"
+  },
+  {
+   "site": "http://www.opatstvibrno.cz",
+   "reason": "HTTP 403 'Přístup zakázán' (14 Dec 2026)",
+   "seen": "2026-12-14"
   }
  ]
 }

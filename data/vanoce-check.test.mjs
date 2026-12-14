@@ -53,6 +53,8 @@ describe('checkVanoce', () => {
   })
 
   it('a time is HH:MM; midnight is written 24:00, never 00:00', () => {
+    // 14 Dec 2026: "9:00" passed here and failed the shard test (two-digit hours only)
+    expect(run([rec({ date: '2026-12-25', add: [['9:00', 'mše sv.', 'slavnost Narození Páně']] })]).errors.join('\n')).toMatch(/HH:MM/)
     expect(run([rec({ add: [['0:00', 'mše sv.', 'půlnoční']] })]).errors.join('\n')).toMatch(/24:00/)
     expect(run([rec({ add: [['půlnoc', 'mše sv.', '']] })]).errors.join('\n')).toMatch(/HH:MM/)
   })

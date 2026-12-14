@@ -2,7 +2,7 @@
 
 One page, rewritten (not appended) at every hand-back and before the context runs out.
 Start every package by reading AGENTS.md, docs/ROADMAP.md, this file and the latest hand-back
-in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 29 Nov 2026.
+in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 14 Dec 2026.
 
 ## What the product is now
 - Web: bohosluzby.dravec.org, deployed from main. Data reaches the apps over the air (#114).
@@ -20,8 +20,11 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
 - **Roráty pass done** (22–28 Nov): 46 notice records, every one independently reviewed
   (#111, #119, #128 and the final batch). Hand-back: docs/review/2026-11-28.json. Held sites wait for a
   notice that names the church. 1 Dec: re-check sv. Vít.
-- **Christmas pass 14–23 Dec** (docs/VANOCE-PASS.md): checker, site list and bot-wall list are ready;
-  24:00 shows as midnight on 24 Dec (#121).
+- **Christmas pass 14–23 Dec** (docs/VANOCE-PASS.md). Day 1 (14 Dec): 191 sites read, 248 records /
+  345 rows in 101 churches, 19 towns, every record reviewed (243 pass, 5 fixed, 3 held). Hand-back:
+  docs/review/2026-12-14-vanoce.json. 62 sites not yet published: re-read ~20–22 Dec. A notice now
+  names a Mass the registry already dates (corrections.mjs). 31 Dec / 1 Jan is not in the pass.
+- **Repo moved** to letokruh/bohosluzby (14 Dec); this session's push to it needs Pavol's OK.
 - **Poster** (store-assets/poster/, QR → /app/, #125): ready to print; Pavol may wait for the domain.
 - **Store creative assets**: done through the submit lane (`creative.rb`: Apple's asset library +
   placements; `fastlane ios creative` alone for a later version). Branch `ios-probe` is merged in #130.
@@ -37,6 +40,7 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
   graphics; be bolder in proposals; the půlnoční is "24:00" on 24 Dec; one seasonal pill at a time.
 
 ## Last three packages
+0. **Christmas pass day 1** (14 Dec): see above; ships once the push is allowed.
 1. **Roráty days 2 and 3** (26, 28 Nov): 22 more records, live check at 390 px, hand-back.
 2. **1.6 to review + signature** (24–25 Nov): the tour and submit lanes (#122), the Vánoce pill (#123),
    stained glass and arch mark (#124), the poster (#125), the static page-view fix (#126).
