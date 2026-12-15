@@ -35,7 +35,7 @@ test('a church with a photo shows the image + credit; one without shows none', a
   // help re-opens the intro guide
   await figure.getByRole('button', { name: 'nápověda' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
-  await page.getByRole('button', { name: 'Přeskočit' }).click()
+  await page.getByRole('button', { name: 'Ukázat mše' }).click()
   await shot(page, 'detail-photo-hero', true)
   // back returns to the list
   await figure.getByRole('button', { name: '‹ zpět na seznam' }).click()

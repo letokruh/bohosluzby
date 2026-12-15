@@ -5,6 +5,12 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **The first-run guide is one card, not five:** "Než začnete — Tři věci na úvod": nearest
+  Masses on top, coloured vs grey chip, check with the parish. It says it shows only once and
+  closes with "Ukázat mše". The list/map and liturgical-colour cards are gone (Pavol,
+  15 Dec 2026: too much clicking, and it read like the app itself).
+- **Christmas pass, day 1:** 248 parish notice records (101 churches, 19 towns) for 24–26 Dec;
+  the Vánoce view and `/vanoce/<town>/` pages now cover 74 of 184 towns.
 - **Emauzy lists the Ukrainian Greek-Catholic liturgies:** Sunday 7:45 and 11:00 in the abbey
   church, and sv. Kosma a Damián shows Sunday 9:00 (not 8:00 and 12:00 from 2019), Thursday
   17:00 and Friday 18:00, all from opatstvi-emauzy.cz/bohosluzby/. New standing `week` field:
