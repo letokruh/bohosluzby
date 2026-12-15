@@ -2,7 +2,7 @@
 
 One page, rewritten (not appended) at every hand-back and before the context runs out.
 Start every package by reading AGENTS.md, docs/ROADMAP.md, this file and the latest hand-back
-in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 14 Dec 2026.
+in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 15 Dec 2026.
 
 ## What the product is now
 - Web: bohosluzby.dravec.org, deployed from main. Data reaches the apps over the air (#114).
@@ -24,7 +24,9 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
   345 rows in 101 churches, 19 towns, every record reviewed (243 pass, 5 fixed, 3 held). Hand-back:
   docs/review/2026-12-14-vanoce.json. 62 sites not yet published: re-read ~20–22 Dec. A notice now
   names a Mass the registry already dates (corrections.mjs). 31 Dec / 1 Jan is not in the pass.
-- **Repo moved** to letokruh/bohosluzby (14 Dec); this session's push to it needs Pavol's OK.
+- **Repo moved** to letokruh/bohosluzby (14 Dec). Push works since 15 Dec (Claude GitHub App on the org).
+- **iOS train 1.7.2 is approved/closed**: the 15 Dec beta (run 49628132711) was refused; #166 bumps
+  MARKETING_VERSION to 1.7.3, then Release iOS beta on main again. Build number goes to Pavol.
 - **Poster** (store-assets/poster/, QR → /app/, #125): ready to print; Pavol may wait for the domain.
 - **Store creative assets**: done through the submit lane (`creative.rb`: Apple's asset library +
   placements; `fastlane ios creative` alone for a later version). Branch `ios-probe` is merged in #130.
@@ -40,12 +42,15 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
   graphics; be bolder in proposals; the půlnoční is "24:00" on 24 Dec; one seasonal pill at a time.
 
 ## Last three packages
-0. **Christmas pass day 1** (14 Dec): see above; ships once the push is allowed.
-1. **Roráty days 2 and 3** (26, 28 Nov): 22 more records, live check at 390 px, hand-back.
-2. **1.6 to review + signature** (24–25 Nov): the tour and submit lanes (#122), the Vánoce pill (#123),
+1. **Christmas pass day 1 + one-card intro** (14–15 Dec): #164 merged and live (live check at 390 px:
+   /vanoce/praha/, Vánoce pill on map and list with the clock at 21 Dec). #165: the first-run guide is
+   one card ("Než začnete", 3 points, "Ukáže se jen jednou", one button "Ukázat mše"), Pavol's ask
+   15 Dec (too much clicking, read like the app). TestFlight pending on #166.
+2. **Roráty days 2 and 3** (26, 28 Nov): 22 more records, live check at 390 px, hand-back.
+3. **1.6 to review + signature** (24–25 Nov): the tour and submit lanes (#122), the Vánoce pill (#123),
    stained glass and arch mark (#124), the poster (#125), the static page-view fix (#126).
-3. **Overnight 23–24 Nov**: the re-read of the error sites (#119), the Christmas prep (#120), 24:00 (#121).
 
 ## Next
 - When Apple approves 1.7: Pavol releases it. (1 Dec re-check done: sv. Vít and sv. Mořic in, Bystrc blocked.) Domain move once he buys it.
-- 13 and 15 Dec: read the nomination numbers. 14–23 Dec: the Christmas pass.
+- TestFlight 1.7.3 with the Christmas data and the one-card intro; tell Pavol the build number.
+- ~20–22 Dec: re-read the 62 not-yet sites (docs/VANOCE-PASS.md). 14–23 Dec: the Christmas pass.
