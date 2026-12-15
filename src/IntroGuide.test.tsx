@@ -50,9 +50,9 @@ describe('first-run intro guide', () => {
     expect(dialog()).toBeNull()
   })
 
-  it('skip closes it and sets the flag', () => {
+  it('one click closes it onto the Masses and sets the flag', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Přeskočit' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ukázat mše' }))
     expect(dialog()).toBeNull()
     expect(localStorage.getItem(INTRO_SEEN_KEY)).toBe('1')
   })
@@ -77,18 +77,17 @@ describe('first-run intro guide', () => {
     expect(dialog()).toBeInTheDocument()
   })
 
-  it('the colour card names at least one liturgical season', () => {
+  // Pavol 2026-12-15: one card, says it is a one-time tip, no paging.
+  it('is a single card that says it shows once, with no paging', () => {
     render(<App />)
-    // page to the "Barva podle dne" card (now card 4/5: find-mass, chip, list/map, colour)
-    fireEvent.click(screen.getByRole('button', { name: 'Další' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Další' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Další' }))
-    expect(within(dialog()!).getByText(/mezidobí/)).toBeInTheDocument()
+    const d = dialog()!
+    expect(within(d).getByText(/jen jednou/)).toBeInTheDocument()
+    expect(within(d).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(d).queryByRole('button', { name: 'Další' })).toBeNull()
   })
 
-  it('a card explains the coloured-vs-grey map chip', () => {
+  it('explains the coloured-vs-grey map chip', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Další' })) // card 2: the chip
-    expect(within(dialog()!).getByText(/vyhovuje vašemu výběru/i)).toBeInTheDocument()
+    expect(within(dialog()!).getByText(/podle vašeho výběru/i)).toBeInTheDocument()
   })
 })

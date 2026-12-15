@@ -232,28 +232,16 @@ export const cs = {
   map_otherday_show: 'zobrazit bohoslužby v jiný den',
   detail_parish_web: 'Web farnosti',
 
-  // ---- first-run intro guide ----
-  intro_rubric: 'vítejte',
-  intro_rubric_more: 'průvodce',
-  intro_skip: 'Přeskočit',
-  intro_next: 'Další',
-  intro_done: 'Zavřít',
+  // ---- first-run intro guide (one card, shown once) ----
+  intro_rubric: 'než začnete',
+  intro_close: 'Ukázat mše',
   intro_dismiss_aria: 'Zavřít průvodce',
   intro_help: 'nápověda',
-  intro_card1_title: 'Najdi mši poblíž',
-  intro_card1_body:
-    'Aplikace se otevře na bohoslužbách ve vašem okolí. Seznam řadí nejbližší časy nahoru; na mapě je samotný čas mše značkou.',
-  intro_chip_title: 'Barevný nebo šedý štítek',
-  intro_chip_body:
-    'Barevný štítek s časem je mše, která vyhovuje vašemu výběru (den, čas, filtry) — ještě ji stihnete. Šedý štítek se zkratkou dne (např. „út 15:00“) je vyhovující mše v jiný den.',
-  intro_card2_title: 'Seznam a mapa',
-  intro_card2_body: 'Mezi seznamem a mapou přepínáte přepínačem nahoře.',
-  intro_card3_title: 'Barva podle dne',
-  intro_card3_body:
-    'Aplikace nosí liturgickou barvu dne: zelenou v mezidobí, bílou a zlatou o svátcích a ve velikonoční době, fialovou v adventu a postu, červenou o svátcích mučedníků a na Květnou neděli.',
-  intro_card4_title: 'Ověř ve farnosti',
-  intro_card4_body:
-    'Časy pocházejí z rejstříku ČBK. Před cestou si je ověřte na webu farnosti.',
+  intro_title: 'Tři věci na úvod',
+  intro_point_near: 'Nejbližší mše jsou v seznamu nahoře, na mapě je značkou čas.',
+  intro_point_chip: 'Barevný štítek je mše podle vašeho výběru, šedý (např. „út 15:00“) je v jiný den.',
+  intro_point_verify: 'Časy jsou z rejstříku ČBK. Před cestou je ověřte u farnosti.',
+  intro_once: 'Ukáže se jen jednou. Znovu ho najdete pod ? nápověda.',
 } as const
 
 export type Key = keyof typeof cs
@@ -464,27 +452,15 @@ export const en: Record<Key, string> = {
   map_otherday_show: 'show services on another day',
   detail_parish_web: 'Parish website',
 
-  intro_rubric: 'welcome',
-  intro_rubric_more: 'guide',
-  intro_skip: 'Skip',
-  intro_next: 'Next',
-  intro_done: 'Close',
+  intro_rubric: 'before you start',
+  intro_close: 'Show Masses',
   intro_dismiss_aria: 'Close the guide',
   intro_help: 'help',
-  intro_card1_title: 'Find a Mass nearby',
-  intro_card1_body:
-    'The app opens to services near you. The list shows the soonest first; on the map, the Mass time itself is the marker.',
-  intro_chip_title: 'Coloured or grey chip',
-  intro_chip_body:
-    'A coloured time chip is a Mass that matches your choice (day, time, filters) — you can still make it. A grey chip with a weekday (e.g. “Tue 15:00”) is a matching Mass on another day.',
-  intro_card2_title: 'List and map',
-  intro_card2_body: 'Switch between the list and the map with the toggle at the top.',
-  intro_card3_title: 'Colour of the day',
-  intro_card3_body:
-    "The app wears the Church's colour of the day: green in Ordinary Time, white and gold on feasts and in Eastertide, violet in Advent and Lent, red for martyrs and on Palm Sunday.",
-  intro_card4_title: 'Verify at the parish',
-  intro_card4_body:
-    'Times come from the ČBK registry. Verify them on the parish website before you go.',
+  intro_title: 'Three things first',
+  intro_point_near: 'The soonest Masses are at the top of the list; on the map, the time is the marker.',
+  intro_point_chip: 'A coloured chip is a Mass that matches your choice; a grey one (e.g. “Tue 15:00”) is on another day.',
+  intro_point_verify: 'Times come from the ČBK registry. Check with the parish before you go.',
+  intro_once: 'Shown only once. Find it again under ? help.',
 }
 
 export function t(k: Key): string {

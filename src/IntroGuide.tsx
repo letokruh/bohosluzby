@@ -1,18 +1,16 @@
-// First-run walkthrough — a short, skippable, shown-once guide, re-openable
-// later from the footer. Reverent missal styling (hairlines, rubric red,
+// First-run guide: one card, shown once, re-openable from "? nápověda".
+// Pavol 2026-12-15: the five-card tour was too much clicking and read like the
+// app itself; one card says it is a one-time tip and closes onto the Masses. Reverent missal styling (hairlines, rubric red,
 // Fraunces title, no shadows, no emoji — docs/DESIGN-BRIEF.md). Plain React, no
 // tour library. Trigger + the introSeen flag live in App; this is just the view.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { t, type Key } from './i18n'
 
-// card order: find-mass → what the coloured-vs-grey chip means (the app-specific
-// bit users miss) → list/map → liturgical colour of the day → verify at parish
-const CARDS = ['intro_card1', 'intro_chip', 'intro_card2', 'intro_card3', 'intro_card4'] as const
+// nearest-first → the coloured-vs-grey chip (the app-specific bit users miss) → verify
+const POINTS: Key[] = ['intro_point_near', 'intro_point_chip', 'intro_point_verify']
 
 export function IntroGuide({ onClose }: { onClose: () => void }) {
-  const [i, setI] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
-  const last = i === CARDS.length - 1
   // Keep a stable ref so the focus-trap effect doesn't re-run on every App render.
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
@@ -52,7 +50,6 @@ export function IntroGuide({ onClose }: { onClose: () => void }) {
     }
   }, []) // onClose via ref — no re-run on App re-render
 
-  const key = CARDS[i]
   const linkCls = 'underline decoration-hairline underline-offset-2 hover:text-ink'
 
   return (
@@ -71,28 +68,22 @@ export function IntroGuide({ onClose }: { onClose: () => void }) {
         tabIndex={-1}
         className="fixed top-1/2 left-1/2 z-[1300] w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 border border-hairline bg-paper px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
       >
-        <div className="flex items-baseline justify-between gap-4">
-          {/* "vítejte" only on the first card; a neutral "průvodce" after, so the
-              eyebrow doesn't keep saying WELCOME on card 3 of 4 */}
-          <p className="rubric">{i === 0 ? t('intro_rubric') : t('intro_rubric_more')}</p>
-          <button type="button" className={`rubric -my-3 inline-block py-3 ${linkCls}`} onClick={onClose}>
-            {t('intro_skip')}
-          </button>
-        </div>
+        <p className="rubric">{t('intro_rubric')}</p>
         <h2 id="intro-title" className="font-display mt-3 text-xl leading-tight font-bold">
-          {t(`${key}_title` as Key)}
+          {t('intro_title')}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-faded">{t(`${key}_body` as Key)}</p>
-        <div className="mt-5 flex items-center justify-between border-t border-hairline pt-3">
-          <p className="text-xs tabular-nums text-ink-faded">
-            {i + 1} / {CARDS.length}
-          </p>
-          <button
-            type="button"
-            className={`rubric -my-3 inline-block py-3 ${linkCls}`}
-            onClick={() => (last ? onClose() : setI(i + 1))}
-          >
-            {last ? t('intro_done') : t('intro_next')}
+        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-ink-faded">
+          {POINTS.map((k, n) => (
+            <li key={k} className="flex gap-3">
+              <span className="rubric tabular-nums">{n + 1}</span>
+              <span>{t(k)}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-5 flex items-center justify-between gap-4 border-t border-hairline pt-3">
+          <p className="text-xs text-ink-faded">{t('intro_once')}</p>
+          <button type="button" className={`rubric -my-3 inline-block shrink-0 py-3 ${linkCls}`} onClick={onClose}>
+            {t('intro_close')}
           </button>
         </div>
       </div>
