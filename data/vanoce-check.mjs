@@ -49,11 +49,11 @@ export function checkVanoce({ records, shards, names, today }) {
     let ok = true
     for (const [time] of r.add ?? []) {
       const min = toMin(time ?? '')
-      if (min < 0 || min > 24 * 60) {
-        errors.push(`${who}: time "${time}" must be HH:MM`)
-        ok = false
-      } else if (min === 0) {
+      if (min === 0) {
         errors.push(`${who}: midnight is written 24:00 on 24 Dec, never 00:00`)
+        ok = false
+      } else if (min < 0 || min > 24 * 60 || !/^\d\d:\d\d$/.test(time ?? '')) {
+        errors.push(`${who}: time "${time}" must be HH:MM`)
         ok = false
       } else if (!namesMass(r.add.find((a) => a[0] === time)?.[2])) {
         errors.push(`${who}: the note (third field of add) names the Mass: ${VANOCE_WORDS.join(', ')}`)

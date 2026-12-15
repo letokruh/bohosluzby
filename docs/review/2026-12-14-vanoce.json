@@ -1,0 +1,320 @@
+{
+ "date": "2026-12-14",
+ "what": "Christmas pass, day 1 (orchestrator package 14 Dec): 191 parish sites in the 30 largest towns read for 24 Dec from 15:00, 25 and 26 Dec 2026",
+ "sites": {
+  "ok": 66,
+  "not-yet": 62,
+  "held": 12,
+  "error": 49,
+  "blocked": 2
+ },
+ "records": 248,
+ "rows": 345,
+ "churches": 101,
+ "towns": {
+  "praha": 86,
+  "brno": 20,
+  "ostrava": 33,
+  "opava": 13,
+  "znojmo": 7,
+  "pardubice": 12,
+  "karlovy-vary": 4,
+  "fulnek": 9,
+  "frydek-mistek": 6,
+  "klatovy": 4,
+  "kutna-hora": 4,
+  "uherske-hradiste": 3,
+  "olomouc": 3,
+  "plzen": 11,
+  "odry": 1,
+  "bohumin": 6,
+  "strakonice": 6,
+  "hradec-kralove": 6,
+  "kladno": 14
+ },
+ "review": {
+  "verdicts": {
+   "PASS": 243,
+   "FIX": 5,
+   "HOLD": 3
+  },
+  "fix_or_hold": [
+   {
+    "id": "100099",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Source says \"23:59–1:00 Půlnoční mše svatá\"; the pass records midnight as 24:00 on the 24th. Time changed 23:59 -> 24:00, rest verified.",
+    "fixed": {
+     "id": "100099",
+     "church": "farní kostel sv. Prokopa, Praha-Braník",
+     "town": "praha",
+     "date": "2026-12-24",
+     "add": [
+      [
+       "16:00",
+       "mše sv.",
+       "štědrovečerní, pro rodiny s dětmi"
+      ],
+      [
+       "24:00",
+       "mše sv.",
+       "půlnoční"
+      ]
+     ],
+     "source": "https://www.farnostbranik.cz/program-na-advent-a-vanocni-svatky/",
+     "source_date": "Program na Advent a Vánoční svátky (2026)",
+     "quote": "16:00–17:00 Odpolední mše svatá pro rodiny s dětmi; 23:59–1:00 Půlnoční mše svatá",
+     "checked": "2026-12-14"
+    }
+   },
+   {
+    "id": "60002928629480",
+    "date": "2026-12-25",
+    "verdict": "HOLD",
+    "reason": "2026 poster lists \"11:00 hodin – kostel sv. Petra a Pavla, Litice\" under Slavnost Narození Páně but does not say mše sv. The same poster marks Štědrý den services as \"bohoslužba slova\" (only Dolní Lukavice \"mše sv.\"), and four places have services at 10:30/11:00 the same morning, so a word service cannot be ruled out."
+   },
+   {
+    "id": "6000637512839",
+    "date": "2026-12-26",
+    "verdict": "HOLD",
+    "reason": "2026 poster lists \"11:00 hodin – kaple sv. Anny, Lhota\" under Svátek sv. Štěpána but does not say mše sv.; the same poster uses bohoslužby slova (Štědrý den section), so it is not confirmed as a Mass."
+   },
+   {
+    "id": "60001931991337",
+    "date": "2026-12-24",
+    "verdict": "HOLD",
+    "reason": "December 2026 PDF says \"Štědrý den, Vigilie Narození Páně – Rybáře v 16:00, Březová 16:00\" without \"mše sv.\" (every other day says mše sv.), and Rybáře and Březová are both at 16:00, so one of them is likely not a Mass. Not confirmed as a Mass."
+   },
+   {
+    "id": "50001832461480",
+    "date": "2026-12-26",
+    "verdict": "FIX",
+    "reason": "The 2026 image has Podvihov 26. 12. at 8:00, 'mše svatá', but the row reads 'sobota – texty ze slavnosti Narození Páně'. It does not name sv. Štěpán, so the Mass is the Nativity, not the feast of St Stephen. The note is changed to name 'slavnost Narození Páně'. Time and church are correct.",
+    "fixed": {
+     "id": "50001832461480",
+     "church": "kaple sv. Víta",
+     "town": "opava",
+     "date": "2026-12-26",
+     "add": [
+      [
+       "08:00",
+       "mše sv.",
+       "slavnost Narození Páně, texty ze slavnosti (26. 12.)"
+      ]
+     ],
+     "source": "https://farnost.pustapolom.cz/wp-content/uploads/2026/12/VANOCNI-BOHOSLUZBY-2026-komprimovane.jpg",
+     "source_date": "Vánoční bohoslužby 2026 – Pustá Polom, Kyjovice, Hlubočec, Podvihov, Budišovice",
+     "quote": "26. 12. sobota – texty ze slavnosti Narození Páně | Podvihov | 8:00 | mše svatá",
+     "checked": "2026-12-14"
+    }
+   },
+   {
+    "id": "5000261589548",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "22:00 is listed only as 'Vigilie Slavnosti Narození Páně', not as a Mass, while the same page says 'Mše svatá' / 'Půlnoční mše sv.' for every Mass. Removed 22:00; 15:00 Mše svatá stays.",
+    "fixed": {
+     "id": "5000261589548",
+     "church": "farní kostel sv. Jana Nepomuckého",
+     "town": "ostrava",
+     "date": "2026-12-24",
+     "add": [
+      [
+       "15:00",
+       "mše sv.",
+       "štědrovečerní, s otvíráním Betléma"
+      ]
+     ],
+     "source": "https://www.farnost-starabela.cz/vanocni-porad-bohosluzeb-2026/",
+     "source_date": "Vánoční pořad bohoslužeb 2026",
+     "quote": "Štědrý den čtvrtek 24. 12. 2026 Stará Bělá ... 15.00 hod. Mše svatá s otvíráním Betléma",
+     "checked": "2026-12-14"
+    }
+   },
+   {
+    "id": "50001759715869",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Source labels 20.30 only „v noci“ (Mass in the night), not půlnoční; a 20:30 Mass is not at midnight, so by the pass rule the note is štědrovečerní. Time, date, church and quote are correct.",
+    "fixed": {
+     "id": "50001759715869",
+     "church": "kaple sv. Petra a Pavla",
+     "town": "ostrava",
+     "date": "2026-12-24",
+     "add": [
+      [
+       "20:30",
+       "mše sv.",
+       "štědrovečerní"
+      ]
+     ],
+     "source": "https://www.farnost-silherovice.cz/media/posts/2/responsive/Vanoce-2026-SIL-bohosluzby-1-md.jpg",
+     "source_date": "Vánoční bohoslužby 2026/2027 farnosti Šilheřovice (obrázek na stránce Farní oznámení)",
+     "quote": "Čtvrtek 24. 12. 2026 ANTOŠOVICE 20.30 „v noci“",
+     "checked": "2026-12-14"
+    }
+   },
+   {
+    "id": "6000706443357",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Source lists 22:00 as plain \"mše svatá\" at sv. Jiří Doubravka, never půlnoční; note changed to štědrovečerní. Time, date and quote are correct.",
+    "fixed": {
+     "id": "6000706443357",
+     "church": "filiální kostel sv. Jiří Plzeň-Doubravka",
+     "town": "plzen",
+     "date": "2026-12-24",
+     "add": [
+      [
+       "22:00",
+       "mše sv.",
+       "štědrovečerní"
+      ]
+     ],
+     "source": "https://farnost.sdbplzen.cz/aktuality/vanoce-2026",
+     "source_date": "Vánoce 2026, publikováno 9. 12. 2026",
+     "quote": "24.12.2026 Vigilie Narození Páně … 22:00 | mše svatá | sv. Jiří Doubravka",
+     "checked": "2026-12-14"
+    }
+   }
+  ]
+ },
+ "own_edits": [
+  "Kyje 1000141 26 Dec 18:00 dropped: the source calls it the Holy Family vigil Mass, not St Stephen"
+ ],
+ "blocked": [
+  "http://farnostuh.cz",
+  "http://www.opatstvibrno.cz"
+ ],
+ "not_yet": [
+  "http://www.farnostsalvator.cz",
+  "https://farnostkosire.webnode.cz",
+  "http://farnostprosek.cz",
+  "http://farnostzebetinkohoutovice.cz",
+  "http://www.kapucini.cz",
+  "http://www.farnosthermanice.cz",
+  "http://www.farnosttrebovice.cz",
+  "http://svatymichal.cz",
+  "http://hodolany-farnost.cz",
+  "http://povyseni.dpv.cz",
+  "http://stipa.cz",
+  "http://www.augustiniani.cz",
+  "http://www.norbertstresovice.cz",
+  "http://www.farnostbohnice.cz",
+  "https://opatstvi-emauzy.cz/bohosluzby/",
+  "http://www.farnost-komarov.cz",
+  "http://katedralaolomouc.cz",
+  "http://svatykopecek.cz",
+  "http://farnostzlamanka.cz",
+  "http://falukov.cz",
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://www.svatyjindrich.cz",
+  "http://praha.op.cz",
+  "http://www.farnost-brevnov.cz",
+  "http://www.michlehabrovka.cz",
+  "http://uhrineveska.farnost.cz",
+  "http://www.trs-farnosti.cz",
+  "http://vkholomouc.cz",
+  "http://fma.cz/pcs",
+  "http://plzen.op.cz",
+  "http://www.farnostopava.cz",
+  "https://pouchov.farnost.cz",
+  "http://petrpavel.dpv.cz",
+  "http://farnostprerov.cz",
+  "http://www.farnostrozdelov.cz",
+  "http://www.sedlec.info",
+  "http://www.farnost-kv.cz",
+  "http://frantiskani.uh.cz",
+  "http://www.pms.ofm.cz",
+  "http://farnoststrahov.cz",
+  "http://farnost-husovice.cz",
+  "http://brno.minorite.cz",
+  "http://www.zabrdovice.cz",
+  "https://rkf-ostrava-michalkovice.webnode.cz/",
+  "http://farnost-hnevotin.webnode.cz",
+  "http://farnost-krpole.cz",
+  "http://ujezuitu.cz",
+  "http://www.farnost-usti.cz/",
+  "http://farnosttroubky.cz",
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://rochlice.cz",
+  "https://www.farnostprahapodoli.cz",
+  "http://www.katedrala-petrov.cz",
+  "http://farnostlisen.cz",
+  "http://svatymichalbrno.cz",
+  "http://www.farnostliskovec.cz",
+  "https://klasternihradisko.cz",
+  "https://opava.minorite.cz/",
+  "http://www.fatym.com",
+  "http://www.farnostplanice.cz",
+  "http://www.farnost-litomerice.cz",
+  "http://www.farnostruprechtice.cz"
+ ],
+ "held": [
+  {
+   "site": "https://farnostnebusice.cz",
+   "town": "praha",
+   "note": "Programme found but names Nebušice and Horoměřice, while the site's only listed church is sv. Jana Nepomuckého, Praha-Dejvice: 'ČT 24.12. Štědrý den 16:00 Nebušice 24:00 Horoměřice; PÁ 25.12. 9:30 Nebušice 11:00 (E) Nebušice'. Nothing for Dejvice."
+  },
+  {
+   "site": "http://www.ctyrak.cz",
+   "town": "ceske-budejovice",
+   "note": "First request 503 (upstream timeout); retry opened normally. Home: 'Mše svaté na Štědrý den 24. 12. 2026 budou v 16 hodin (pro rodiny s dětmi) a ve 22 hodin.' No church named (list has sv. Vojtěcha plus two senior homes). Nothing for 25–26 Dec. Ohlášky have no programme."
+  },
+  {
+   "site": "http://www.rkf-starybohumin.cz/page.php?id=2",
+   "town": "bohumin",
+   "note": "Ohlášky prosinec 2026 list the Masses with no church named (4 churches): 'Čt. 24 12 Štědrý den … Č 24:00 Za farníky'; 'Pá. 25 12 … P 7:30 … Č 10:30'; 'So. 26 12 … P 7.30 … Č 10:30' (P/Č = Polish/Czech)."
+  },
+  {
+   "site": "http://www.farnost-mkrumlov.cz",
+   "town": "moravsky-krumlov",
+   "note": "Scanned PDF 'Bohoslužby o vánočních svátcích 2026 – 2027' (subtitle misdated 'od 24. 12. 2025 do 6. 1. 2026'). Names the town, not the church (5 churches): 'Moravský Krumlov: 24.12.: … 23:00 půlnoční mše sv.; 25.12.: 9:00 mše sv.; 26.12.: 9:00 mše sv.'; 'Rakšice: 26.12.: 11:00 mše sv.' Not recorded."
+  },
+  {
+   "site": "http://www.farnost-karlin.cz",
+   "town": "praha",
+   "note": "'Mše o Vánocích 2026' names no church (two in list): 'čtvrtek 24.12. Štědrý den 16:00 24:00 vigílie půlnoční; pátek 25.12. Hod Boží Vánoční 9:30 18:30; sobota 26.12. Sv. Štěpán 9.30'. Almost certainly the parish church sv. Cyrila a Metoděje (1000131), but the page doesn't say."
+  },
+  {
+   "site": "http://www.modranskafarnost.cz",
+   "town": "praha",
+   "note": "Two churches (Modřany, kaple Hodkovičky); the table names no church: 'Čtvrtek 24.12. ... 16.00 (bohoslužba slova) 22.00 vánoční vigilie | Pátek 25.12. 8.00 9.30 18.00 | 26.12. 9.30'."
+  },
+  {
+   "site": "http://farni-musle.cz",
+   "town": "prerov",
+   "note": "The poster 'Vánoční mše svaté' uses abbreviations it never spells out. Row 'P/S': '24.12 S17:00, 25.12 P10:30'. P is very likely Penčice (sv. Petra a Pavla), but held because the poster doesn't say so."
+  },
+  {
+   "site": "http://www.farnost-spalov.cz",
+   "town": "fulnek",
+   "note": "The pořad bohoslužeb (13. 12. 2026 – 3. 1. 2027) names villages, not churches: 'Vigilie slavnosti Narození Páně 16:00 Vlkovice'; 'Slavnost sv. Štěpána ... 10:00 Vlkovice'. Vlkovice has one church in the registry (sv. Mikuláše), and the site header pairs Vlkovice with sv. Mikuláše. Recordable if plac"
+  },
+  {
+   "site": "http://www.farnostodry.cz",
+   "town": "odry",
+   "note": "The article 'Vánoční bohoslužby 2026' (8. 12. 2026) has only a decorative image. The times appear only in the page's meta description, by village and with typos: '24.12. 15:00 Odrý, 16:30 Mankovice, 22:00 Odrý; 25.12. 8:00 Mankovice + Pohoř, 9:30 Odrý + Velesí ...; 26.12. ... 9:30 Odrý + Velesí, 11:"
+  },
+  {
+   "site": "http://www.svaty-stepan.cz",
+   "town": "litomerice",
+   "note": "The cathedral is closed for renovation from 16. 11. 2026, so the 2026 programme has no Mass there. Christmas Masses are in kostel Všech svatých (24.12. 16:00, 21:30, 24:00; 25.12. 9:00, 18:00; 26.12. 10:00) and kostel sv. Vojtěcha (25.12. 10:00; 26.12. 18:00). Neither church is in this site's list. "
+  },
+  {
+   "site": "https://www.rkfliboc.cz",
+   "town": "praha",
+   "note": "Calendar event 'Půlnoční mše svatá - Dominik', 'Od čtvrtek, 24. prosinec 2026 - 23:00'. No location in the event; 'Dominik' may be a place or a celebrant, so not recorded although the parish has one church. Also 24 Dec 15:30 'Vítání Ježíška' (not a Mass). The 3rd Advent PDF link returns an HTML page"
+  },
+  {
+   "site": "http://www.rkfhostalkovice.cz",
+   "town": "ostrava",
+   "note": "Only source is the farní plátek of 1 Nov 2026: 'Na Hod Boží vánoční letos připadá vigilijní mše svatá v 16.00.' No church named (parish has church + kaple sv. Urbana) and the day is unclear (24 or 25 Dec)."
+  }
+ ],
+ "known_bot_walls_skipped": "data/pass-blocked.json (23 sites)",
+ "next": [
+  "~20-22 Dec: re-read the not-yet sites (4th Sunday of Advent bulletins, 20 Dec)",
+  "31 Dec / 1 Jan is outside the pages and the Vánoce view (24-26 Dec); a New Year view would be a separate change"
+ ]
+}
