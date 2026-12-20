@@ -96,6 +96,17 @@ describe('applyCorrections', () => {
     expect(shards.c.a.x[0][5]).toBe('vigilie, s koledami') // idempotent
   })
 
+  // Christmas pass day 2 (20 Dec 2026): Olomouc sv. Michal has a weekly Saturday 9:00 AND a
+  // dated "Vánoce" row on 26 Dec at 9:00. The notice matched the weekly row first, so the dated
+  // row (the one the app shows on that day) kept "Vánoce" alone and the Vánoce view missed it.
+  it('a dated row at that time wins over a weekly row: the Mass name goes onto the dated row', () => {
+    const shards = { c: { a: { u: '2026-11-01', p: '', pa: '', c: [], s: [['67', '09:00', '', 0, '', '']], x: [['2026-12-26', '09:00', '', 0, '', 'Vánoce']] } } }
+    const fix = [{ id: 'a', date: '2026-12-26', add: [['09:00', 'mše sv.', 'svátek sv. Štěpána']], source: 'https://x.cz', source_date: 'o' }]
+    const { confirmed } = applyCorrections(shards, fix, '2026-12-20')
+    expect(shards.c.a.x).toEqual([['2026-12-26', '09:00', '', 0, '', 'svátek sv. Štěpána, Vánoce']])
+    expect(confirmed).toEqual([])
+  })
+
   it('adds a dated one-off and drops a weekly Mass on that date only', () => {
     const shards = { c: { a: entry() } }
     const { applied, missing } = applyCorrections(

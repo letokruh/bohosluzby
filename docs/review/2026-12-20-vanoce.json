@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-20",
+ "what": "Christmas pass, day 2 (orchestrator package 20 Dec): re-read of the 62 parish sites that had not published on 14 Dec, after the 4th Sunday of Advent bulletins",
+ "sites": {
+  "ok": 25,
+  "held": 4,
+  "not-yet": 28,
+  "error": 5
+ },
+ "records": 88,
+ "rows": 121,
+ "churches": 34,
+ "towns": {
+  "brno": 33,
+  "liberec": 8,
+  "olomouc": 14,
+  "opava": 11,
+  "praha": 30,
+  "hradec-kralove": 6,
+  "kladno": 2,
+  "prostejov": 13,
+  "ostrava": 2,
+  "prerov": 2
+ },
+ "review": {
+  "verdicts": {
+   "PASS": 83,
+   "FIX": 5,
+   "HOLD": 3
+  },
+  "fix_or_hold": [
+   {
+    "id": "70003317187611",
+    "date": "2026-12-25",
+    "verdict": "FIX",
+    "reason": "Oznámení for the week after 4. neděle adventní (Čt 24. 12. = Thursday, 'L. P. 2026', Sarkander 450th anniversary 20 Dec 2026); times verified in the Mass table (sv. Michal / sv. Kateřina). Data correct, but the quote is not verbatim: the slashes ('Sv. Michala / sv. Kateřina 09.00 / 11.00') are not in the source; replaced with the table text as it reads on the page."
+   },
+   {
+    "id": "7000188176879",
+    "date": "2026-12-25",
+    "verdict": "FIX",
+    "reason": "Oznámení for the week after 4. neděle adventní (Čt 24. 12. = Thursday, 'L. P. 2026', Sarkander 450th anniversary 20 Dec 2026); times verified in the Mass table (sv. Michal / sv. Kateřina). Data correct, but the quote is not verbatim: the slashes ('Sv. Michala / sv. Kateřina 09.00 / 11.00') are not in the source; replaced with the table text as it reads on the page."
+   },
+   {
+    "id": "70003317187611",
+    "date": "2026-12-26",
+    "verdict": "FIX",
+    "reason": "Oznámení for the week after 4. neděle adventní (Čt 24. 12. = Thursday, 'L. P. 2026', Sarkander 450th anniversary 20 Dec 2026); times verified in the Mass table (sv. Michal / sv. Kateřina). Data correct, but the quote is not verbatim: the slashes ('Sv. Michala / sv. Kateřina 09.00 / 11.00') are not in the source; replaced with the table text as it reads on the page."
+   },
+   {
+    "id": "7000188176879",
+    "date": "2026-12-26",
+    "verdict": "FIX",
+    "reason": "Oznámení for the week after 4. neděle adventní (Čt 24. 12. = Thursday, 'L. P. 2026', Sarkander 450th anniversary 20 Dec 2026); times verified in the Mass table (sv. Michal / sv. Kateřina). Data correct, but the quote is not verbatim: the slashes ('Sv. Michala / sv. Kateřina 09.00 / 11.00') are not in the source; replaced with the table text as it reads on the page."
+   },
+   {
+    "id": "8000353103581",
+    "church": "kostel farní Nejsvětějšího Srdce Páně",
+    "date": "2026-12-24",
+    "verdict": "HOLD",
+    "reason": "Times and quote match the page (15. 12. 2026), but the page names no church and the parish is not single-church: the registry lists kostel filiální Neposkvrněného početí P. Marie, Soběšice (80002420699120) under farnost-husovice.cz, and the parish /bohosluzby/ page lists regular Masses at the Klarisky convent in Soběšice too. Per the source rule (\"several churches\" → held)."
+   },
+   {
+    "id": "8000353103581",
+    "church": "kostel farní Nejsvětějšího Srdce Páně",
+    "date": "2026-12-25",
+    "verdict": "HOLD",
+    "reason": "Times and quote match the page (15. 12. 2026), but the page names no church and the parish is not single-church: the registry lists kostel filiální Neposkvrněného početí P. Marie, Soběšice (80002420699120) under farnost-husovice.cz, and the parish /bohosluzby/ page lists regular Masses at the Klarisky convent in Soběšice too. Per the source rule (\"several churches\" → held)."
+   },
+   {
+    "id": "8000353103581",
+    "church": "kostel farní Nejsvětějšího Srdce Páně",
+    "date": "2026-12-26",
+    "verdict": "HOLD",
+    "reason": "Times and quote match the page (15. 12. 2026), but the page names no church and the parish is not single-church: the registry lists kostel filiální Neposkvrněného početí P. Marie, Soběšice (80002420699120) under farnost-husovice.cz, and the parish /bohosluzby/ page lists regular Masses at the Klarisky convent in Soběšice too. Per the source rule (\"several churches\" → held)."
+   },
+   {
+    "id": "8000366182975",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Source (farnost-krpole.cz, pořad 19.12.2026–3.1.2027, parish's only church) confirms 15:00 and 22:00 on 24 Dec, but gives only intentions: nothing says the 15:00 is 'pro děti' and the 22:00 is not called 'půlnoční'. Notes changed to plain 'štědrovečerní' for both (22:00 could be relabelled 'půlnoční' only on a source that says so)."
+   }
+  ]
+ },
+ "held": [
+  {
+   "site": "http://farnostlisen.cz",
+   "town": "Brno",
+   "note": "Notices 20. 12. 2026 on home page give 24 Dec 22:00 'půlnoční', 25 Dec 7:00/10:00/11:15, 26 Dec 7:00/10:00, but name no church (\"náš kostel\") in a 3-church parish (sv. Jiljí, sv. Kříž Slatina, kaple PM Pomocnice). Most likely sv. Jiljí; held per rule. intence.php is a JS calendar, nothing readable."
+  },
+  {
+   "site": "http://plzen.op.cz",
+   "town": "Plzeň",
+   "note": "Schedule page (2026, čt 24. 12.) lists 24 Dec 16:30 + 23:59 (→24:00), 25 Dec 7:30/9:00/18:00, 26 Dec 9:00/18:00, but never names the church; the parish has 4 worship places (church + 3 care homes). Held. Latest ohlášky PDF is 13. 12. (no Christmas times)."
+  },
+  {
+   "site": "http://praha.op.cz",
+   "town": "Praha",
+   "note": "Ohlášky 20. 12. 2026 (Google Doc linked from home page): 24 Dec 16:30 French, 24:00 Czech; 25 Dec 7:00 Latin, 9:00, 12:00 Polish, 18:30; 26 Dec 12:00 Polish, 18:30. No church named, 2-church parish (sv. Jiljí, sv. Bartoloměj); almost certainly sv. Jiljí. Held."
+  },
+  {
+   "site": "http://farnostprerov.cz",
+   "town": "prerov",
+   "note": "PB 20.–27. XII. 2026 names places, not churches. Recorded only Šířava (single church, registry name contains 'Šířava'): 25.12 7:30, 26.12 7:30 — 2 records. HELD: 'Přerov' (24.12 22:00; 25.12 9:00; 26.12 9:00) and 'Předmostí' (24.12 21:00; 25.12 9:00; 26.12 9:00) — several group churches/chapels in each, no church named. Prosenice/Stará Ves/Horní Moštěnice/Beňov not in group."
+  }
+ ],
+ "error": [
+  {
+   "site": "http://www.farnost-brevnov.cz",
+   "town": "Praha",
+   "note": "curl (35) connection reset by peer (TLS) on two tries; not retried further."
+  },
+  {
+   "site": "http://frantiskani.uh.cz",
+   "town": "Uherské Hradiště",
+   "note": "curl (35) connection reset by peer (TLS) on two tries."
+  },
+  {
+   "site": "http://stipa.cz",
+   "town": "Zlín",
+   "note": "curl (35) connection reset by peer (TLS) on two tries."
+  },
+  {
+   "site": "http://www.sedlec.info",
+   "town": "kutna-hora",
+   "note": "HTTP redirects to HTTPS; HTTPS connection reset by peer on every try (www and bare). Not a bot wall."
+  },
+  {
+   "site": "http://svatykopecek.cz",
+   "town": "olomouc",
+   "note": "503 'upstream connect error' on first try, connection reset on retry. Not a bot wall; site down."
+  }
+ ],
+ "blocked": [],
+ "not_yet": [
+  "http://ujezuitu.cz",
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://farnostzlamanka.cz",
+  "http://hodolany-farnost.cz",
+  "http://www.farnosttrebovice.cz",
+  "http://www.svatyjindrich.cz",
+  "https://opatstvi-emauzy.cz/bohosluzby/",
+  "http://farnosttroubky.cz",
+  "http://farnostzebetinkohoutovice.cz",
+  "http://www.katedrala-petrov.cz",
+  "http://www.farnost-litomerice.cz",
+  "https://opava.minorite.cz/",
+  "https://rkf-ostrava-michalkovice.webnode.cz/",
+  "http://farnostprosek.cz",
+  "http://uhrineveska.farnost.cz",
+  "http://www.farnostbohnice.cz",
+  "http://www.norbertstresovice.cz",
+  "https://www.farnostprahapodoli.cz",
+  "http://www.farnost-usti.cz/",
+  "http://www.fatym.com",
+  "http://www.zabrdovice.cz",
+  "http://www.farnost-kv.cz",
+  "http://www.farnostplanice.cz",
+  "http://farnost-hnevotin.webnode.cz",
+  "https://klasternihradisko.cz",
+  "http://fma.cz/pcs",
+  "http://www.augustiniani.cz"
+ ],
+ "code": "corrections.mjs: a dated registry row at the notice's time is matched before a weekly row (such rows showed only \"Vánoce\" and were missing from the Vánoce view; day-1 rows are fixed too)",
+ "build": "vanoce: 81/185 towns, 314 churches, 1071 services (day 1: 74/184, 278, 944)",
+ "next": [
+  "~22-23 Dec: last re-read of the not-yet sites and Ostrava-Heřmanice (24 Dec evening missing)",
+  "Opava kostel sv. Janů 24:00 vigil is in the Opava PDF but that church belongs to the minorite parish site (not read)"
+ ]
+}

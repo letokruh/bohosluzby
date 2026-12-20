@@ -175,6 +175,19 @@ export function applyCorrections(shards, corrections, today = new Date().toISOSt
       else missing.push(`${c.id} ${c.date} -${time} (no such row)`)
     }
     for (const [time, type, note = '', lang = 'česky'] of c.add ?? []) {
+      // a dated row the registry (or an earlier run) already has at that time (checked before
+      // the weekly rows: that dated row is what the app shows on the day, 20 Dec 2026): the notice's
+      // Mass name goes first, the registry's note stays after it (Christmas pass, 14 Dec 2026:
+      // "s koledami" alone hid the půlnoční from the Vánoce view, which finds rows by name)
+      const dated = entry.x?.find((r) => r[0] === c.date && toMin(r[1]) === toMin(time) && !CONFESSION.test(r[4]))
+      if (dated) {
+        const had = dated[5].trim()
+        if (note.trim() && !had.toLowerCase().includes(note.trim().toLowerCase())) {
+          dated[5] = had ? `${note.trim()}, ${had}` : note.trim()
+          applied.push(`${c.id} ${c.date} ~${time}`)
+        }
+        continue
+      }
       const weekly = entry.s.some((r) => r[0].includes(dow) && toMin(r[1]) === toMin(time) && !CONFESSION.test(r[4]) && parseNote(r[5]).runsOn(y, m, d))
       if (weekly) {
         confirmed.push(`${c.id} ${c.date} =${time}`)
@@ -186,18 +199,6 @@ export function applyCorrections(shards, corrections, today = new Date().toISOSt
             entry.r.push([c.date, time, note.trim()])
             entry.r.sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]))
           }
-        }
-        continue
-      }
-      // a dated row the registry (or an earlier run) already has at that time: the notice's
-      // Mass name goes first, the registry's note stays after it (Christmas pass, 14 Dec 2026:
-      // "s koledami" alone hid the půlnoční from the Vánoce view, which finds rows by name)
-      const dated = entry.x?.find((r) => r[0] === c.date && toMin(r[1]) === toMin(time) && !CONFESSION.test(r[4]))
-      if (dated) {
-        const had = dated[5].trim()
-        if (note.trim() && !had.toLowerCase().includes(note.trim().toLowerCase())) {
-          dated[5] = had ? `${note.trim()}, ${had}` : note.trim()
-          applied.push(`${c.id} ${c.date} ~${time}`)
         }
         continue
       }
