@@ -5,6 +5,11 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas pass, day 2:** 88 more parish notice records (121 rows, 34 churches) from the
+  4th Sunday of Advent bulletins, in Praha, Brno, Olomouc, Prostějov, Opava, Liberec and 4 more
+  towns; the Vánoce view now covers 81 of 185 towns. A notice that names a Mass at a time where
+  the registry has both a weekly and a dated row now labels the dated one, so it shows in the
+  Vánoce view (it read just "Vánoce" before).
 - **The first-run guide is one card, not five:** "Než začnete — Tři věci na úvod": nearest
   Masses on top, coloured vs grey chip, check with the parish. It says it shows only once and
   closes with "Ukázat mše". The list/map and liturgical-colour cards are gone (Pavol,
