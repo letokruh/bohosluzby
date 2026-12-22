@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-22",
+ "what": "Christmas pass, day 3 (orchestrator package 22 Dec): the 28 sites not published on 20 Dec, the 5 unreachable ones (one try each) and Ostrava-Heřmanice (24 Dec evening)",
+ "sites": {
+  "ok": 10,
+  "not-yet": 20,
+  "held": 3,
+  "error": 1
+ },
+ "records": 41,
+ "rows": 64,
+ "churches": 17,
+ "towns": {
+  "brno": 14,
+  "kutna-hora": 5,
+  "opava": 10,
+  "usti-nad-labem": 7,
+  "praha": 16,
+  "zlin": 1,
+  "ostrava": 6,
+  "uherske-hradiste": 5
+ },
+ "review": {
+  "verdicts": {
+   "PASS": 37,
+   "FIX": 3,
+   "added_by_review": 1
+  },
+  "fix_or_hold": [
+   {
+    "id": "80003503712071",
+    "church": "farní kostel sv. Bartoloměje",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Re-fetched farnostzebetinkohoutovice.cz/ohlasky: notices '20. prosince 2026 4. neděle adventní', legend 'Bohoslužby: Ž (farní kostel Žebětín), K (kaple Kohoutovice)'. Ž 15:00 ‚dětská‘ and Ž 23:00 ,půlnoční‘ confirmed; no other Ž Mass on 24.12 from 15:00. Only fix: the quote's gloss '(Ž = farní kostel Žebětín)' is not verbatim; replaced with the page's own legend text. (church field says 'farní kostel', registry 'kostel farní' — cosmetic, page uses registry name.)"
+   },
+   {
+    "id": "80001727189162",
+    "church": "kaple Svaté Rodiny",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Re-fetched farnostzebetinkohoutovice.cz/ohlasky: notices '20. prosince 2026 4. neděle adventní', legend 'Bohoslužby: Ž (farní kostel Žebětín), K (kaple Kohoutovice)'. K 16:00 ,dětská‘ and K 21:30 ,půlnoční‘ confirmed. K = kaple Kohoutovice is the registry's kaple Svaté Rodiny (only Kohoutovice church on that site; the notice calls 27.12 Svatá rodina the 'titulární slavnost kaple v Kohoutovicích') — mapping judged correct. Only fix: quote gloss '(K = kaple Kohoutovice)' not verbatim; replaced with the page's legend text."
+   },
+   {
+    "id": "3000163174066",
+    "church": "filiální kostel sv. Štěpána, prvomučedníka",
+    "date": "2026-12-24",
+    "verdict": "FIX",
+    "reason": "Re-fetched sedlec.info/ohlasky/458/ (dated 20.12. 2026) and the parish's own /bohosluzby/ table (20 Dec 2026 – 3 Jan 2027, weekdays match 2026; 24.12: 16:00 Malín, 22:00 Sedlec; 25.12: 8:00 Nové Dvory, 9:30 Sedlec, 11:00 Církvice; 26.12: 8:00 Sedlec, 9:30 Malín, 11:00 Záboří). Malín 16:00 confirmed; Malín has one registry church (sv. Štěpán). The source says the Mass 'je určena pro rodiny s malými dětmi a pro seniory'; the note dropped the seniors, which narrows the audience the source names. Fixed note to keep both; 'pro děti' wording not used, correctly."
+   },
+   {
+    "id": "30003227384806",
+    "church": "farní kostel Nanebevzetí Panny Marie a sv. Jana Křtitele",
+    "date": "2026-12-26",
+    "verdict": "FIX",
+    "reason": "MISSING RECORD (not in the batch): the parish's own schedule https://www.sedlec.info/bohosluzby/ lists Sobota 26. prosince 8:00 Sedlec (Svátek sv. Štěpána, prvomučedníka, 'Na soukromý úmysl'); the 459 correction says the other printed dates/times stand. Proposed new record below."
+   }
+  ],
+  "note": "Sedlec 26 Dec 8:00 was found by the reviewer on sedlec.info/bohosluzby and confirmed by a second read before it was added."
+ },
+ "held": [
+  {
+   "site": "http://www.augustiniani.cz",
+   "town": "praha",
+   "note": "Linked parish site (farnostsvatehotomase.cz, linked from augustiniani.cz/farnost-sv-tomase/) posts 'Bohoslužby o vánocích 2026' (13 Dec 2026): 24.12 16:00, 24:00 půlnoční (CZ/ENG); 25.12 9:30; 26.12 9:30 — but names no church in a 6-church parish (almost surely sv. Tomáš). Held per rule."
+  },
+  {
+   "site": "http://farnostprosek.cz",
+   "town": "praha",
+   "note": "24 Dec 15:00 'na Proseku' taken. 25 Dec 9:00 and 26 Dec 18:00 name no church and the parish also has Dolní Chabry (1000143): held. 22:00 on 24 Dec is a bohoslužba slova."
+  },
+  {
+   "site": "http://stipa.cz",
+   "town": "zlin",
+   "note": "24 Dec 23:00 'PŮLNOČNÍ VE ŠTÍPĚ' taken. 25 and 26 Dec 9:45 are in the main column (Hvozdná in brackets) but no church named; parish also has Hvozdná and Ostrata: held. 24 Dec 15:00 and 20:00 are bohoslužby slova."
+  },
+  {
+   "site": "Štípa",
+   "note": "25 and 26 Dec 9:45 name no church (the parish also has Hvozdná); reader held, reviewer would add; kept held under the source rule"
+  }
+ ],
+ "error": [
+  {
+   "site": "http://svatykopecek.cz",
+   "town": "olomouc",
+   "note": "503 'upstream connect error … connection timeout' again on 22 Dec (one try, no retry)."
+  }
+ ],
+ "blocked": [],
+ "not_yet": [
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://hodolany-farnost.cz",
+  "http://fma.cz/pcs",
+  "http://www.norbertstresovice.cz",
+  "https://www.farnostprahapodoli.cz",
+  "http://ujezuitu.cz",
+  "http://www.reckokatolikkv.estranky.cz",
+  "http://www.farnostplanice.cz",
+  "http://www.farnost-litomerice.cz",
+  "http://www.svatyjindrich.cz",
+  "http://farnosttroubky.cz",
+  "http://www.katedrala-petrov.cz",
+  "http://www.farnost-kv.cz",
+  "http://farnostzlamanka.cz",
+  "http://farnost-hnevotin.webnode.cz",
+  "https://klasternihradisko.cz",
+  "https://rkf-ostrava-michalkovice.webnode.cz/",
+  "http://www.farnostbohnice.cz",
+  "https://opatstvi-emauzy.cz/bohosluzby/",
+  "http://www.fatym.com"
+ ],
+ "build": "vanoce: 81/185 towns, 324 churches, 1109 services (day 2: 81/185, 314, 1071)"
+}
