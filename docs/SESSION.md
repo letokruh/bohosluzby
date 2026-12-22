@@ -2,7 +2,7 @@
 
 One page, rewritten (not appended) at every hand-back and before the context runs out.
 Start every package by reading AGENTS.md, docs/ROADMAP.md, this file and the latest hand-back
-in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 20 Dec 2026.
+in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Last rewrite: 22 Dec 2026.
 
 ## What the product is now
 - Web: bohosluzby.dravec.org, deployed from main. Data reaches the apps over the air (#114).
@@ -24,7 +24,8 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
   345 rows in 101 churches, 19 towns, every record reviewed (243 pass, 5 fixed, 3 held). Hand-back:
   docs/review/2026-12-14-vanoce.json. Day 2 (20 Dec): the 62 not-yet sites re-read, 88 records /
   121 rows in 34 churches (83 pass, 5 fixed, 3 held); docs/review/2026-12-20-vanoce.json. 28 still
-  not published, 5 unreachable (connection reset): last re-read 22–23 Dec. A notice now
+  not published, 5 unreachable (connection reset). Day 3 (22 Dec): 41 records / 64 rows in
+  17 churches; docs/review/2026-12-22-vanoce.json. 20 sites still unpublished; the pass ends here. A notice now
   names a Mass the registry already dates (corrections.mjs). 31 Dec / 1 Jan is not in the pass.
 - **Repo moved** to letokruh/bohosluzby (14 Dec). Push works since 15 Dec (Claude GitHub App on the org).
 - **iOS train 1.7.2 is approved/closed**: the 15 Dec beta (run 49628132711) was refused; #166 bumps
