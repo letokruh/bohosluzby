@@ -221,7 +221,7 @@ function parseSegment(seg: string): Pred | 'none' | null {
   if (!s) return 'none'
 
   // DST / season
-  if (/^(?:pouze\s+|jen\s+)?(?:v\s+)?(?:období\s+|době\s+)?letní(?:ho|m)?\s+(?:čas[eu]?|období)$/.test(s)) return summerTime
+  if (/^(?:pouze\s+|jen\s+)?(?:v\s+)?(?:období\s+|době\s+)?letní(?:ho|m)?\s*(?:čas[eu]?|období)(?:\s+\(květen\s*-\s*říjen\))?$/.test(s)) return summerTime
   if (/^(?:pouze\s+|jen\s+)?(?:v\s+)?(?:období\s+|době\s+)?zimní(?:ho|m)?\s+(?:čas[eu]?|období)$/.test(s)) return not(summerTime)
 
   // school year / holidays
@@ -328,6 +328,11 @@ const CONDITIONAL = new RegExp(
 // Frequency markers that a sibling segment makes concrete ("1x za měsíc, 1. týden v měsíci").
 const FREQUENCY = /^(?:1x\s+(?:za\s+měsíc|měsíčně|za\s+14\s+dní|za\s+2\s+týdny)|každých\s+14\s+dní)$/
 
+const NTH_THEN_SEASON = /(v\s+měsíci)\s+(v\s+(?:(?:období|době)\s+)?(?:letní|zimní)(?:ho|m)?\s*(?:čas[eu]?|období))/gi
+// The registry's own season field ("letní čas") as a whole segment. It holds even next to
+// a segment we can't read: "letní čas, nepravidelně" is no Mass in December.
+const SEASON_SEG = /^(?:pouze\s+|jen\s+)?(?:v\s+)?(?:období\s+|době\s+)?(?:letní|zimní)(?:ho|m)?\s+(?:čas[eu]?|období)\.?$/
+
 const cache = new Map<string, NoteRule>()
 // Segments that contribute exclusion predicates — ANDed so each exclusion stacks.
 const EXCL_SEG = /^(?:kromě|mimo|vyjma|s\s+výjimkou)\s+/
@@ -371,6 +376,8 @@ export function parseNote(note: string): NoteRule {
     'gi',
   )
   const allSegs = trimmed
+    // "2. a 4. sobota v měsíci v letním období" holds two conditions in one breath
+    .replace(NTH_THEN_SEASON, '$1, $2')
     .replace(/(\p{Ll}{3})\.\s+(?=\p{Lu})/gu, '$1\u0000')
     .split('\u0000')
     .map((s) => s.replace(multiNthRe, (_, pre: string, ords: string, wd: string) => pre + ords.replace(/\s*,\s*/g, ' a ') + wd))
@@ -404,7 +411,8 @@ export function parseNote(note: string): NoteRule {
   // showing a flagged row beats silently dropping a mass the note half-explains.
   let rule: NoteRule
   if (preds.length === 0 || uncertain) {
-    rule = { runsOn: ALWAYS.runsOn, uncertain }
+    const seasons = parsed.filter((p, i): p is Pred => typeof p === 'function' && SEASON_SEG.test(segs[i]))
+    rule = { runsOn: seasons.length === 1 ? seasons[0] : ALWAYS.runsOn, uncertain }
   } else {
     // Exclusion segs (kromě/mimo/vyjma) are ANDed — each exclusion must hold.
     // Inclusion segs: same-kind segs are OR'd (alternatives), different kinds AND'd (H2).

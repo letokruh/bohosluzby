@@ -533,3 +533,25 @@ describe('datedExclusionsOnDay — the weekly ordo names a date only under its w
     expect(datedExclusionsOnDay('', 1)).toBe('')
   })
 })
+
+// 23 Dec 2026, Christmas check: Skramníky's and Zdebuzeves' summer Saturdays were listed on 26 Dec
+describe('summer-only Masses in the registry\'s looser wordings', () => {
+  it.each([
+    '2. a 4. sobota v měsíci v letním období',
+    '1. sobota v měsíci v letnímobdobí',
+    '2. a 4. sobota v měsíci v období letního času. Konání bohoslužby může být z řady důvodů zrušeno; doporučuje se předem si její konání ověřit na tel.',
+    'letní čas, nepravidelně',
+    'letní čas, nepravidelně, 1x za 14 dní',
+    'pouze v letním období (květen - říjen)',
+    'V období letního času, 4. týden v měsíci. Přesný termín mše sv. je upřesněn vždy měsíc dopředu.',
+  ])('%s: not on 26 Dec', (note) => expect(parseNote(note).runsOn(2026, 12, 26)).toBe(false))
+  it('still runs in summer, on its Saturdays', () => {
+    const r = parseNote('2. a 4. sobota v měsíci v letním období')
+    expect([r.runsOn(2026, 7, 11), r.runsOn(2026, 7, 18), r.runsOn(2026, 7, 25)]).toEqual([true, false, true])
+    expect(parseNote('letní čas, nepravidelně')).toMatchObject({ uncertain: true })
+    expect(parseNote('letní čas, nepravidelně').runsOn(2026, 7, 11)).toBe(true)
+  })
+  it('two seasons with something unreadable: keep the row, flagged', () => {
+    expect(parseNote('letní čas, nepravidelně, zimní čas').runsOn(2026, 12, 26)).toBe(true)
+  })
+})

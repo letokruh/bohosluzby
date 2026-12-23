@@ -236,9 +236,15 @@ describe('the committed data carries every correction', () => {
       expect(c.source, 'every correction names its source').toMatch(/^https?:\/\//)
       const e = shard(cellOf.get(c.id))[c.id]
       expect(e).toBeTruthy()
-      const shown = servicesOn(e, c.date).map((s) => toMin(s.time))
+      const day = servicesOn(e, c.date)
+      const shown = day.map((s) => toMin(s.time))
       for (const [t] of c.add ?? []) expect(shown).toContain(toMin(t))
-      for (const t of c.drop ?? []) expect(shown).not.toContain(toMin(t))
+      for (const t of c.drop ?? []) {
+        // same hour, other service (a "Mass" that is a bohoslužba slova): one row, of the added type
+        const swap = (c.add ?? []).find(([a]) => a === t)
+        if (swap) expect(day.filter((s) => toMin(s.time) === toMin(t)).map((s) => s.type)).toEqual([swap[1]])
+        else expect(shown).not.toContain(toMin(t))
+      }
       const dow = String(new Date(`${c.date}T12:00:00Z`).getUTCDay() || 7)
       for (const t of c.drop ?? [])
         for (const r of e.s.filter((r) => r[0].includes(dow) && toMin(r[1]) === toMin(t) && !/zpov/i.test(r[4])))
