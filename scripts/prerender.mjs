@@ -93,6 +93,8 @@ const feastPages = feastCities
   }))
   .filter(({ page }) => page.services > 0) // nothing in the registry for either day — no thin page
 const feastSlugs = new Set(feastPages.map(({ city }) => city.slug))
+// every feastCities town gets a /vanoce/ page below; its /mesto/ page links it in December
+const allSlugs = new Set(feastCities.map((c) => c.slug))
 
 // city pages — titles match the real queries ("mše praha dnes", "bohoslužby brno")
 for (const city of cities) {
@@ -103,6 +105,7 @@ for (const city of cities) {
       <div>
         <h1>Bohoslužby ${esc(city.name)} — mše svatá dnes</h1>
         <p>Kdy je dnes mše svatá? ${esc(city.name)} má v rejstříku ČBK ${city.count} ${city.count >= 5 ? 'kostelů' : 'kostely'} s pořadem bohoslužeb. Aplikace ukáže, kterou bohoslužbu ještě stihnete — dnes, zítra i v neděli. Zdarma, bez reklam a bez registrace.</p>
+        ${/-12-/.test(today) && Number(today.slice(8)) <= 26 && allSlugs.has(city.slug) ? `<p><strong><a href="${ORIGIN}/vanoce/${city.slug}/">Půlnoční mše ${esc(city.name)} — Vánoce ${today.slice(0, 4)}</a></strong></p>` : ''}
         <h2>Kostely (${esc(city.name)})</h2>
         <ul>
           ${city.churches
@@ -262,7 +265,7 @@ writeFileSync(`${root}dist/cerstvost/index.md`, ledgerMarkdown(ledger, today))
 // to 404.html (GH Pages deep-link fallback for /kostel/<id>/)
 const home = template.replace(
   /<!--\/seo-->/,
-  `  <p><a href="${ORIGIN}/vanoce/">Vánoce — půlnoční a vánoční mše podle měst</a></p>
+  `  <p><a href="${ORIGIN}/vanoce/">Půlnoční a vánoční mše podle měst</a></p>
         <p><a href="${ORIGIN}/advent/">Roráty — rorátní mše v adventu podle měst</a></p>
         <p><a href="${ORIGIN}/dusicky/">Všech svatých a Dušičky — mše svatá podle měst</a></p>
         <p><a href="${ORIGIN}/cerstvost/">Jak čerstvé jsou rozpisy bohoslužeb v rejstříku</a></p>

@@ -5,6 +5,11 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Missing Christmas Masses in Praha and central Bohemia:** 56 times in 31 churches, among them the
+  půlnoční at sv. Ignác, sv. Jakub, sv. Tomáš, sv. Jiljí and sv. Duch, from the archdiocese's export
+  and parish pages (docs/review/2026-12-23-praha-gap.json).
+- **The Christmas pages lead with the words people search for:** "Půlnoční mše Praha — Vánoce 2026";
+  the 30 town pages link to them in December.
 - **Christmas pass, day 4:** 11 notice records (17 rows, 5 churches) from the sites that had
   not published by 22 Dec: Praha-Střešovice (půlnoční 23:59), sv. Jindřich (Czech, Slovak, Hungarian)
   and Litoměřice. The Vánoce view lists 325 churches and 1113 services in 81 towns.

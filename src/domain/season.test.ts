@@ -236,6 +236,14 @@ describe('seasonCityPage vanoce — 24.–26. 12.', () => {
     expect(page.title).toContain('Vánoce 2026')
   })
 
+  // Pavol 23 Dec 2026: "If people search for pulnocni will they find us?" The words they type go first.
+  it('title, heading and description lead with "půlnoční mše <town>"', () => {
+    expect(page.title).toMatch(/^Půlnoční mše Brno/)
+    expect(page.body).toMatch(/<h1>Půlnoční a vánoční mše 2026 — Brno<\/h1>/)
+    expect(page.description).toMatch(/^Půlnoční mše Brno, Štědrý den 24\. 12\. 2026: /)
+    expect(page.description.length).toBeLessThanOrEqual(200)
+  })
+
   it('a day with nothing dated says so, plainly', () => {
     expect(page.body).toContain('sobota 26. prosince')
     expect(page.body).toContain('V rejstříku ČBK zatím pro toto město na tento den nic není')
@@ -419,6 +427,7 @@ describe('season pages — honest when empty, dated, with Events and a Markdown 
 
   it('the hub has a twin linking every town twin', () => {
     const hub = seasonHubPage({ kind: 'vanoce', towns: [{ name: 'Brno', slug: 'brno', count: 1 }], today: '2026-11-12', checked: '2026-10-27' })
+    expect(hub.title).toMatch(/^Půlnoční mše 2026 podle měst/)
     expect(hub.markdown).toContain('https://bohosluzby.dravec.org/vanoce/brno/index.md')
     expect(hub.markdown).toContain('2026-10-27')
   })
