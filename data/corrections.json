@@ -24123,24 +24123,6 @@
    "reviewed": "2026-12-23"
   },
   {
-   "id": "80002154967061",
-   "church": "Dům sv. Antonína",
-   "town": "Moravské Budějovice",
-   "date": "2026-12-26",
-   "add": [
-    [
-     "15:00",
-     "mše svatá",
-     "svátek sv. Štěpána"
-    ]
-   ],
-   "source": "https://www.farnostmbudejovice.cz/porad_bohosluzeb",
-   "source_date": "Pořad bohoslužeb od 20.12. do 27.12.2026 - 52. týden",
-   "quote": "sobota 26.12. svátek sv. Štěpána, prvomučedníka … Dům sv. Antonína 15:00 Mše sv. v Domě sv. Antonína.",
-   "checked": "2026-12-23",
-   "reviewed": "2026-12-23"
-  },
-  {
    "id": "8000734789277",
    "church": "kostel farní Narození Jana Křtitele",
    "town": "Lukov",
@@ -42239,6 +42221,793 @@
    "quote": "Velké Poříčí … 26.12.2026 14:15 Mše sv.",
    "checked": "2026-12-23",
    "reviewed": "2026-12-23"
+  },
+  {
+   "id": "30002172187620",
+   "church": "farní kostel Svatého Ducha",
+   "town": "Hořičky",
+   "date": "2026-12-25",
+   "source": "https://farnost-horicky.estranky.cz/clanky/bohosluzby/bohosluzby-o-vanocich-2026.html",
+   "source_date": "Bohoslužby o Vánocích 2026, 12. 12. 2026",
+   "quote": "půlnoční 24: 00 – mše sv. v kostele na Hořičkách",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "80003445553231",
+   "church": "kostel farní Zvěstování Páně",
+   "town": "Břežany",
+   "date": "2026-12-24",
+   "source": "https://brezanyfarnost.cz/ohlasky-21-12---27-12-2026",
+   "source_date": "Ohlášky 21. 12. - 27. 12. 2026",
+   "quote": "Mše svaté v tomto týdnu: … Čtvrtek 24.12.2026 15:00 h Kaple 20:00 h Kostel",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "17:00",
+    "22:00"
+   ]
+  },
+  {
+   "id": "80003445553231",
+   "church": "kostel farní Zvěstování Páně",
+   "town": "Břežany",
+   "date": "2026-12-25",
+   "source": "https://brezanyfarnost.cz/ohlasky-21-12---27-12-2026",
+   "source_date": "Ohlášky 21. 12. - 27. 12. 2026",
+   "quote": "Pátek 25.12.2026 9:30 h Kostel Slavnost Narození Páně",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "11:00"
+   ]
+  },
+  {
+   "id": "80003445553231",
+   "church": "kostel farní Zvěstování Páně",
+   "town": "Břežany",
+   "date": "2026-12-26",
+   "source": "https://brezanyfarnost.cz/ohlasky-21-12---27-12-2026",
+   "source_date": "Ohlášky 21. 12. - 27. 12. 2026",
+   "quote": "Sobota 26.12.2026 9:30 h Kaple",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "11:00"
+   ]
+  },
+  {
+   "id": "8000311244270",
+   "church": "kostel farní sv. Jiljí",
+   "town": "Bohuňov",
+   "date": "2026-12-26",
+   "source": "https://farnostkretin.cz/ohlasky/",
+   "source_date": "Pořad bohoslužeb ve farnostech Bohuňov, Křetín a Sulíkov v týdnu od 20. 12. do 27. 12. 2026",
+   "quote": "Sobota 26. 12. Sv. Štěpána … Bohuňov 16.30 hod.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "16:15"
+   ]
+  },
+  {
+   "id": "80003253563484",
+   "church": "kostel farní sv. Petra a sv. Pavla",
+   "town": "Velký Újezd, Kojatice",
+   "date": "2026-12-26",
+   "source": "https://www.farnostvelkyujezd.cz/bohosluzby",
+   "source_date": "Bohoslužby od neděle 20.12. (pátek 25.12., sobota 26.12. = rok 2026)",
+   "quote": "SOBOTA 26.12. SV. ŠTĚPÁN KDOUSOV VELKÝ ÚJEZD SLAVÍKOVICE 8.00 9.45 11.00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "06:45"
+   ]
+  },
+  {
+   "id": "3000364145386",
+   "church": "farní kostel sv. Petra a Pavla, apoštolů",
+   "town": "Broumov",
+   "date": "2026-12-25",
+   "source": "https://www.broumovfarnost.cz/cs/bohosluzby",
+   "source_date": "Bohoslužby v týdnu od 20. prosince (4. neděle adventní „B“ 2026)",
+   "quote": "čtvrtek/ŠTĚDRÝ DEN - Broumov, sv. Václav 08:30 , Otovice 16:00 , Ruprechtice 22:00 a Broumov, sv. Petr a Pavel 24:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30001671353279",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Police nad Metují",
+   "date": "2026-12-25",
+   "source": "https://www.farnostpolice.cz/l/vanocni-bohosluzby-ve-farnosti/",
+   "source_date": "Vánoční bohoslužby 2026/2027 (14. 12. 2026)",
+   "quote": "Čtvrtek 24. 12. 2026 – Štědrý den (Půlnoční mše – Vigilie) Machov: 21:00 Bezděkov n. M.: 22:30 Police n. Metují: 00:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "60002088964844",
+   "church": "farní kostel sv. Michaela Archanděla Bochov",
+   "town": "Bochov",
+   "date": "2026-12-24",
+   "source": "https://farnost-bochov.cz/bohosluzby/",
+   "source_date": "Vánoční a novoroční bohoslužby ve farnosti, 24. 12. 2026 – 1. 1. 2027 (14. 12. 2026)",
+   "quote": "Kostel Bochov: … Čtvrtek 24.12. od 24:00 - Slavnost Narození Páně (půlnoční), mše svatá",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "80003935823981",
+   "church": "kostel farní sv. Jakuba Staršího",
+   "town": "Želetice",
+   "date": "2026-12-25",
+   "source": "https://zeletice.farnost.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, týden od 20. 12. 2026",
+   "quote": "pátek 25.12. SLAVNOST NAROZENÍ PÁNĚ kostel Želetice 09:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "09:20"
+   ]
+  },
+  {
+   "id": "80003935823981",
+   "church": "kostel farní sv. Jakuba Staršího",
+   "town": "Želetice",
+   "date": "2026-12-26",
+   "source": "https://zeletice.farnost.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, týden od 20. 12. 2026",
+   "quote": "sobota 26.12. svátek sv. Štěpána, prvomučedníka kostel Želetice 09:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "09:20"
+   ]
+  },
+  {
+   "id": "4000837321586",
+   "church": "farní kostel Narození Panny Marie",
+   "town": "Vnitřní Město, Písek",
+   "date": "2026-12-24",
+   "source": "https://www.farnost-pisek.cz/l/vanocni-bohosluzby3/",
+   "source_date": "Vánoční bohoslužby, 24. 12. 2026 – 3. 1. 2027 (obrázek na stránce)",
+   "quote": "ČTVRTEK 24. 12. 2026 ŠTĚDRÝ DEN 08:00 Děkanský kostel 16:00 Klášterní kostel 20:30 Čížová 23:00 Děkanský kostel (mše svatá s doprovodem sboru a orchestru)",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:30"
+   ]
+  },
+  {
+   "id": "80001027253095",
+   "church": "kostel farní sv. Markéty",
+   "town": "Měnín",
+   "date": "2026-12-24",
+   "source": "https://www.farnostblucina.cz/",
+   "source_date": "Bohoslužby 20.–27. 12., Křesťanské Vánoce 2026",
+   "quote": "24. 12. ČTVRTEK ŠTĚDRÝ DEN - VIGILIE … MĚNÍN 21:30 mše sv.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "22:00"
+   ]
+  },
+  {
+   "id": "30003692843652",
+   "church": "farní kostel sv. Bartoloměje, apoštola",
+   "town": "Heřmanův Městec",
+   "date": "2026-12-24",
+   "source": "https://farnost-hm.cz/bohosluzby/",
+   "source_date": "pořad bohoslužeb 22.–27. 12. (ohlášky z 20. 12. 2026)",
+   "quote": "Čtvrtek 24. 12. … 15:00 děkanský kostel sv. Bartoloměje pro děti … 23:59 děkanský kostel sv. Bartoloměje půlnoční",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "30003041711013",
+   "church": "kaple sv. Jana Nepomuckého",
+   "town": "Hartmanice",
+   "date": "2026-12-26",
+   "source": "https://www.farnost-bystre.cz/storage/app/media/V%C3%A1no%C4%8Dn%C3%AD_bohoslu%C5%BEby_2026.pdf",
+   "source_date": "Vánoční bohoslužby 2026",
+   "quote": "Hartmanice: Sobota 26. prosince – 11:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "16:30"
+   ]
+  },
+  {
+   "id": "80001772011132",
+   "church": "kostel filiální sv. Maří Magdalény",
+   "town": "Šebkovice",
+   "date": "2026-12-24",
+   "source": "https://www.farnostbabice.com/inpage/bohosluzby-438/",
+   "source_date": "pořad bohoslužeb 20.–27. 12. 2026",
+   "quote": "ČTVRTEK – 24.12.2026 VIGILIE NAROZENÍ PÁNĚ … ŠEBKOVICE 15:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "15:30"
+   ]
+  },
+  {
+   "id": "80001772011132",
+   "church": "kostel filiální sv. Maří Magdalény",
+   "town": "Šebkovice",
+   "date": "2026-12-26",
+   "source": "https://www.farnostbabice.com/inpage/bohosluzby-438/",
+   "source_date": "pořad bohoslužeb 20.–27. 12. 2026",
+   "quote": "SOBOTA – 26.12.2026 sv. Štěpán … ŠEBKOVICE 17:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "08:00"
+   ]
+  },
+  {
+   "id": "300013144617",
+   "church": "farní kostel sv. Mikuláše, biskupa",
+   "town": "Jaroměř",
+   "date": "2026-12-25",
+   "source": "https://www.farnosti-jaromer-josefov.cz/bohosluzby/",
+   "source_date": "4. advent - vánoční svátky, 20.–28. 12. 2026",
+   "quote": "24:00 půlnoční mše svatá - Jaroměř, kostel sv. Mikuláše",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "8000286304631",
+   "church": "kostel farní sv. Barbory",
+   "town": "Šakvice",
+   "date": "2026-12-24",
+   "source": "https://farnostsakvice.cz/porad-bohosluzeb/",
+   "source_date": "pořad bohoslužeb 20.–31. 12. 2026",
+   "quote": "Čtvrtek, 24.12.2026 v 21:30 Adam a Eva / Štědrý den",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "21:39"
+   ]
+  },
+  {
+   "id": "30001775263360",
+   "church": "farní kostel sv. Petra a Pavla, apoštolů",
+   "town": "Ledeč nad Sázavou",
+   "date": "2026-12-25",
+   "source": "https://ledecns.farnost.cz/wp-content/uploads/2026/12/tydenni_rozpis-20.12.-27.12.-2026.png",
+   "source_date": "Pořad bohoslužeb v týdnu od 20.12. do 27.12. 2026",
+   "quote": "Čt 24.12. Štědrý den 24.00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30003632616789",
+   "church": "farní kostel Všech svatých",
+   "town": "Žumberk",
+   "date": "2026-12-25",
+   "source": "http://www.farnost-slatinany.cz/porad.pdf",
+   "source_date": "Pořad bohoslužeb 20. prosince 2026 do 27. prosince 2026",
+   "quote": "24.00 Žumberk",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "80002249007014",
+   "church": "kostel farní sv. Vavřince",
+   "town": "Křenovice",
+   "date": "2026-12-24",
+   "source": "https://farnostkrenovice.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, týden 20. 12. – 27. 12. 2026",
+   "quote": "čtvrtek 24.12. … farní kostel sv. Vavřince 21:00 … kaple Panny Marie Sněžné 15:30",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "15:30"
+   ]
+  },
+  {
+   "id": "40002667831180",
+   "church": "farní kostel sv. Michaela",
+   "town": "Horní Záhoří, Záhoří",
+   "date": "2026-12-25",
+   "source": "https://www.farnostzahori.cz/81-rozpis-bohosluzeb",
+   "source_date": "Vánoční bohoslužby 2026 – 2027 (19.12.2026 – 10.01.2027)",
+   "quote": "Pá 25.12. Slavnost Narození Páně … [Záhoří sv. Michaela archanděla] 00.01 – půlnoční",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30002200399182",
+   "church": "farní kostel sv. Jakuba Staršího, apoštola",
+   "town": "Chotěboř",
+   "date": "2026-12-24",
+   "source": "https://www.farnostchotebor.cz/porad_bohosluzeb",
+   "source_date": "Aktuální pořad bohoslužeb od 20.12. do 27.12.2026",
+   "quote": "Čtvrtek 24.12. SLAVNOST ŠTĚDRÝ DEN 16:00 sv. Jakub pro děti … Pátek 25.12. SLAVNOST NAROZENÍ PÁNĚ 00:00 sv. Jakub",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "40003699736857",
+   "church": "farní kostel Narození sv. Jana Křtitele",
+   "town": "Kardašova Řečice",
+   "date": "2026-12-26",
+   "source": "https://www.farnostveseli.cz/clanky/aktualni-porad-bohosluzeb.html",
+   "source_date": "Pořad bohoslužeb na Vánoce 2026/2027",
+   "quote": "SOBOTA 26. PROSINCE-Svatý Štěpán- … 11:00 MŠE SVATÁ KARDAŠOVA ŘEČICE",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30003235713986",
+   "church": "farní kostel Nejsvětější Trojice",
+   "town": "Horní Jelení",
+   "date": "2026-12-25",
+   "source": "http://www.hornijeleni.9e.cz/wp-content/uploads/2015/08/Bohoslu%C5%BEby-20.12.-27.12.-2026.pdf",
+   "source_date": "Bohoslužby 20.12. – 27.12. 2026",
+   "quote": "Čtvrtek 24. prosince Štědrý den … 16.00 mše sv. v Horním Jelení … 24.00 mše sv. v Horním Jelení",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30001343003243",
+   "church": "farní kostel sv. Vavřince, jáhna a mučedníka",
+   "town": "Náchod",
+   "date": "2026-12-25",
+   "source": "https://www.farnostnachod.cz/",
+   "source_date": "Vánoční bohoslužby (24. – 27. 12. 2026)",
+   "quote": "Čtvrtek 24. 12. 2026 – Štědrý den … 15:00 Vavřinec za rodiny, děti a mládež K … 24:00 Vavřinec za město Náchod a za farnost K",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30001967509309",
+   "church": "farní kostel sv. Jana Nepomuckého",
+   "town": "Studnice",
+   "date": "2026-12-25",
+   "source": "https://www.farnostnachod.cz/",
+   "source_date": "Vánoční bohoslužby (24. – 27. 12. 2026)",
+   "quote": "Čtvrtek 24. 12. 2026 – Štědrý den … 24:00 Studnice kněz z Červeného Kostelce",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "40001028119258",
+   "church": "farní kostel sv. Jana Křtitele",
+   "town": "Počátky",
+   "date": "2026-12-25",
+   "source": "https://www.cerekev.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb 20.–27. 12. 2026",
+   "quote": "pátek 25. 12. SLAVNOST NAROZENÍ PÁNĚ … Počátky 09:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "08:00"
+   ]
+  },
+  {
+   "id": "30003436697780",
+   "church": "farní kostel sv. Vavřince, jáhna a mučedníka",
+   "town": "Vysoké Mýto-Město, Vysoké Mýto",
+   "date": "2026-12-25",
+   "source": "https://www.rkfvmyto.cz/ohlasky/",
+   "source_date": "Ohlášky a pořad bohoslužeb 20.–27. 12. 2026",
+   "quote": "pátek 25. 12. Slavnost Narození Páně … 00:00 kostel sv. Vavřince (VM)",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "40001466957292",
+   "church": "farní kostel Zvěstování Páně",
+   "town": "Vlachovo Březí",
+   "date": "2026-12-25",
+   "source": "http://www.farnost-vlachovo-brezi.cz/cs/aktualni-udalosti/",
+   "source_date": "Ohlášky 21. 12. – 27. 12. 2026 (pátek a sobota mají v textu překlep „11.“)",
+   "quote": "Slavnost Narození Páně, zasvěcený svátek 00:00 půlnoční mše svatá – Vlachovo Březí, vysílaná živě 08:00 mše svatá – Čkyně 09:30 mše svatá – Bohumilice 11:00 mše svatá – Vlachovo Březí",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "40003787961717",
+   "church": "filiální kostel sv. Marie Magdalény",
+   "town": "Majdalena",
+   "date": "2026-12-26",
+   "source": "https://trebon.farnost.cz/Vanocni-bohosluzby-2026-2027.pdf",
+   "source_date": "Vánoční bohoslužby 2026/2027, farnost Třeboň a farnosti spravované z Třeboně",
+   "quote": "Sobota 26. 12. 2026 sv. Štěpán 9:00 Třeboň, Majdalena, Rapšach",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "11:00"
+   ]
+  },
+  {
+   "id": "80001309948962",
+   "church": "kostel farní sv. Vavřince",
+   "town": "Dačice I, Dačice",
+   "date": "2026-12-25",
+   "source": "http://www.farnosti-slavonicka.cz/farnosti/farnost-nove-sady/aktualni-bohosluzby.html",
+   "source_date": "Pořad bohoslužeb ve farnostech Dešná, Nové Sady, Slavonice a Dačice v týdnu od 20. 12. do 27. 12. 2026",
+   "quote": "Pátek 25. 12. Narození Páně, slavnost Dačice farní Dačice sestry Slavonice Dešná 7:45 9:15 11:00 11:00 Mše sv.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "08:00"
+   ]
+  },
+  {
+   "id": "80002889485892",
+   "church": "kostel farní Narození Panny Marie",
+   "town": "Protivanov",
+   "date": "2026-12-26",
+   "source": "https://www.farnostprotivanov.cz/ohlasky/",
+   "source_date": "Pořad bohoslužeb Protivanov a Vysočany u Blanska 20. 12. – 27. 12. (obrázek 20. 12. 2026)",
+   "quote": "Sobota: 26.12. Slavnost sv. Štěpána, prvomučedníka 8.00 Protivanov … 9.00 Buková … 10.30 Vysočany – za živé a + farníky",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "09:00"
+   ]
+  },
+  {
+   "id": "3000461587905",
+   "church": "farní kostel sv. Petra a Pavla, apoštolů",
+   "town": "Nový Hrádek",
+   "date": "2026-12-24",
+   "source": "https://farnostnovyhradek.cz/?page_id=132",
+   "source_date": "Pořad bohoslužeb 19. 12. 2026 – 15. 1. 2027",
+   "quote": "24. 12. čtvrtek 24.00 Nový Hrádek Půlnoční",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "3000146908370",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Chrudim I, Chrudim",
+   "date": "2026-12-25",
+   "source": "https://www.farnost-chrudim.cz/bohosluzby.php",
+   "source_date": "Bohoslužby tohoto týdne, 20. – 27. 12. 2026",
+   "quote": "Čtvrtek 24. 12. 2026 … 22:00 Vejvanovice Půlnoční bohoslužba. 0:00 NPM Půlnoční bohoslužba.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30003082128727",
+   "church": "farní kostel sv. Mikuláše, biskupa",
+   "town": "Dolní Dobrouč",
+   "date": "2026-12-25",
+   "source": "https://www.farnostdobrouc.cz/ohlasky/nejnovejsi/",
+   "source_date": "Ohlášky, 20. – 27. prosince 2026",
+   "quote": "ČTVRTEK 24. PROSINCE 2026 VIGILIE SLAVNOSTI NAROZENÍ PÁNĚ 15.30 dětská „půlnoční“ mše sv. v kostele sv. Mikuláše v DD … 24.00 půlnoční mše sv. v kostele v sv. Mikuláše v DD",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "8000907439582",
+   "church": "kostel farní sv. Cyrila a Metoděje a zemských patronů",
+   "town": "Věteřov",
+   "date": "2026-12-25",
+   "source": "https://www.veterov.eu/aktualne/zpravy/vanocni-mse-ve-veterove-1500cs.html",
+   "source_date": "22. 12. 2026, Vánoční mše ve Věteřově (plakát farnosti)",
+   "quote": "Pátek 25. prosince 10.30 Slavnost Narození Páně",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "09:30"
+   ]
+  },
+  {
+   "id": "8000907439582",
+   "church": "kostel farní sv. Cyrila a Metoděje a zemských patronů",
+   "town": "Věteřov",
+   "date": "2026-12-26",
+   "source": "https://www.veterov.eu/aktualne/zpravy/vanocni-mse-ve-veterove-1500cs.html",
+   "source_date": "22. 12. 2026, Vánoční mše ve Věteřově (plakát farnosti)",
+   "quote": "Sobota 26. prosince 10.30 Svátek sv. Štěpána",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "09:30"
+   ]
+  },
+  {
+   "id": "30003451599228",
+   "church": "farní kostel sv. Martina, biskupa",
+   "town": "Dolní Újezd",
+   "date": "2026-12-25",
+   "source": "https://farnost.dolniujezd.cz/cs/vanocni-porad-bohosluzeb?listId=2344",
+   "source_date": "Vánoce 2026 v kostele sv. Martina v Dolním Újezdě (plakát)",
+   "quote": "čtvrtek 24. 12. 15:30 půlnoční pro rodiny s dětmi … 24:00 půlnoční",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "8000216699117",
+   "church": "kostel farní sv. Prokopa",
+   "town": "Podklášteří, Třebíč",
+   "date": "2026-12-26",
+   "source": "https://www.trebicmartin.cz/bohosluzy",
+   "source_date": "13. prosince 2026, společné informace třebíčských farností („Vánoce 2026 - ZDE“)",
+   "quote": "Svátek sv. Štěpána Sobota 26. prosince 8:30 Martin … 8:30 Sokolí … 9:00 Jejkov … 10:00 Bazilika",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "07:00"
+   ]
+  },
+  {
+   "id": "3000188506010",
+   "church": "farní kostel sv. Jakuba Staršího, apoštola",
+   "town": "Červený Kostelec",
+   "date": "2026-12-25",
+   "source": "https://www.farnostck.cz/cs/aktuality/2026-12-vanocni-bohosluzby",
+   "source_date": "11. 12. 2026, Vánoce 2026 v kostele sv. Jakuba v Červeném Kostelci (ČK) a okolí",
+   "quote": "24. 12. ČTVRTEK (Štědrý den) … 16:00 vánoční mše sv. pro děti (ČK) 22:00 „půlnoční“ (Boušín) 24:00 půlnoční (Studnice) 24:00 půlnoční (ČK)",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30002760553188",
+   "church": "farní kostel sv. Marie Magdalény",
+   "town": "Deštné v Orlických horách",
+   "date": "2026-12-25",
+   "source": "http://vesmir.signaly.cz/farnost-destne.html",
+   "source_date": "Aktualizace 20. 12. 2026, Bohoslužby od 20. 12. 2026 do 10.1. 2027 (kostel sv. Máří Magdalény)",
+   "quote": "24.12. - čtvrtek - 24:00 - mše svatá PŮLNOČNÍ - Štědrý den",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "60003737828124",
+   "church": "filiální kostel sv. Antonína Paduánského Mariánské Lázně - Úšovice",
+   "town": "Úšovice, Mariánské Lázně",
+   "date": "2026-12-24",
+   "source": "https://www.farnostml.cz/vanoce-2026-v-kostelich-marianskych-lazni-a-okoli/",
+   "source_date": "Vánoce v kostelích Mariánských Lázní a okolí, 19. 12. 2026",
+   "quote": "čt 24. 12. … Kostel svatého Antonína Mariánské Lázně-Úšovice 24:00–1:00 Půlnoční mše svatá",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "30001357925544",
+   "church": "farní kostel sv. Vavřince, jáhna a mučedníka",
+   "town": "Vrchlabí",
+   "date": "2026-12-25",
+   "source": "https://www.farnostvrchlabi.eu/cs/porad-bohosluzeb-23-12-2026-7-2-2027",
+   "source_date": "Pořad bohoslužeb 23. 12. 2026 – 7. 2. 2027",
+   "quote": "24. 12. Vigilie Narození Páně Čtvrtek … 24:00 Vrchlabí Kostel on-line Chrámový sbor",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30003916997550",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Ústí nad Orlicí",
+   "date": "2026-12-25",
+   "source": "https://www.farnostuo.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, týden 20.–27. 12. 2026",
+   "quote": "ČT 24. 12. SLAVNOST ŠTĚDRÝ DEN … 15:30 Ústí nad Orlicí: za požehnání pro děti a mládež naší farnosti. (o. Petr) … 23:59 Ústí nad Orlicí: (o. Petr) … Na Štědrý den při odpolední bohoslužbě pro děti v 15:30 bude žehnání postaviček Ježíška",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "80002217359488",
+   "church": "kostel farní sv. Václava",
+   "town": "Dolní Bojanovice",
+   "date": "2026-12-25",
+   "source": "https://www.farnostdolnibojanovice.cz/files/uploads/Farn%C3%AD%20listy/2026/4.%20adventn%C3%AD%2026.pdf",
+   "source_date": "Farní list, týden od 20. 12. do 27. 12. 2026",
+   "quote": "V pátek – na Boží hod – budou mše svaté v 7, už v 8 (POZOR!) a v 10 hodin (přenášená TV Noe).",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "08:30",
+    "10:30"
+   ]
+  },
+  {
+   "id": "80002217359488",
+   "church": "kostel farní sv. Václava",
+   "town": "Dolní Bojanovice",
+   "date": "2026-12-26",
+   "source": "https://www.farnostdolnibojanovice.cz/files/uploads/Farn%C3%AD%20listy/2026/4.%20adventn%C3%AD%2026.pdf",
+   "source_date": "Farní list, týden od 20. 12. do 27. 12. 2026",
+   "quote": "sobota 26. 12. 7:00 - za + Jana Dvořáka, manželku a za živou i + rodinu … 10:00 - za chlapce a mladé muže z naší farnosti",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "08:30",
+    "10:30"
+   ]
+  },
+  {
+   "id": "40001114063308",
+   "church": "farní kostel Ducha Svatého",
+   "town": "Římov",
+   "date": "2026-12-25",
+   "source": "https://www.farnostrimov.cz/blog_clanek/vanocni-bohosluzby-29088",
+   "source_date": "Vánoční bohoslužby 2026, 22.12.2026 (PDF v článku)",
+   "quote": "Čtvrtek 24. 12. 2026 Vigilie Narození Páně … 16:00 Mše svatá pro děti se zpěvem vánočních koled … Pátek 25. 12. 2026 Narození Páně – Boží hod vánoční 00:00 Slavná mše svatá půlnoční",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "2000388",
+   "church": "děkanský kostel Povýšení sv. Kříže, Děčín",
+   "town": "Děčín",
+   "date": "2026-12-25",
+   "source": "https://www.farnost-decin.cz/",
+   "source_date": "Kostel Povýšení Sv. Kříže, POZOR: 24.–26.12.2026",
+   "quote": "Pá 25.12.2026 Boží hod vánoční mše sv. v 9.00 hod.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "10:00"
+   ]
+  },
+  {
+   "id": "30003531006468",
+   "church": "filiální kostel (bývalý farní) sv. Josefa",
+   "town": "Stárkov",
+   "date": "2026-12-25",
+   "source": "https://farnosti-hronov-velkeporici.webnode.cz/aktuality/",
+   "source_date": "Vánoční a novoroční bohoslužby v Hronově, Velkém Poříčí a Stárkově 2026 (obrázek)",
+   "quote": "24.12.2026 … 24:00 Půlnoční mše sv. ve Stárkově",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30001531273825",
+   "church": "klášterní kostel Zvěstování Panně Marii",
+   "town": "pardubice",
+   "date": "2026-12-25",
+   "source": "https://farnost-pardubice.cz/media/ogqnkogo/26_vanocni-bohosluzby.png",
+   "source_date": "Vánoční bohoslužby 2026 (článek 7.12.2026)",
+   "quote": "VÁNOČNÍ BOHOSLUŽBY 2026 – Kostel Zvěstování Panny Marie (klášterní), Čtvrtek 24.12. Štědrý den: 24:00",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30002792090083",
+   "church": "farní kostel sv. Bartoloměje, apoštola",
+   "town": "pardubice",
+   "date": "2026-12-25",
+   "source": "https://farnost-pardubice.cz/media/ogqnkogo/26_vanocni-bohosluzby.png",
+   "source_date": "Vánoční bohoslužby 2026 (článek 7.12.2026)",
+   "quote": "VÁNOČNÍ BOHOSLUŽBY 2026 – Kostel sv. Bartoloměje, Čtvrtek 24.12. Štědrý den: 16:00* 22:00 24:00 (* mše svatá uzpůsobená pro děti)",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "00:00"
+   ]
+  },
+  {
+   "id": "30003517463990",
+   "church": "filiální kostel sv. Barbory",
+   "town": "kutna-hora",
+   "date": "2026-12-24",
+   "source": "https://www.khfarnost.cz/blog_clanek/vanocni-bohosluzby-v-nasich-farnostech-20720",
+   "source_date": "Vánoční bohoslužby v našich farnostech (2. 11. 2026)",
+   "quote": "24 hod. chrám sv. Barbory půlnoční mše svatá",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "30001418822059",
+   "church": "farní kostel sv. Pavla, apoštola",
+   "town": "hradec-kralove",
+   "date": "2026-12-24",
+   "source": "https://pouchov.farnost.cz/assets/uploads/clanky/2026/1797416517.png",
+   "source_date": "Bohoslužby o Vánocích 2026/2027 Pouchov – Rožberk – Lochenice (článek Vánoce 2026, 16. 12. 2026)",
+   "quote": "Pouchov | Čt 24. 12. | 16:00; 24:00 | Štědrý den",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
+  },
+  {
+   "id": "2000278",
+   "church": "děkanský kostel Všech svatých, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-24",
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "24.12. Štědrý den (čtvrtek) 16.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích 21.30 hod. Mše sv. v kostele Všech svatých v Litoměřicích … 24.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23",
+   "drop": [
+    "23:59"
+   ]
   }
  ],
  "standing": [

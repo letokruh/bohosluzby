@@ -264,6 +264,16 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     const dropped = dropSuperseded(shards, today)
     return { notes: shards.c.a.s.map((r) => r[5]), dropped, shards }
   }
+  it('Nový Hradec Králové: a Mass whose note mentions the Betlémské světlo is still a Mass', () => {
+    const e = { s: [S('3425', '18:30', '', '')], x: [X('2026-12-25', '08:30', '', 'slavnost Narození Páně, Vánoce, Betlémské světlo: 10-12h')] }
+    expect(run(e).notes[0]).toContain('kromě 25. 12. 2026')
+    const crib = { s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '14:00', '', 'Vánoce, otevřený betlém')] }
+    expect(run(crib).notes[0]).toBe('')
+    const row = (note) => run({ s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '10:00', '', note)] }).notes[0]
+    expect(row('vánoce, mše svatá a zpívání u jesliček')).toContain('kromě 25. 12. 2026')
+    expect(row('vánoce, bohoslužba slova s Českou mší vánoční J. J. Ryby')).toBe('')
+    expect(row('vánoce, mezi 14.00-16.00 rozdávání Betlémského světla')).toBe('')
+  })
   it('Petrovice: 16:30 and 24:00 are dated, so the Thursday 18:00 is not held on the 24th', () => {
     const { notes, dropped } = run({ s: [S('46', '18:00')], x: [X('2026-12-24', '16:30'), X('2026-12-24', '24:00')] })
     expect(notes).toEqual(['kromě 24. 12. 2026'])
