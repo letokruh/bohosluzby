@@ -5,6 +5,11 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **The Vánoce view shows every Christmas Mass:** it knew them only by words like "půlnoční", so about
+  2,000 dated services were missing (Petrovice 24 Dec 16:30; whole dioceses that write just "Vánoce").
+  Fixed in `views.json`, so installed apps get it over the air.
+- **Map, Vánoce view:** a church with more Christmas Masses that day says so ("čt 16:00⁺¹"), a tap opens
+  on the Mass the label shows, and regular weekly times the view leaves out are dimmed. Needs a build.
 - **Missing Christmas Masses in Praha and central Bohemia:** 56 times in 31 churches, among them the
   půlnoční at sv. Ignác, sv. Jakub, sv. Tomáš, sv. Jiljí and sv. Duch, from the archdiocese's export
   and parish pages (docs/review/2026-12-23-praha-gap.json).

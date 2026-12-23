@@ -37,6 +37,11 @@ node --test scripts/*.test.mjs   # release-mobile kit (keystore, listing, Androi
 npx playwright test   # e2e journeys (Chromium); run locally, not in CI — the map specs need
                       # tile network access (sandboxes without it: run the non-map specs)
 ```
+**Test for what is missing, not only for what shows** (Pavol, 23 Dec 2026): a filter, seasonal view or
+data pass is checked against the raw data for completeness, as `src/domain/views.data.test.ts` does for
+Vánoce, and against an independent list where one exists (docs/VANOCE-PASS.md › Lesson). A live check
+that finds some right rows proves nothing about the ones left out.
+
 Gate: typecheck · test · build must pass (CI: `.github/workflows/ci.yml` runs these three on
 push + PR). Block only on these. Playwright is a local pre-push check — the persona journeys
 write committed screenshots to `e2e/shots/` for visual review (Standard: persona testing is
