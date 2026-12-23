@@ -38,7 +38,7 @@ npx playwright test   # e2e journeys (Chromium); run locally, not in CI — the 
                       # tile network access (sandboxes without it: run the non-map specs)
 ```
 **Test for what is missing, not only for what shows** (Pavol, 23 Dec 2026): a filter, seasonal view or
-data pass is checked against the raw data for completeness, as `src/domain/views.data.test.ts` does for
+data pass is checked against the raw data for completeness, as `data/vanoce-view.test.mjs` does for
 Vánoce, and against an independent list where one exists (docs/VANOCE-PASS.md › Lesson). A live check
 that finds some right rows proves nothing about the ones left out.
 
