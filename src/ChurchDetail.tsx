@@ -10,7 +10,7 @@ import {
   type Service,
 } from './domain/data'
 import { nextOccurrences, pragueIsoDate, recentOccurrence } from './domain/occurrences'
-import { noteShownOnDay, noteUncertain, parseNote, runsAt } from './domain/notes'
+import { datedExclusionsOnDay, noteShownOnDay, noteUncertain, parseNote, runsAt } from './domain/notes'
 import { parseConfessionFromNote } from './domain/confession'
 import { dayLabel, fmtDateCz, fmtTime, withReferral } from './domain/format'
 import { dayLine, type Upcoming } from './domain/ranking'
@@ -771,7 +771,7 @@ export function ChurchDetail({
                             {s.time}
                           </p>
                           <div className="min-w-0 flex-1">
-                            <NoteText note={noteShownOnDay(s.note, s.days, day) ? s.note : ''} />
+                            <NoteText note={noteShownOnDay(s.note, s.days, day) ? datedExclusionsOnDay(s.note, day) : ''} />
                           </div>
                         </li>
                       ))}
@@ -966,7 +966,7 @@ function ServiceRow({
           {s.type || t('service_fallback')}
           {pausedNow && <span className="font-semibold text-rubric"> · {t('now_paused')}</span>}
         </p>
-        <NoteText note={noteShownOnDay(s.note, s.days, day) ? s.note : ''} />
+        <NoteText note={noteShownOnDay(s.note, s.days, day) ? datedExclusionsOnDay(s.note, day) : ''} />
         <p className="mt-0.5 space-x-2 text-sm empty:hidden">
           {s.lang !== 'česky' && <Chip label={langLabel(s.lang)} />}
           {s.greek && <Chip label={t('greek_chip')} />}

@@ -9,6 +9,8 @@ on:
     - cron: '17 2 3 * *' # 3rd of each month, 02:17 UTC
     - cron: '17 2 1 9 *' # 1 Sep — school year starts, summer schedules end
     - cron: '17 2 15 12 *' # 15 Dec — before the 20-24 Dec peak
+    - cron: '17 2 23 12 *' # 23 Dec — most parishes publish Christmas after the 4th Advent Sunday
+    - cron: '17 2 30 12 *' # 30 Dec — 31 Dec and 1 Jan
     - cron: '17 2 15 3 *' # 15 Mar + 5 Apr — Easter moves (22 Mar-25 Apr);
     - cron: '17 2 5 4 *' #   two runs bracket most Holy Weeks
   workflow_dispatch:
@@ -39,6 +41,11 @@ jobs:
 
       - name: Scrape registry (resumable, ≤3 req/s)
         run: node data/extract.mjs
+
+      # parish notices again on the fresh rows, and the Christmas rule (dropSuperseded): without this
+      # a December refresh would list weekly Masses that aren't held (idempotent)
+      - name: Apply parish notices
+        run: node data/corrections.mjs
 
       # A partial or broken scrape must never replace good data: require at
       # least 90% of the previous church count before committing anything.
