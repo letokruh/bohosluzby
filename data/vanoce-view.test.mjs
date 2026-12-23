@@ -58,4 +58,21 @@ describe('the Vánoce view leaves out no Christmas Mass in the data', () => {
         if (c.date && known.has(c.id) && inView(c.date, time) && !shown.has(`${c.id} ${c.date} ${minutes(time)}`)) missing.push(`${c.id} ${c.date} ${time}`)
     expect(missing).toEqual([])
   })
+
+  // ...and the other way round: no regular weekly Mass where the parish's Christmas times say otherwise
+  it('lists no weekly Mass that the dated ones replace, with or without the view', () => {
+    const wrong = []
+    for (const [offset, { date, from }] of dates.entries())
+      for (const u of selectUpcoming(now, { lat: 49.8, lng: 15.5 }, index, byId, NO_FILTERS, null, offset, { limit: Infinity })) {
+        const s = u.service
+        if ('date' in s || (s.type.trim() && !/mše|liturgi/i.test(s.type)) || (from && minutes(s.time) < minutes(from))) continue
+        const e = raw[u.church.id]
+        const dated = (e.x ?? []).filter((r) => r[0] === date && (r[4].trim() ? /mše|liturgi/i.test(r[4]) : !NOT_MASS.test(r[5])) && inView(date, r[1])).map((r) => minutes(r[1]))
+        const confirmed = (e.r ?? []).filter((r) => r[0] === date).map((r) => minutes(r[1]))
+        const listed = [...dated, ...confirmed]
+        // Christmas Eve without any announced time: Roman-rite weekly Masses go too (data/corrections.mjs)
+        if ((listed.length || (from && !s.greek)) && !listed.includes(minutes(s.time))) wrong.push(`${u.church.id} ${u.church.name} ${date} ${s.time}`)
+      }
+    expect(wrong).toEqual([])
+  })
 })
