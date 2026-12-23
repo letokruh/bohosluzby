@@ -66,5 +66,11 @@ blocked / error, `url_checked`, `note`); validate the JSON; reply with a five-li
 - [x] Vánoce pill: Pavol's OK on the shots (24 Nov); live in `views.json`.
 - [ ] The build Pavol submits carries the `24:00` fix (1.6 build 96 or later).
 
+## Lesson (23 Dec 2026)
+The Prague archdiocese publishes every church's dated Masses in one page,
+`https://katalog.apha.cz/api.php/export/worshipFrame` (Praha and central Bohemia). Comparing with it found
+56 missing times in an hour, among them the půlnoční at sv. Ignác and sv. Jiljí. Next season: compare with
+this export first, and refresh the registry in the last week.
+
 ## Limits
 No store submissions, no emails or posts, no contact with parishes, no Supabase writes.

@@ -457,13 +457,15 @@ export function seasonCityPage(input: Input & { checked?: string }): SeasonPage 
       : `${shown}: roráty v adventu ${advent.year} (${dateCz(advent.start)} – ${dateCz(advent.end)}) — v rejstříku ČBK zatím bez záznamu; kostely a kde čas ověřit.`
   } else {
     const year = christmasOf(today)
-    title = `Vánoce ${year} — půlnoční a mše svatá ${shown} | Kam na mši`
+    // the words people type go first: "půlnoční mše praha" (Pavol, 23 Dec 2026)
+    title = `Půlnoční mše ${shown} — Vánoce ${year}, časy v kostelech | Kam na mši`
+    const eve = sections[0].rows.length
     description = total
-      ? `${shown}: půlnoční a mše svatá o Vánocích ${year} (24.–26. 12.) — ${total} ${plural(total, 'bohoslužba', 'bohoslužby', 'bohoslužeb')} zapsaných na tyto dny, se zdrojem u každé.`
+      ? `Půlnoční mše ${shown}, Štědrý den 24. 12. ${year}: ${eve ? `${eve} ${plural(eve, 'odpolední nebo noční bohoslužba', 'odpolední a noční bohoslužby', 'odpoledních a nočních bohoslužeb')}` : 'zatím bez záznamu'}. K tomu mše 25. a 26. 12., celkem ${total} ${plural(total, 'čas', 'časy', 'časů')} v ${withRows.size} ${plural(withRows.size, 'kostele', 'kostelech', 'kostelech')}, se zdrojem.`
       : `${shown}: půlnoční a mše svatá o Vánocích ${year} (24.–26. 12.) — v rejstříku ČBK zatím bez záznamu na tyto dny; kostely a kde čas ověřit.`
   }
 
-  const h1 = kind === 'advent' ? `${crumb}: rorátní mše — ${esc(shown)}` : `${crumb}: půlnoční a mše svatá — ${esc(shown)}`
+  const h1 = kind === 'advent' ? `${crumb}: rorátní mše — ${esc(shown)}` : `Půlnoční a vánoční mše ${christmasOf(today)} — ${esc(shown)}`
   const body = `
       <main class="ordo-page ${kind}">
         <p class="crumbs"><a href="${SITE_ORIGIN}/">Kam na mši</a> › <a href="${SITE_ORIGIN}/${kind}/">${esc(crumb)}</a></p>
@@ -550,7 +552,7 @@ export function seasonHubPage(input: { kind: SeasonKind; towns: { name: string; 
   const { kind, towns, today, checked = '' } = input
   const { year, crumb } = header(kind, today)
   const url = `${SITE_ORIGIN}/${kind}/`
-  const title = kind === 'advent' ? `Roráty ${year} podle měst — rorátní mše v adventu | Kam na mši` : `Vánoce ${year} — půlnoční podle měst | Kam na mši`
+  const title = kind === 'advent' ? `Roráty ${year} podle měst — rorátní mše v adventu | Kam na mši` : `Půlnoční mše ${year} podle měst — časy v kostelech | Kam na mši`
   const lead =
     kind === 'advent'
       ? `Advent ${year} začíná ${dateCz(adventOf(today).start)}. Roráty podle měst, se zdrojem u každého řádku.`
@@ -565,7 +567,7 @@ export function seasonHubPage(input: { kind: SeasonKind; towns: { name: string; 
   const body = `
       <main class="ordo-page ${kind}">
         <p class="crumbs"><a href="${SITE_ORIGIN}/">Kam na mši</a></p>
-        <h1>${esc(crumb)}</h1>
+        <h1>${kind === 'advent' ? esc(crumb) : `Půlnoční a vánoční mše ${year} podle měst`}</h1>
         <p>${esc(lead)}</p>
         ${updatedHtml(today, checked)}
         <p class="small">Záznam v rejstříku ČBK nebo v ohláškách farností má zatím ${filled} ${plural(filled, 'město', 'města', 'měst')} z ${towns.length}. Stránky ostatních měst vyjmenují kostely a řeknou, kde čas ověřit.</p>

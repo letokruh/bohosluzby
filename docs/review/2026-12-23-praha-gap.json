@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-23",
+ "what": "Christmas gap check after Pavol's note that Prague Masses were missing: our 24-26 Dec rows compared with the Prague archdiocese catalogue export (198 churches, Praha + central Bohemia) and msevpraze.cz",
+ "records": 44,
+ "rows": 56,
+ "churches": 31,
+ "towns": {
+  "praha": 36,
+  "dobris": 1,
+  "dublovice": 1,
+  "horomerice": 1,
+  "jesenice": 1,
+  "jilove-u-prahy": 1,
+  "klecany": 3,
+  "kosova-hora": 1,
+  "lany": 1,
+  "nalzovice": 1,
+  "pocepice": 1,
+  "rakovnik": 1,
+  "ricany": 1,
+  "sedlcany": 3,
+  "uhlirske-janovice": 1,
+  "vlasim": 2
+ },
+ "review": {
+  "PASS": 19,
+  "FIX": 25,
+  "HOLD": 0,
+  "note": "24 fixes to quote wording, 1 note (Kosova Hora); 20 churches cross-checked on parish sites, no contradiction"
+ },
+ "held": [
+  "Praha-Hlubočepy sv. Filip a Jakub 24:00: only in the export; the parish calendar has its 24:00 at Barrandov"
+ ],
+ "dropped": [
+  "Rakovník 25 Dec 00:00 (same Mass as 24:00 on the 24th)"
+ ],
+ "why_missed": "The pass read parish sites one by one; the registry snapshot was from 15 Dec. The archdiocese export was not on the list of sources.",
+ "next": "Before Easter: compare with the export first (https://katalog.apha.cz/api.php/export/worshipFrame), and refresh the registry in the last week."
+}
