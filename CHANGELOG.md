@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas pass, day 4:** 11 notice records (17 rows, 5 churches) from the sites that had
+  not published by 22 Dec: Praha-Střešovice (půlnoční 23:59), sv. Jindřich (Czech, Slovak, Hungarian)
+  and Litoměřice. The Vánoce view lists 325 churches and 1113 services in 81 towns.
 - **Christmas pass, day 3:** 41 more notice records (64 rows, 17 churches), the last
   re-read before Christmas: Brno, Praha, Opava, Ostrava, Kutná Hora, Ústí nad Labem, Uherské Hradiště
   and Štípa. The Vánoce view lists 324 churches and 1109 services in 81 towns.

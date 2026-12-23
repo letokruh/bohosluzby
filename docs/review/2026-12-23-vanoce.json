@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-23",
+  "what": "Christmas pass day 4: the 20 sites not published by 22 Dec and svatykopecek.cz, read again",
+  "sites": [
+    {
+      "site": "http://www.svatyjindrich.cz",
+      "town": "praha",
+      "status": "ok",
+      "url_checked": "http://www.svatyjindrich.cz/bohosluzby/",
+      "note": "Weekly programme 20.-27. 12. 2026 is an image (PNG) on the Bohoslužby page: 24.12. 16:00 česká, 20:00 maďarská; 25.12. 8:30/9:30/11:00; 26.12. 11:00 slovenská. 'Štědrovečerní' for the two 24.12. Masses is my label (the table says Féria). Quote is a transcription of the image."
+    },
+    {
+      "site": "http://www.norbertstresovice.cz",
+      "town": "praha",
+      "status": "ok",
+      "url_checked": "http://www.norbertstresovice.cz/clanky/bohosluzby-a-ohlasky/informace-k-nedeli-20.-12.-2026.html",
+      "note": "Notice for 20.-27. 12.: 24.12. 23.59 půlnoční mše in kostel sv. Norberta, 25.12. and 26.12. 10.00 there. The parish writes the midnight Mass as 23.59; recorded as 23:59. Chapels (hospital, Břevnov) have no Christmas Mass in the notice."
+    },
+    {
+      "site": "https://www.farnostprahapodoli.cz",
+      "town": "praha",
+      "status": "blocked",
+      "url_checked": "https://www.farnostprahapodoli.cz",
+      "note": "HTTP 466 on the home page, no content; treated as a bot wall, not retried."
+    },
+    {
+      "site": "http://www.farnostbohnice.cz",
+      "town": "praha",
+      "status": "not-yet",
+      "url_checked": "http://www.farnostbohnice.cz/zpravy-a-aktuality/1661-mse-svate-od-13-12-do-20-12-2026",
+      "note": "Latest ohlášky (image, 16 Dec) cover 13.-20. 12. only; only note: jesličky in the church 25.-27. 12. 14.30-16.00. No Christmas Mass times."
+    },
+    {
+      "site": "https://opatstvi-emauzy.cz/bohosluzby/",
+      "town": "praha",
+      "status": "not-yet",
+      "url_checked": "https://opatstvi-emauzy.cz/bohosluzby/",
+      "note": "Bohoslužby page has no 2026 Christmas programme; no news section found on the site."
+    },
+    {
+      "site": "http://www.katedrala-petrov.cz",
+      "town": "brno",
+      "status": "not-yet",
+      "url_checked": "http://www.katedrala-petrov.cz/sluzby/",
+      "note": "Farní ohlášky on the site are from 6. 12. 2026; no Christmas programme."
+    },
+    {
+      "site": "http://ujezuitu.cz",
+      "town": "brno",
+      "status": "not-yet",
+      "url_checked": "https://ujezuitu.cz/aktualne/bohosluzby/",
+      "note": "Regular schedule only, 'may differ at Christmas'; no 2026 programme."
+    },
+    {
+      "site": "https://rkf-ostrava-michalkovice.webnode.cz/",
+      "town": "ostrava",
+      "status": "not-yet",
+      "url_checked": "https://rkf-ostrava-michalkovice.webnode.cz/bohosluzby/",
+      "note": "Regular winter schedule only; the page says the programme is posted on the church noticeboard."
+    },
+    {
+      "site": "http://farnost-hnevotin.webnode.cz",
+      "town": "olomouc",
+      "status": "not-yet",
+      "url_checked": "http://farnost-hnevotin.webnode.cz/mse/",
+      "note": "Regular schedule only (Fr 18:00, Su 8:30). The 'Dětská půlnoční mše' page is a photo page without date or time."
+    },
+    {
+      "site": "https://klasternihradisko.cz",
+      "town": "olomouc",
+      "status": "not-yet",
+      "url_checked": "https://klasternihradisko.cz/",
+      "note": "One-page site (sitemap: home + test page); no programme."
+    },
+    {
+      "site": "http://hodolany-farnost.cz",
+      "town": "olomouc",
+      "status": "not-yet",
+      "url_checked": "https://www.hodolany-farnost.cz/ohlasky/",
+      "note": "Ohlášky page is an embed of katedralaolomouc.cz, not the parish's own; calendar lists feast days only. No Christmas Mass times."
+    },
+    {
+      "site": "http://svatykopecek.cz",
+      "town": "olomouc",
+      "status": "held",
+      "url_checked": "http://svatykopecek.cz/PageDecision.asp?Page=Bohosluzby",
+      "note": "Site reachable now. Weekly list 21.-27. 12. 2026 has 24.12. 9:00, 16:00, 24:00; 25.12. 7:30, 10:00, 15:00; 26.12. 9:00, 15:00, but no column naming the church (basilica or sv. Barbora) in a two-church parish: held."
+    },
+    {
+      "site": "http://fma.cz/pcs",
+      "town": "plzen",
+      "status": "blocked",
+      "url_checked": "http://fma.cz/pcs",
+      "note": "HTTP 466 on the home page, no content; treated as a bot wall, not retried."
+    },
+    {
+      "site": "http://www.fatym.com",
+      "town": "znojmo",
+      "status": "not-yet",
+      "url_checked": "http://www.fatym.com/view.php?nazevclanku=bohosluzby-a-dalsi-behem-vanocniho-tydne&cisloclanku=2026120057",
+      "note": "Site is FATYM Vranov nad Dyjí; its Christmas week list (20.12.) names Šumná, Vratěnín, Olbramkostel, Lančov, Štítary, Plenkovice, Vranov, not Přímětice. Přímětice has only the regular schedule (Su 9:30, Tu/Fr 18:00)."
+    },
+    {
+      "site": "http://farnosttroubky.cz",
+      "town": "prerov",
+      "status": "held",
+      "url_checked": "http://farnosttroubky.cz/bohosluzby-a-ohlasky/",
+      "note": "Weekly PDF 20.-27. 12. 2026: 24.12. 15:00 vigilijní vánoční mše, 25.12. 8:00, 26.12. 8:00, all 'Troubky'. The registry church here is kaple sv. Martina (a Přerov chapel), not the Troubky parish church, so the notice does not name it: held."
+    },
+    {
+      "site": "http://www.farnostplanice.cz",
+      "town": "klatovy",
+      "status": "not-yet",
+      "url_checked": "http://www.farnostplanice.cz/clanky/bohosluzby.html",
+      "note": "Regular schedule only; last news item Nov 2026."
+    },
+    {
+      "site": "http://farnostzlamanka.cz",
+      "town": "kromeriz",
+      "status": "not-yet",
+      "url_checked": "http://farnostzlamanka.cz/sluzby/",
+      "note": "Regular schedule only; aktuality and ohlášky pages have no Christmas programme."
+    },
+    {
+      "site": "http://www.farnost-litomerice.cz",
+      "town": "litomerice",
+      "status": "ok",
+      "url_checked": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+      "note": "Vánoční bohoslužby 2026 (22. 12. 2026). Records for Všech svatých (24./25./26.12.), sv. Vojtěcha (26.12. 18:00), kaple sv. Štěpána in the hospic (26.12. 16:00). Kostel sv. Jakuba and the other two chapels are not in the notice. Velké Žernoseky, Počaply, Libochovany are not in this group's ids. 21:30 on 24.12. labelled štědrovečerní by me."
+    },
+    {
+      "site": "http://www.reckokatolikkv.estranky.cz",
+      "town": "cheb",
+      "status": "not-yet",
+      "url_checked": "http://www.reckokatolikkv.estranky.cz/",
+      "note": "Christmas pages on the site are from 2024 (K. Vary, Cheb); no 2026 notice."
+    },
+    {
+      "site": "http://www.reckokatolikkv.estranky.cz",
+      "town": "karlovy-vary",
+      "status": "not-yet",
+      "url_checked": "http://www.reckokatolikkv.estranky.cz/",
+      "note": "Christmas pages on the site are from 2024 (K. Vary, Cheb); no 2026 notice."
+    },
+    {
+      "site": "http://www.farnost-kv.cz",
+      "town": "karlovy-vary",
+      "status": "not-yet",
+      "url_checked": "http://www.farnost-kv.cz/bohosluzby/",
+      "note": "Only Christmas news is dated 11. 12. 2023; regular schedule otherwise."
+    }
+  ],
+  "records": 11,
+  "rows": 17,
+  "churches": 5,
+  "towns": [
+    "litomerice",
+    "praha"
+  ],
+  "review": "Independent re-read of all 3 sources (2 pages, 1 PNG schedule): 10 pass, 1 fixed (sv. Jindřich 24 Dec 16:00 is Slovak, not Czech).",
+  "held": [
+    {
+      "site": "http://svatykopecek.cz",
+      "town": "olomouc",
+      "status": "held",
+      "url_checked": "http://svatykopecek.cz/PageDecision.asp?Page=Bohosluzby",
+      "note": "Site reachable now. Weekly list 21.-27. 12. 2026 has 24.12. 9:00, 16:00, 24:00; 25.12. 7:30, 10:00, 15:00; 26.12. 9:00, 15:00, but no column naming the church (basilica or sv. Barbora) in a two-church parish: held."
+    },
+    {
+      "site": "http://farnosttroubky.cz",
+      "town": "prerov",
+      "status": "held",
+      "url_checked": "http://farnosttroubky.cz/bohosluzby-a-ohlasky/",
+      "note": "Weekly PDF 20.-27. 12. 2026: 24.12. 15:00 vigilijní vánoční mše, 25.12. 8:00, 26.12. 8:00, all 'Troubky'. The registry church here is kaple sv. Martina (a Přerov chapel), not the Troubky parish church, so the notice does not name it: held."
+    }
+  ],
+  "blocked": [
+    {
+      "site": "https://www.farnostprahapodoli.cz",
+      "town": "praha",
+      "status": "blocked",
+      "url_checked": "https://www.farnostprahapodoli.cz",
+      "note": "HTTP 466 on the home page, no content; treated as a bot wall, not retried."
+    },
+    {
+      "site": "http://fma.cz/pcs",
+      "town": "plzen",
+      "status": "blocked",
+      "url_checked": "http://fma.cz/pcs",
+      "note": "HTTP 466 on the home page, no content; treated as a bot wall, not retried."
+    }
+  ],
+  "not_yet": [
+    "http://www.farnostbohnice.cz",
+    "https://opatstvi-emauzy.cz/bohosluzby/",
+    "http://www.katedrala-petrov.cz",
+    "http://ujezuitu.cz",
+    "https://rkf-ostrava-michalkovice.webnode.cz/",
+    "http://farnost-hnevotin.webnode.cz",
+    "https://klasternihradisko.cz",
+    "http://hodolany-farnost.cz",
+    "http://www.fatym.com",
+    "http://www.farnostplanice.cz",
+    "http://farnostzlamanka.cz",
+    "http://www.reckokatolikkv.estranky.cz",
+    "http://www.reckokatolikkv.estranky.cz",
+    "http://www.farnost-kv.cz"
+  ]
+}

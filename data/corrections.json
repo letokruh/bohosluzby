@@ -10376,6 +10376,239 @@
    "quote": "Sobota 26. prosince 8:00 9:30 11:00 Sedlec Malín Záboří n. Labem Svátek sv. Štěpána, prvomučedníka",
    "checked": "2026-12-22",
    "reviewed": "2026-12-22"
+  },
+  {
+   "id": "100077",
+   "church": "farní kostel sv. Norberta, Praha-Střešovice",
+   "town": "praha",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "23:59",
+     "mše sv.",
+     "půlnoční"
+    ]
+   ],
+   "source": "http://www.norbertstresovice.cz/clanky/bohosluzby-a-ohlasky/informace-k-nedeli-20.-12.-2026.html",
+   "source_date": "Informace k neděli 20. 12. 2026",
+   "quote": "ČTVRTEK 24.12. – Štědrý den o 23.59 – kostel sv, Norberta - půlnoční mše - „Rybovka“",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "100077",
+   "church": "farní kostel sv. Norberta, Praha-Střešovice",
+   "town": "praha",
+   "date": "2026-12-25",
+   "add": [
+    [
+     "10:00",
+     "mše sv.",
+     "slavnost Narození Páně"
+    ]
+   ],
+   "source": "http://www.norbertstresovice.cz/clanky/bohosluzby-a-ohlasky/informace-k-nedeli-20.-12.-2026.html",
+   "source_date": "Informace k neděli 20. 12. 2026",
+   "quote": "PÁTEK 25.12. – Boží Hod Vánoční o 1O.00 – kostel sv. Norberta - mše sv.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "100077",
+   "church": "farní kostel sv. Norberta, Praha-Střešovice",
+   "town": "praha",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "10:00",
+     "mše sv.",
+     "svátek sv. Štěpána"
+    ]
+   ],
+   "source": "http://www.norbertstresovice.cz/clanky/bohosluzby-a-ohlasky/informace-k-nedeli-20.-12.-2026.html",
+   "source_date": "Informace k neděli 20. 12. 2026",
+   "quote": "SOBOTA 26.12. – sv. Štěpán o 10.00 – kostel sv. Norberta – mše sv.",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "100014",
+   "church": "farní kostel sv. Jindřicha a Kunhuty, Praha-Nové Město",
+   "town": "praha",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "16:00",
+     "mše sv.",
+     "štědrovečerní",
+     "slovensky"
+    ],
+    [
+     "20:00",
+     "mše sv.",
+     "štědrovečerní",
+     "maďarsky"
+    ]
+   ],
+   "source": "http://www.svatyjindrich.cz/bohosluzby/",
+   "source_date": "Sväté omše v kostole sv. Jindřicha, týden od 20. 12. 2026 (obrázek na stránce Bohoslužby)",
+   "quote": "24.12. Štvrtok Féria 16:00 slovenská; 20:00 maďarská",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "100014",
+   "church": "farní kostel sv. Jindřicha a Kunhuty, Praha-Nové Město",
+   "town": "praha",
+   "date": "2026-12-25",
+   "add": [
+    [
+     "08:30",
+     "mše sv.",
+     "slavnost Narození Páně"
+    ],
+    [
+     "09:30",
+     "mše sv.",
+     "slavnost Narození Páně",
+     "maďarsky"
+    ],
+    [
+     "11:00",
+     "mše sv.",
+     "slavnost Narození Páně",
+     "slovensky"
+    ]
+   ],
+   "source": "http://www.svatyjindrich.cz/bohosluzby/",
+   "source_date": "Sväté omše v kostole sv. Jindřicha, týden od 20. 12. 2026 (obrázek na stránce Bohoslužby)",
+   "quote": "25.12. Piatok Narodenie Pána 8:30 česká; 9:30 maďarská; 11:00 slovenská",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "100014",
+   "church": "farní kostel sv. Jindřicha a Kunhuty, Praha-Nové Město",
+   "town": "praha",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "11:00",
+     "mše sv.",
+     "svátek sv. Štěpána",
+     "slovensky"
+    ]
+   ],
+   "source": "http://www.svatyjindrich.cz/bohosluzby/",
+   "source_date": "Sväté omše v kostole sv. Jindřicha, týden od 20. 12. 2026 (obrázek na stránce Bohoslužby)",
+   "quote": "26.12. Sobota Svätého Štefana, prvého mučeníka 11:00 slovenská",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "2000278",
+   "church": "děkanský kostel Všech svatých, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "16:00",
+     "mše sv.",
+     "štědrovečerní"
+    ],
+    [
+     "21:30",
+     "mše sv.",
+     "štědrovečerní"
+    ],
+    [
+     "24:00",
+     "mše sv.",
+     "půlnoční"
+    ]
+   ],
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "24.12. Štědrý den (čtvrtek) 16.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích 21.30 hod. Mše sv. v kostele Všech svatých v Litoměřicích … 24.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "2000278",
+   "church": "děkanský kostel Všech svatých, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-25",
+   "add": [
+    [
+     "09:00",
+     "mše sv.",
+     "slavnost Narození Páně"
+    ],
+    [
+     "18:00",
+     "mše sv.",
+     "slavnost Narození Páně"
+    ]
+   ],
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "25.12. Slavnost NAROZENÍ PÁNĚ (pátek) 9.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích … 18.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "2000278",
+   "church": "děkanský kostel Všech svatých, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "10:00",
+     "mše sv.",
+     "svátek sv. Štěpána"
+    ]
+   ],
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "26.12. Svátek - slavnost svatého Štěpána (sobota) 10.00 hod. Mše sv. v kostele Všech svatých v Litoměřicích",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "2000276",
+   "church": "filiální kostel sv. Vojtěcha, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "18:00",
+     "mše sv.",
+     "svátek sv. Štěpána"
+    ]
+   ],
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "18.00 hod. Mše sv. v kostele sv. Vojtěcha v Litoměřicích",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "20001842",
+   "church": "kaple sv. Štěpána, Hospic sv. Štěpána, Litoměřice",
+   "town": "litomerice",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "16:00",
+     "mše sv.",
+     "svátek sv. Štěpána, poutní"
+    ]
+   ],
+   "source": "http://www.farnost-litomerice.cz/clanky/Vanocni-bohosluzby-2026.html",
+   "source_date": "Vánoční bohoslužby 2026 v Litoměřicích a okolí, 22. 12. 2026",
+   "quote": "16.00 hod. Poutní mše sv. v kapli sv. Štěpána v Hospici sv. Štěpána",
+   "checked": "2026-12-23",
+   "reviewed": "2026-12-23"
   }
  ],
  "standing": [
