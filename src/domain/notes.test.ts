@@ -2,7 +2,7 @@
 // provably doesn't run ("mimo červenec a srpen"). Only provable exclusions
 // exclude; unparseable conditional notes stay visible and are flagged uncertain.
 import { describe, expect, it } from 'vitest'
-import { parseNote, noteUncertain, noteShownOnDay, withoutDatedExclusions } from './notes'
+import { datedExclusionsOnDay, parseNote, noteUncertain, noteShownOnDay, withoutDatedExclusions } from './notes'
 
 const runs = (note: string, iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -516,5 +516,20 @@ describe('withoutDatedExclusions — for rows shown on one date', () => {
     expect(withoutDatedExclusions('kromě července a srpna')).toBe('kromě července a srpna')
     expect(withoutDatedExclusions('kromě 1. soboty v měsíci')).toBe('kromě 1. soboty v měsíci')
     expect(withoutDatedExclusions('')).toBe('')
+  })
+})
+
+// 23 Dec 2026: Strahov's weekday Mass got "kromě 25. 12. 2026, kromě 26. 12. 2026" and every weekday showed both
+describe('datedExclusionsOnDay — the weekly ordo names a date only under its weekday', () => {
+  const note = 'mimo červenec, kromě 25. 12. 2026, kromě 26. 12. 2026'
+  it('Friday keeps the 25th, Saturday the 26th, Monday neither', () => {
+    expect(datedExclusionsOnDay(note, 5)).toBe('mimo červenec, kromě 25. 12. 2026')
+    expect(datedExclusionsOnDay(note, 6)).toBe('mimo červenec, kromě 26. 12. 2026')
+    expect(datedExclusionsOnDay(note, 1)).toBe('mimo červenec')
+    expect(datedExclusionsOnDay('kromě 24. 12. 2026', 7)).toBe('')
+  })
+  it('other notes stay as they are', () => {
+    expect(datedExclusionsOnDay('kromě měsíce května', 1)).toBe('kromě měsíce května')
+    expect(datedExclusionsOnDay('', 1)).toBe('')
   })
 })

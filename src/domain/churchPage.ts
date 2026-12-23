@@ -5,6 +5,7 @@
 // source and its date — and the stale warning the app shows.
 // Node imports this via type stripping: explicit .ts specifiers, types only
 // from elsewhere.
+import { datedExclusionsOnDay } from './notes.ts'
 import { churchFeastSection, feastEvents } from './feast.ts'
 import { patronDateLabel, patronOfChurch } from './patron.ts'
 import { isConfession, isStale, normalizeLang } from './registry.ts'
@@ -109,7 +110,7 @@ function byDay(rows: Row[], text: (r: Row) => string): string {
     const toMin = (t: string) => { const m = /^(\d{1,2}):(\d{2})/.exec(t); return m ? +m[1] * 60 + +m[2] : 0 }
     const items = rows.filter((r) => r[0].includes(day)).sort((a, b) => toMin(a[1]) - toMin(b[1]))
     if (items.length === 0) return ''
-    return `<h3>${DAY_NAME[day]}</h3>\n<ul>${items.map((r) => `<li>${esc(text(r))}</li>`).join('')}</ul>`
+    return `<h3>${DAY_NAME[day]}</h3>\n<ul>${items.map((r) => `<li>${esc(text([r[0], r[1], r[2], r[3], r[4], datedExclusionsOnDay(r[5], Number(day))] as Row))}</li>`).join('')}</ul>`
   }).join('\n')
 }
 

@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas days list only Masses that are held:** a regular weekly Mass is no longer shown on
+  24 (from 15:00), 25 or 26 Dec when the parish's Christmas times say otherwise, nor on Christmas Eve
+  where nothing is announced (Petrovice 18:00, Strahov 18:00). Data only, so installed apps get it too.
 - **The Vánoce view shows every Christmas Mass:** it knew them only by words like "půlnoční", so about
   2,000 dated services were missing (Petrovice 24 Dec 16:30; whole dioceses that write just "Vánoce").
   Fixed in `views.json`, so installed apps get it over the air.

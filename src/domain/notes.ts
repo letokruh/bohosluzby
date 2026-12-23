@@ -504,3 +504,16 @@ export function withoutDatedExclusions(note: string): string {
     .replace(/^\s*[,;]\s*/, '')
     .trim()
 }
+
+/** The note for one weekday (1 = Monday … 7) of the weekly ordo: "kromě 25. 12. 2026" only where
+ * that date falls on the weekday. A row for Mon–Sat otherwise shows Christmas under all six. */
+export function datedExclusionsOnDay(note: string, day: number): string {
+  if (!note || !/kromě/i.test(note)) return note
+  return note
+    .replace(DATED_EXCL_PART, (part) => {
+      const [, d, m, y] = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(part)!
+      return (new Date(Date.UTC(+y, +m - 1, +d)).getUTCDay() || 7) === day ? part : ''
+    })
+    .replace(/^\s*[,;]\s*/, '')
+    .trim()
+}

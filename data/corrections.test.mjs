@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding } from './corrections.mjs'
+import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded } from './corrections.mjs'
 import { normUrls } from './extract.mjs'
 import { servicesOn } from '../src/domain/feast.ts'
 
@@ -245,4 +245,46 @@ describe('the committed data carries every correction', () => {
           expect(r[5]).toContain(exceptDate(c.date))
     })
   }
+})
+
+// Pavol, 23 Dec 2026: "list masses that take place and don't list those that don't". Parish notices
+// that Christmas: a regular weekly Mass was held in 3 of 58 cases on Christmas Eve from 15:00, 25 of
+// 111 on the 25th, 30 of 86 on the 26th. Dated rows replace the weekly ones, unless a notice confirms.
+describe('dropSuperseded: Christmas times replace the weekly ones', () => {
+  const S = (days, time, note = '', type = 'mše sv.') => [days, time, 'česky', 0, type, note]
+  const X = (date, time, type = 'mše sv.', note = '') => [date, time, 'česky', 0, type, note]
+  const run = (e, today = '2026-12-23') => {
+    const shards = { c: { a: { s: [], ...e } } }
+    const dropped = dropSuperseded(shards, today)
+    return { notes: shards.c.a.s.map((r) => r[5]), dropped, shards }
+  }
+  it('Petrovice: 16:30 and 24:00 are dated, so the Thursday 18:00 is not held on the 24th', () => {
+    const { notes, dropped } = run({ s: [S('46', '18:00')], x: [X('2026-12-24', '16:30'), X('2026-12-24', '24:00')] })
+    expect(notes).toEqual(['kromě 24. 12. 2026'])
+    expect(dropped).toEqual(['a 2026-12-24 18:00'])
+  })
+  it('keeps a weekly Mass that a notice confirms, or that is dated at the same time', () => {
+    expect(run({ s: [S('5', '18:00'), S('5', '09:00')], x: [X('2026-12-25', '10:30'), X('2026-12-25', '9:00 - 10:00')], r: [['2026-12-25', '18:00', 'slavnost Narození Páně']] }).dropped).toEqual([])
+  })
+  it('the morning of the 24th is still Advent: untouched', () => {
+    expect(run({ s: [S('4', '07:00')], x: [X('2026-12-24', '16:00')] }).dropped).toEqual([])
+  })
+  it('Christmas Eve from 15:00 needs a dated time even where the parish announced nothing; the 25th does not', () => {
+    expect(run({ s: [S('45', '18:00')] }).dropped).toEqual(['a 2026-12-24 18:00'])
+  })
+  it('a Greek-Catholic liturgy on Christmas Eve stays unless the church has a dated one', () => {
+    const greek = ['4', '17:00', 'česky', 1, 'sv. liturgie', '']
+    expect(run({ s: [[...greek]] }).dropped).toEqual([])
+    expect(run({ s: [[...greek]], x: [X('2026-12-24', '15:00', 'sv. liturgie')] }).dropped).toHaveLength(1)
+  })
+  it('only a dated Mass replaces a Mass: not a concert or a bohoslužba slova, and adoration stays', () => {
+    expect(run({ s: [S('5', '18:00')], x: [X('2026-12-25', '15:00', 'duchovní koncert'), X('2026-12-25', '16:00', '', 'Vánoce, bohoslužba slova')] }).dropped).toEqual([])
+    expect(run({ s: [S('5', '17:00', '', 'adorace')], x: [X('2026-12-25', '09:00')] }).dropped).toEqual([])
+  })
+  it('keeps the note, runs twice without change, and does nothing outside December', () => {
+    const { notes, shards } = run({ s: [S('5', '18:00', 'mimo červenec až srpen')], x: [X('2026-12-25', '09:00')] })
+    expect(notes).toEqual(['mimo červenec až srpen, kromě 25. 12. 2026'])
+    expect(dropSuperseded(shards, '2026-12-23')).toEqual([])
+    expect(run({ s: [S('5', '18:00')], x: [X('2026-12-25', '09:00')] }, '2026-10-01').dropped).toEqual([])
+  })
 })

@@ -212,6 +212,49 @@ export function applyCorrections(shards, corrections, today = new Date().toISOSt
   return { applied, missing, confirmed }
 }
 
+const isMassRow = (type, note) => (type.trim() ? /mše|liturgi/i.test(type) : !NOT_A_MASS.test(note))
+// rows without a type say what they are in the note; these are the ones that aren't a Mass
+const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém|jesli|setkání|chvály|otevřen/i
+
+/**
+ * The parish's Christmas times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take
+ * place and don't list those that don't"). On 24 (from 15:00), 25 and 26 Dec a weekly Mass gets
+ * "kromě D. M. YYYY" when the church has a dated Mass that day at other times. A time a notice
+ * confirms (`r`) or that is dated too stays. On Christmas Eve this also holds where nothing is
+ * announced: notices kept 3 of 58 weekly evening Masses that day (Roman rite; Greek-Catholic
+ * rows need a dated time). Runs in December only.
+ */
+export function dropSuperseded(shards, today = new Date().toISOString().slice(0, 10)) {
+  const year = today.slice(0, 4)
+  if (today < `${year}-12-01` || today > `${year}-12-26`) return []
+  const dropped = []
+  for (const day of [24, 25, 26]) {
+    const iso = `${year}-12-${day}`
+    if (iso < today) continue
+    const dow = String(new Date(Date.UTC(+year, 11, day)).getUTCDay() || 7)
+    const inScope = (time) => day !== 24 || toMin(time) >= 15 * 60
+    for (const data of Object.values(shards))
+      for (const [id, entry] of Object.entries(data)) {
+        const listed = new Set([
+          ...(entry.x ?? []).filter((r) => r[0] === iso && inScope(r[1]) && isMassRow(r[4], r[5])).map((r) => toMin(r[1])),
+          ...(entry.r ?? []).filter((r) => r[0] === iso).map((r) => toMin(r[1])),
+        ])
+        if (!listed.size && day !== 24) continue
+        for (const r of entry.s) {
+          if (!listed.size && r[3]) continue // Greek-Catholic: its own Christmas Eve, no evidence here
+          if (!r[0].includes(dow) || !inScope(r[1]) || listed.has(toMin(r[1])) || !isMassRow(r[4], '')) continue
+          if (!parseNote(r[5]).runsOn(+year, 12, day)) continue
+          const note = r[5].trim().replace(/[.,;]$/, '')
+          const next = note ? `${note}, ${exceptDate(iso)}` : exceptDate(iso)
+          if (parseNote(next).runsOn(+year, 12, day)) continue // a note the parser can't combine: leave it
+          r[5] = next
+          dropped.push(`${id} ${iso} ${r[1]}`)
+        }
+      }
+  }
+  return dropped
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = `${HERE}../public/data`
   const dir = `${out}/services`
@@ -222,6 +265,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const indexBefore = JSON.stringify(index)
   const standing = applyStanding(index, shards, loadStanding())
   const { applied, missing, confirmed } = applyCorrections(shards, loadCorrections())
+  const superseded = dropSuperseded(shards)
   missing.push(...standing.missing)
   if (missing.length) console.error(`corrections: not applied: ${missing.join('; ')}`)
   if (JSON.stringify(index) !== indexBefore) writeFileSync(`${out}/churches.json`, JSON.stringify(index))
@@ -230,6 +274,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (text !== before[cell]) writeFileSync(`${dir}/${cell}.json`, text)
   }
   if (confirmed.length) console.log(`corrections: ${confirmed.length} confirmed by a weekly row already (no dated copy)`)
+  if (superseded.length) console.log(`corrections: ${superseded.length} weekly Mass(es) replaced by Christmas times`)
   console.log(`corrections: standing ${standing.applied.length}: ${standing.applied.join('; ')}`)
   console.log(`corrections: ${applied.length} change(s)${applied.length ? ': ' + applied.join('; ') : ''}`)
 }
