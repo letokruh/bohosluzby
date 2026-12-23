@@ -124,9 +124,20 @@ describe('a dated view (the shape Christmas will use)', () => {
 // It keeps what the Christmas notices give, never a weekly row.
 describe('the Vánoce pill (views.json)', () => {
   const vanoce = VIEWS.find((v) => v.id === 'vanoce')!
+
+  // Pavol, 23 Dec 2026: Petrovice's 16:30 on Christmas Eve ("mše sv.", "pro rodiny s dětmi") was missing,
+  // with ~2,000 more: the pill knew a Christmas Mass only by words like "půlnoční".
+  it('keeps every Mass dated for the days, named or not; a weekly one still needs a notice', () => {
+    expect(viewLabel(vanoce, up(extra('2026-12-24', '16:30', 'mše sv.', 'pro rodiny s dětmi'), '2026-12-24', '16:30'), svc())).toBe('pro rodiny s dětmi')
+    expect(viewLabel(vanoce, up(extra('2026-12-25', '10:00', 'mše sv.', ''), '2026-12-25', '10:00'), svc())).toBe('mše sv.')
+    expect(viewLabel(vanoce, up(extra('2026-12-26', '10:00', '', 'Vánoce'), '2026-12-26', '10:00'), svc())).toBe('Vánoce')
+    expect(viewLabel(vanoce, up(extra('2026-12-24', '17:00', 'nešpory', ''), '2026-12-24', '17:00'), svc())).toBeNull()
+    expect(viewLabel(vanoce, up(weekly('4', '18:00', 'mše sv.'), '2026-12-24', '18:00'), svc())).toBeNull()
+  })
   it('is a valid entry, and matches the words every Christmas record must carry', () => {
     expect(vanoce?.id).toBe('vanoce')
-    expect(vanoce.match.text).toEqual(VANOCE_WORDS)
+    // any Mass dated for these days counts, and other dioceses' rows say only "Vánoce"
+    expect(vanoce.match.text).toEqual([...VANOCE_WORDS, 'mše', 'vánoc'])
     expect(vanoce.match.mark).toEqual(VANOCE_WORDS)
   })
   it('a notice row: the půlnoční (24:00, the last instant of the 24th) and the 25th', () => {

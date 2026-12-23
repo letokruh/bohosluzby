@@ -86,3 +86,59 @@ describe('MapView with a seasonal view (roráty)', () => {
   })
 })
 
+
+// Pavol, 23 Dec 2026: with Vánoce on, a chapel with Christmas Eve Masses at 16:00 and 24:00
+// showed "thu 16:00" alone, as if it had no půlnoční. The +N counts what the view keeps that day.
+describe('MapView with Vánoce on: a church with more Christmas Masses that day says so', () => {
+  const vanoce = parseViews(viewsJson).find((v) => v.id === 'vanoce')!
+  const C = at('9', 14.417)
+  const X = (d: string, h: string, note: string) => [d, h, 'česky', 0, 'mše sv.', note]
+  // a morning Advent Mass (not the view's), 16:00 and 24:00 on the 24th, two on the 25th
+  const shard = {
+    '9': {
+      u: '2026-12-01', p: '', pa: '', c: [], s: [],
+      x: [
+        X('2026-12-24', '07:00', 'rorátní'),
+        X('2026-12-24', '16:00', 'štědrovečerní, pro děti'),
+        X('2026-12-24', '24:00', 'půlnoční'),
+        X('2026-12-25', '09:00', 'slavnost Narození Páně'),
+        X('2026-12-25', '11:00', 'slavnost Narození Páně'),
+      ],
+    },
+  }
+  const props = { origin: { lat: C.lat, lng: C.lng }, churches: [C], filters: NO_FILTERS, cas: null, day: 'now' as const, view: vanoce, onOpen: () => {}, onNavigate: () => {} }
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(393)
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600)
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(shard), { status: 200 })))
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-23T21:00:00Z'))
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+  const chip = (c: HTMLElement) => c.querySelector('.map-chip') as HTMLElement | null
+
+  it('16:00 and 24:00 on the 24th: "čt 16:00+1", the 25th is not counted', async () => {
+    const { container } = render(<MapView {...props} now={new Date()} />)
+    await waitFor(() => expect(chip(container)?.textContent).toBe('čt 16:00+1'))
+  })
+
+  it('the last one that day has no count: "24:00" after the 16:00 has begun', async () => {
+    vi.setSystemTime(new Date('2026-12-24T17:00:00Z'))
+    const { container } = render(<MapView {...props} now={new Date()} />)
+    await waitFor(() => expect(chip(container)?.textContent).toBe('24:00'))
+  })
+
+  it('a tap opens on the Mass the chip shows, not the morning one the view leaves out', async () => {
+    const { container } = render(<MapView {...props} now={new Date()} />)
+    await waitFor(() => expect(chip(container)).not.toBeNull())
+    chip(container)!.click()
+    await waitFor(() => expect(container.querySelector('.map-pop-row--next .map-pop-time')?.textContent).toBe('16:00'))
+    expect([...container.querySelectorAll('.map-pop-time')].map((e) => e.textContent)).toContain('24:00')
+    // what the view leaves out is dimmed, like any row a filter excludes
+    expect([...container.querySelectorAll('.map-pop-row--off .map-pop-time')].map((e) => e.textContent)).toEqual(['07:00'])
+  })
+})

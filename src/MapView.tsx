@@ -42,6 +42,22 @@ const witnessTiers = (church: Church, u: Upcoming): { slot?: Aggregate; church: 
 const hasWitness = (t: { slot?: Aggregate; church: Aggregate }): boolean =>
   (t.slot?.chips.length ?? 0) > 0 || t.church.chips.length > 0
 
+/** The list's rule for a seasonal view (App rows): its days in order, only the services it keeps. */
+const viewUpcoming = (
+  view: ViewSpec,
+  now: Date,
+  origin: Parameters<typeof selectUpcoming>[1],
+  churches: Church[],
+  byId: Map<string, ChurchServices>,
+  filters: Filters,
+  cas: Parameters<typeof selectUpcoming>[5],
+): Upcoming[] =>
+  viewDays(view, now).flatMap((d) =>
+    selectUpcoming(now, origin, churches, byId, filters, cas, d, { limit: Infinity }).filter(
+      (u) => viewLabel(view, u, byId.get(u.church.id)) !== null,
+    ),
+  )
+
 /** A bare time on a pin reads as TODAY — on "hned" a church's next mass can be
  * days out, so a not-today chip carries its weekday ("út 15:00") and greys. */
 const chipIcon = (label: string, more: number, otherDay: boolean, witnessed: boolean, nonMass: boolean) =>
@@ -231,7 +247,10 @@ export default function MapView({
       if (stale) return
       const now = nowRef.current // the clock the chip was drawn with
       const byId = new Map(svc ? [[church.id, svc]] : [])
-      const next = selectUpcoming(now, origin, [church], byId, filters, cas, day, { limit: 1 })[0]
+      // with a view on, the Mass the chip shows, not one the view leaves out
+      const next = (view
+        ? viewUpcoming(view, now, origin, [church], byId, filters, cas)
+        : selectUpcoming(now, origin, [church], byId, filters, cas, day, { limit: 1 }))[0]
       // honesty: nothing for the active selection — lead with that, then the
       // church's real next service (no filters, whenever it is)
       const focus =
@@ -276,7 +295,7 @@ export default function MapView({
           row.className =
             'map-pop-row' +
             (from + i === at ? ' map-pop-row--next' : '') +
-            (next && matches(u.service) ? '' : ' map-pop-row--off')
+            (next && matches(u.service) && (!view || viewLabel(view, u, svc) !== null) ? '' : ' map-pop-row--off')
           const time = document.createElement('span')
           time.className = 'map-pop-time'
           time.textContent = fmtTime(u.start)
@@ -449,13 +468,15 @@ export default function MapView({
       for (const shard of shards) for (const [id, s] of shard) byId.set(id, s)
       // the SAME selector as the seznam — a chip on the map is a row in the list
       const matched = new Map<string, Upcoming>()
+      // with a view on: the later start times it keeps on the chip's day, for the "+N"
+      const viewLater = new Map<string, Set<number>>()
       if (view) {
-        // the list's rule (App rows): the view's days, only the services the view keeps
-        for (const d of viewDays(view, now))
-          for (const u of selectUpcoming(now, origin, visible, byId, filters, cas, d, { limit: Infinity })) {
-            if (matched.has(u.church.id) || viewLabel(view, u, byId.get(u.church.id)) === null) continue
-            matched.set(u.church.id, u) // days run in order: the first kept is the next
-          }
+        for (const u of viewUpcoming(view, now, origin, visible, byId, filters, cas)) {
+          const first = matched.get(u.church.id)
+          if (!first) matched.set(u.church.id, u) // days run in order: the first kept is the next
+          else if (u.start.getTime() > first.start.getTime() && samePragueDay(u.start, first.start))
+            viewLater.set(u.church.id, (viewLater.get(u.church.id) ?? new Set()).add(u.start.getTime()))
+        }
       } else {
         for (const u of selectUpcoming(now, origin, visible, byId, filters, cas, day, { limit: Infinity })) {
           if (!matched.has(u.church.id)) matched.set(u.church.id, u) // ordo: keep the day's earliest
@@ -527,7 +548,9 @@ export default function MapView({
           const otherDay = chip?.otherDay ?? false
           // "7:30⁺²": further services that day the same filters let through
           // (Pavol, 2026-10-25 — the 9:00 and 11:00 hid behind a tap)
-          const more = next && !view
+          const more = view
+            ? (viewLater.get(church.id)?.size ?? 0) // same rule, the view's services (Pavol, 2026-12-23)
+            : next
             ? selectUpcoming(now, origin, [church], byId, filters, cas,
                 Math.round((pragueDay(next.start).getTime() - pragueDay(now).getTime()) / 86_400_000),
               ).filter((u) => u.start.getTime() > next.start.getTime()).length
