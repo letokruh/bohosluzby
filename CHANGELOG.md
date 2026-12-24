@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Churches that showed no Christmas time at all:** 181 with a Sunday Mass were looked up one by one, together with the
+  questions the new checking tool raised (docs/OHLASKY.md, separate PR). Each record re-read by a second reader. Vápenná's midnight Mass carries a
+  warning: the diocese says 22:00, the deanery 24:00.
 - **Christmas times searched for once more:** 717 more church-days from parish sites, posters, municipal pages and
   krestanskevanoce.cz, each re-read by a second reader. 73% of churches now have confirmed Christmas times.
 - **The whole Ostrava-Opava diocese has its Christmas times:** 1,266 church-days in 340 churches, 24 Dec – 1 Jan, from the
