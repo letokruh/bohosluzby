@@ -5,6 +5,8 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **The whole Ostrava-Opava diocese has its Christmas times:** 1,266 church-days in 340 churches, 24 Dec – 1 Jan, from the
+  diocese's own "Vánoční bohoslužby 2026" (95% identical to the parish notices we could compare).
 - **25 and 26 Dec where nobody could confirm the time:** the church's Sunday times show instead of its weekday Mass,
   in red as "pravděpodobně jako v neděli, čas ověřte ve farnosti" (notices: Sunday times held 82% / 68%, weekday ones 4% / 21%).
   Data only, so installed apps show it too; the "?" on the map and in the church's top line needs a build.
