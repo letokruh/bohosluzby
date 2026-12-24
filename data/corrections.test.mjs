@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww, ESTIMATE, oneMidnight, sundayEstimates } from './corrections.mjs'
+import { applyCorrections, applyStanding, exceptDate, expandCorrections, feastDays, loadCorrections, loadStanding, dropSuperseded, dropTakenWww, ESTIMATE, oneMidnight, sundayEstimates } from './corrections.mjs'
 import { normUrls } from './extract.mjs'
 import { servicesOn } from '../src/domain/feast.ts'
 import { isEstimate, noteUncertain } from '../src/domain/notes.ts'
@@ -298,6 +298,22 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     expect(run({ s: [['5', '18:00', 'česky', 1, 'sv. liturgie', '']], x: [X('2026-12-25', '15:00', 'duchovní koncert'), X('2026-12-25', '16:00', '', 'Vánoce, bohoslužba slova')] }).dropped).toEqual([])
     expect(run({ s: [S('5', '17:00', '', 'adorace')], x: [X('2026-12-25', '09:00')] }).dropped).toEqual([])
   })
+  it('New Year: a dated Mass replaces the weekly ones on 31 Dec and 1 Jan, also when run on the day', () => {
+    const e = () => ({ s: [S('45', '07:00'), S('45', '18:00')], x: [X('2026-12-31', '16:00'), X('2027-01-01', '09:00')] })
+    const four = ['a 2026-12-31 07:00', 'a 2026-12-31 18:00', 'a 2027-01-01 07:00', 'a 2027-01-01 18:00']
+    expect(run(e(), '2026-12-29').dropped).toEqual(four)
+    expect(run(e(), '2027-01-01').dropped).toEqual(four.slice(2))
+    expect(run(e(), '2027-01-02').dropped).toEqual([])
+  })
+  it('New Year: nothing announced, or only a Mass at midnight on the 31st, leaves the weekly ones', () => {
+    expect(run({ s: [S('45', '18:00')] }, '2026-12-29').dropped).toEqual([])
+    expect(run({ s: [S('4', '18:00')], x: [X('2026-12-31', '23:00')] }, '2026-12-29').dropped).toEqual([])
+  })
+  it('knows the days of one season across the year end', () => {
+    expect(feastDays('2026-12-26').map((d) => [d.iso, d.dow])).toEqual([['2026-12-26', '6'], ['2026-12-31', '4'], ['2027-01-01', '5']])
+    expect(feastDays('2027-01-01').map((d) => d.iso)).toEqual(['2027-01-01'])
+    expect([feastDays('2027-01-02'), feastDays('2026-11-30')]).toEqual([[], []])
+  })
   it('keeps the note, runs twice without change, and does nothing outside December', () => {
     const { notes, shards } = run({ s: [S('5', '18:00', 'mimo červenec až srpen')], x: [X('2026-12-25', '09:00')] })
     expect(notes).toEqual(['mimo červenec až srpen, kromě 25. 12. 2026'])
@@ -339,7 +355,7 @@ describe('taken-over parish addresses', () => {
 })
 
 // Pavol, 24 Dec 2026: "yes to unconfirmed Sunday times" where nobody could confirm the weekday Mass
-describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, marked', () => {
+describe('sundayEstimates: an unconfirmed 25/26 Dec or 1 Jan shows the Sunday times, marked', () => {
   const S = (days, time, note = '', type = 'mše sv.', greek = 0) => [days, time, 'česky', greek, type, note]
   const run = (e, settled = [], today = '2026-12-24') => {
     const shards = { c: { a: { s: [], ...e } } }
@@ -347,9 +363,11 @@ describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, mark
     return { out, e: shards.c.a, shards }
   }
   const church = () => ({ s: [S('5', '18:00'), S('7', '08:00'), S('7', '10:30', 'pro děti')] })
+  const NY = ['a 2027-01-01 08:00', 'a 2027-01-01 10:30'] // the same church has no New Year time either
   it('Friday 18:00 gives way to the Sunday 8:00 and 10:30 on the 25th; the 26th has no weekday Mass and stays empty', () => {
     const { out, e } = run(church())
-    expect(out).toEqual(['a 2026-12-25 08:00', 'a 2026-12-25 10:30'])
+    expect(out).toEqual(['a 2026-12-25 08:00', 'a 2026-12-25 10:30', ...NY])
+    expect(e.x.at(-1)[5]).toBe(`slavnost Matky Boží, Panny Marie, ${ESTIMATE}`)
     expect(servicesOn(e, '2026-12-25').map((s) => [s.time, s.uncertain, s.extra])).toEqual([['08:00', true, false], ['10:30', true, false]])
     expect(e.x[0][5]).toBe(`slavnost Narození Páně, ${ESTIMATE}`)
   })
@@ -358,9 +376,10 @@ describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, mark
     expect([isEstimate(ESTIMATE), isEstimate('jako v neděli'), isEstimate(undefined)]).toEqual([true, false, false])
   })
   it('a notice, a registry date, a confirmed time or the parish page beats it', () => {
-    expect(run(church(), ['a 2026-12-25']).out).toEqual([])
-    expect(run({ ...church(), x: [['2026-12-25', '09:00', '', 0, '', 'Vánoce']] }).out).toEqual([])
-    expect(run({ ...church(), r: [['2026-12-25', '18:00', 'slavnost Narození Páně']] }).out).toEqual([])
+    expect(run(church(), ['a 2026-12-25']).out).toEqual(NY)
+    expect(run({ ...church(), x: [['2026-12-25', '09:00', '', 0, '', 'Vánoce']] }).out).toEqual(NY)
+    expect(run({ ...church(), r: [['2026-12-25', '18:00', 'slavnost Narození Páně']] }).out).toEqual(NY)
+    expect(run({ ...church(), x: [['2027-01-01', '09:00', '', 0, '', 'Vánoce']] }, [], '2026-12-28').out).toEqual([])
     expect(run({ ...church(), f: ['1234567', '2026-12-12', 'https://x.cz'] }).out).toEqual([])
   })
   it('leaves alone: no Sunday Mass, Greek-Catholic, a summer-only Sunday, other seasons', () => {
@@ -375,7 +394,13 @@ describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, mark
     const once = JSON.stringify(shards)
     sundayEstimates(shards, new Set(), '2026-12-24')
     expect(JSON.stringify(shards)).toBe(once)
-    sundayEstimates(shards, new Set(['a 2026-12-25']), '2026-12-24')
+    sundayEstimates(shards, new Set(['a 2026-12-25', 'a 2027-01-01']), '2026-12-24')
+    expect(e.x).toEqual([])
+  })
+  it('1 Jan: a Sunday Mass held only on the first Sunday of the month is no estimate; after New Year all are gone', () => {
+    const { shards, e } = run({ s: [S('5', '18:00'), S('7', '08:00'), S('7', '15:00', '1x za měsíc, 1. neděle v měsíci')] }, [], '2026-12-28')
+    expect(e.x.map((r) => r[1])).toEqual(['08:00'])
+    sundayEstimates(shards, new Set(), '2027-01-02')
     expect(e.x).toEqual([])
   })
 })

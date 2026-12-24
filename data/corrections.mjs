@@ -259,37 +259,51 @@ const isMassRow = (type, note) => (
 // rows without a type say what they are in the note; these are the ones that aren't a Mass
 const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém(?!sk[ée]\w* světl)|jesli|setkání|chvály|otevřen|rozdáv/i
 
+/** The feast days of the Christmas season `today` belongs to, 24 Dec to 1 Jan; [] outside 1 Dec – 1 Jan. */
+export function feastDays(today) {
+  const y = Number(today.slice(0, 4)) - (today.slice(5) === '01-01' ? 1 : 0)
+  if (today < `${y}-12-01` || today > `${y + 1}-01-01`) return []
+  return [
+    // from: weekly Masses before that hour stay; always: also where nothing is announced
+    { iso: `${y}-12-24`, from: 15 * 60, always: true },
+    { iso: `${y}-12-25`, sunday: 'slavnost Narození Páně' },
+    { iso: `${y}-12-26`, sunday: 'svátek sv. Štěpána' },
+    { iso: `${y}-12-31` },
+    { iso: `${y + 1}-01-01`, sunday: 'slavnost Matky Boží, Panny Marie' },
+  ]
+    .filter((d) => d.iso >= today)
+    .map((d) => ({ ...d, ymd: d.iso.split('-').map(Number), dow: String(new Date(`${d.iso}T12:00:00Z`).getUTCDay() || 7) }))
+}
+
 /**
- * The parish's Christmas times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take
- * place and don't list those that don't"). On 24 (from 15:00), 25 and 26 Dec a weekly Mass gets
+ * The parish's feast times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take
+ * place and don't list those that don't"). On 24 (from 15:00), 25, 26 and 31 Dec and 1 Jan a weekly Mass gets
  * "kromě D. M. YYYY" when the church has a dated Mass that day at other times. A time a notice
  * confirms (`r`) or that is dated too stays. On Christmas Eve
  * this also holds where nothing is announced: notices kept 3 of 58 weekly evening Masses that day
- * (Roman rite; Greek-Catholic rows need a dated time). Runs in December only.
+ * (Roman rite; Greek-Catholic rows need a dated time). New Year (diocesan lists and parish notices, 24 Dec 2026):
+ * churches with announced times kept 54 of 217 weekly Masses on 31 Dec and 49 of 337 on 1 Jan. A Mass at 22:00 or
+ * later on 31 Dec is an extra one and replaces nothing.
  */
 export function dropSuperseded(shards, today = new Date().toISOString().slice(0, 10)) {
-  const year = today.slice(0, 4)
-  if (today < `${year}-12-01` || today > `${year}-12-26`) return []
   const dropped = []
-  for (const day of [24, 25, 26]) {
-    const iso = `${year}-12-${day}`
-    if (iso < today) continue
-    const dow = String(new Date(Date.UTC(+year, 11, day)).getUTCDay() || 7)
-    const inScope = (time) => day !== 24 || toMin(time) >= 15 * 60
+  for (const { iso, dow, ymd, from = 0, always = false } of feastDays(today)) {
+    const inScope = (time) => toMin(time) >= from
     for (const data of Object.values(shards))
       for (const [id, entry] of Object.entries(data)) {
         const listed = new Set([
           ...(entry.x ?? []).filter((r) => r[0] === iso && inScope(r[1]) && isMassRow(r[4], r[5])).map((r) => toMin(r[1])),
           ...(entry.r ?? []).filter((r) => r[0] === iso).map((r) => toMin(r[1])),
         ])
-        if (!listed.size && day !== 24) continue
+        if (!listed.size && !always) continue
+        if (iso.endsWith('-12-31') && [...listed].every((t) => t >= 22 * 60)) continue
         for (const r of entry.s) {
           if (!listed.size && r[3]) continue // Greek-Catholic: its own Christmas Eve, no evidence here
           if (!r[0].includes(dow) || !inScope(r[1]) || listed.has(toMin(r[1])) || !isMassRow(r[4], '')) continue
-          if (!parseNote(r[5]).runsOn(+year, 12, day)) continue
+          if (!parseNote(r[5]).runsOn(...ymd)) continue
           const note = r[5].trim().replace(/[.,;]$/, '')
           const next = note ? `${note}, ${exceptDate(iso)}` : exceptDate(iso)
-          if (parseNote(next).runsOn(+year, 12, day)) continue // a note the parser can't combine: leave it
+          if (parseNote(next).runsOn(...ymd)) continue // a note the parser can't combine: leave it
           r[5] = next
           dropped.push(`${id} ${iso} ${r[1]}`)
         }
@@ -299,43 +313,40 @@ export function dropSuperseded(shards, today = new Date().toISOString().slice(0,
 }
 
 /**
- * 25 and 26 Dec where nobody could confirm the weekday Mass: the church's Sunday times stand in for it,
+ * 25 and 26 Dec and 1 Jan where nobody could confirm the weekday Mass: the church's Sunday times stand in for it,
  * marked as an estimate (Pavol, 24 Dec 2026). A feast goes by the Sunday order: where a notice settled such
- * a church that year, 82 % of its Sunday times were held on the 25th and 68 % on the 26th, but 4 % and 21 % of
- * its weekday ones. `settled` = "id date" of every church and day a notice covers. A later notice or
+ * a church that year, 82 % of its Sunday times were held on the 25th, 68 % on the 26th and 81 % on 1 Jan, but 4 %,
+ * 21 % and 15 % of its weekday ones. `settled` = "id date" of every church and day a notice covers. A later notice or
  * registry date replaces the estimate: it is taken out and worked out again on every run.
  * src/domain/notes.ts › isEstimate reads the wording; the words "čas ověřte" make every app version
  * print the note as a warning.
  */
 export const ESTIMATE = 'pravděpodobně jako v neděli, čas ověřte ve farnosti'
 export function sundayEstimates(shards, settled, today = new Date().toISOString().slice(0, 10)) {
-  const year = today.slice(0, 4)
   for (const data of Object.values(shards))
     for (const e of Object.values(data)) if (e.x?.some((r) => r[5].includes(ESTIMATE))) e.x = e.x.filter((r) => !r[5].includes(ESTIMATE))
-  if (today < `${year}-12-20` || today > `${year}-12-26`) return []
   const out = []
-  const sunday = new Date(Date.UTC(+year, 11, 25))
-  while (sunday.getUTCDay()) sunday.setUTCDate(sunday.getUTCDate() + 1)
-  for (const [day, feast] of [[25, 'slavnost Narození Páně'], [26, 'svátek sv. Štěpána']]) {
-    const iso = `${year}-12-${day}`
-    const dow = String(new Date(Date.UTC(+year, 11, day)).getUTCDay() || 7)
-    if (iso < today || dow === '7') continue
+  if (today.slice(5) > '01-01' && today.slice(5) < '12-20') return out
+  for (const { iso, dow, ymd, sunday: feast } of feastDays(today)) {
+    if (!feast || dow === '7') continue
+    // an ordinary Sunday order: the Sunday after Christmas; for 1 Jan the two after it (one alone may be "1. neděle v měsíci")
+    const sundays = ymd[1] === 1 ? [nextSunday(ymd), nextSunday(ymd, 7)] : [nextSunday([ymd[0], 12, 25])]
     for (const data of Object.values(shards))
       for (const [id, e] of Object.entries(data)) {
         if (settled.has(`${id} ${iso}`) || (e.r ?? []).some((r) => r[0] === iso)) continue
         if ((e.x ?? []).some((r) => r[0] === iso && isMassRow(r[4], r[5]))) continue
         if (e.f?.[0].includes(dow)) continue // the parish's own page gives that day
         if (e.s.some((r) => r[0].includes(dow) && /jen\s+slavnost/i.test(r[5]))) continue // its feast Mass is listed (Soběšice)
-        const runs = (r) => parseNote(r[5].replace(exceptDate(iso), '')).runsOn(+year, 12, day) // an earlier run took it out
+        const runs = (r) => parseNote(r[5].replace(exceptDate(iso), '')).runsOn(...ymd) // an earlier run took it out
         const weekday = e.s.filter((r) => r[0].includes(dow) && !r[3] && isMassRow(r[4], '') && runs(r))
-        const sundays = e.s.filter(
+        const usual = e.s.filter(
           (r) => r[0].includes('7') && !r[3] && isMassRow(r[4], '') && /^\d\d:\d\d$/.test(r[1]) && !parseNote(r[5]).uncertain &&
-            parseNote(r[5]).runsOn(sunday.getUTCFullYear(), sunday.getUTCMonth() + 1, sunday.getUTCDate()),
+            sundays.every((d) => parseNote(r[5]).runsOn(...d)),
         )
-        if (!weekday.length || !sundays.length) continue
+        if (!weekday.length || !usual.length) continue
         for (const r of weekday) if (!r[5].includes(exceptDate(iso))) r[5] = r[5].trim() ? `${r[5].trim().replace(/[.,;]$/, '')}, ${exceptDate(iso)}` : exceptDate(iso)
-        for (const time of [...new Set(sundays.map((r) => r[1]))].sort()) {
-          const r = sundays.find((s) => s[1] === time)
+        for (const time of [...new Set(usual.map((r) => r[1]))].sort()) {
+          const r = usual.find((s) => s[1] === time)
           e.x = [...(e.x ?? []), [iso, time, r[2], 0, r[4], `${feast}, ${ESTIMATE}`]]
           out.push(`${id} ${iso} ${time}`)
         }
@@ -343,6 +354,14 @@ export function sundayEstimates(shards, settled, today = new Date().toISOString(
       }
   }
   return out
+}
+
+/** The first Sunday on or after y-m-d, `plus` days later. */
+function nextSunday([y, m, d], plus = 0) {
+  const t = new Date(Date.UTC(y, m - 1, d))
+  while (t.getUTCDay()) t.setUTCDate(t.getUTCDate() + 1)
+  t.setUTCDate(t.getUTCDate() + plus)
+  return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -364,7 +383,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (nights.length) console.log(`corrections: ${nights.length} midnight Mass(es) filed as 24 Dec 24:00`)
   const superseded = dropSuperseded(shards)
   const estimated = sundayEstimates(shards, new Set(loadCorrections().map((c) => `${c.id} ${c.date}`)))
-  if (estimated.length) console.log(`corrections: ${estimated.length} estimated time(s) for 25–26 Dec from the Sunday order`)
+  if (estimated.length) console.log(`corrections: ${estimated.length} estimated time(s) for 25–26 Dec and 1 Jan from the Sunday order`)
   missing.push(...standing.missing)
   if (missing.length) console.error(`corrections: not applied: ${missing.join('; ')}`)
   if (JSON.stringify(index) !== indexBefore) writeFileSync(`${out}/churches.json`, JSON.stringify(index))
@@ -373,7 +392,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (text !== before[cell]) writeFileSync(`${dir}/${cell}.json`, text)
   }
   if (confirmed.length) console.log(`corrections: ${confirmed.length} confirmed by a weekly row already (no dated copy)`)
-  if (superseded.length) console.log(`corrections: ${superseded.length} weekly Mass(es) replaced by Christmas times`)
+  if (superseded.length) console.log(`corrections: ${superseded.length} weekly Mass(es) replaced by Christmas and New Year times`)
   console.log(`corrections: standing ${standing.applied.length}: ${standing.applied.join('; ')}`)
   console.log(`corrections: ${applied.length} change(s)${applied.length ? ': ' + applied.join('; ') : ''}`)
 }
