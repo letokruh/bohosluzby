@@ -19,8 +19,8 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
 - **Christmas data** (docs/VANOCE-PASS.md): days 1–4 done, then on 23 Dec Pavol found gaps. Fixed that
   night: Praha compared with the archdiocese export (#170), the Vánoce filter (#171), weekly Masses that
   Christmas times replace (#172), a registry refresh, and a church-by-church read of 366 parish sites
-  (docs/review/2026-12-23-one-by-one.json). Open: 567 weekly Masses on 25–26 Dec that nobody could
-  confirm (listed there); Pavol decides whether to hide them.
+  (docs/review/2026-12-23-one-by-one.json). The 567 weekly Masses on 25–26 Dec nobody
+  could confirm are hidden (Pavol, 24 Dec: feasts go by feast schedules).
 - **31 Dec / 1 Jan**: the same problem (weekly times listed, nothing announced) is not covered yet.
 - **Next app build** (TestFlight): map +N and popup in seasonal views (#171), summer-only notes.
 - **Repo moved** to letokruh/bohosluzby (14 Dec). Push works since 15 Dec (Claude GitHub App on the org).
@@ -47,5 +47,5 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
 3. **Christmas pass + one-card intro** (14–22 Dec): #164, #165, #167, #168.
 
 ## Next
-- Pavol's decision on the unconfirmed Masses. Then 31 Dec / 1 Jan (registry refresh runs 30 Dec).
+- 31 Dec / 1 Jan (registry refresh runs 30 Dec).
 - TestFlight build with the two app fixes. Domain move once he buys kamnamsi.cz.

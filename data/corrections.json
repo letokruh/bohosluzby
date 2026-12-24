@@ -1,5 +1,22 @@
 {
  "about": "Sourced hand corrections on top of the ČBK registry for Všech svatých / Dušičky 2026 — each from the parish's own 2026 announcement (ohlášky, bulletin, parish or diocese calendar), checked 2026-10-29. Format and how it is applied: data/corrections.mjs. Times not published by a parish are never invented here. Advent 2026: roráty from the parishes' own Advent notices (docs/RORATY-PASS.md), range records expanded by data/corrections.mjs. Standing corrections (\"standing\"): a parish's regular schedule or website where the registry is out of date, each from the parish's own page; see data/corrections.mjs.",
+ "taken_www": [
+  {
+   "host": "farnostbrod.cz",
+   "shows": "redirects to a gambling site",
+   "checked": "2026-12-24"
+  },
+  {
+   "host": "farnost-ceske-mezirici.cz",
+   "shows": "online casino page",
+   "checked": "2026-12-24"
+  },
+  {
+   "host": "farnostslavkov.majestat.cz",
+   "shows": "redirects to an unrelated magazine",
+   "checked": "2026-12-24"
+  }
+ ],
  "corrections": [
   {
    "id": "8000366182975",
