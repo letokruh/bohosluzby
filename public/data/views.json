@@ -100,42 +100,6 @@
           "pastýřsk"
         ]
       }
-    },
-    {
-      "id": "pulnocni",
-      "label": {
-        "cs": "půlnoční",
-        "en": "midnight"
-      },
-      "aria": {
-        "cs": "Štědrovečerní a půlnoční mše dnes od 21 hodin",
-        "en": "Christmas Eve Masses tonight from 9 pm"
-      },
-      "show": {
-        "from": "2026-12-24",
-        "to": "2026-12-24"
-      },
-      "days": {
-        "dates": [
-          {
-            "date": "2026-12-24",
-            "from": "21:00"
-          }
-        ]
-      },
-      "match": {
-        "text": [
-          "půlnoční",
-          "štědrovečer",
-          "vigili",
-          "narození páně",
-          "štěpán",
-          "jitřní",
-          "pastýřsk",
-          "mše",
-          "vánoc"
-        ]
-      }
     }
   ]
 }

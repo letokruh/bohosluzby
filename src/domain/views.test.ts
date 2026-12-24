@@ -65,18 +65,8 @@ describe('roráty (from views.json)', () => {
   // Pavol, 24 Nov 2026: two seasonal pills push FILTRY off the row at 390 px
   it('never two seasonal pills on the same day: the row keeps FILTRY in view', () => {
     for (let t = Date.parse('2026-11-01T12:00:00Z'); t <= Date.parse('2027-01-31T12:00:00Z'); t += 86_400_000) {
-      // one evening's exception: iOS 1.7.3 shows "16:00" without "+1" in a view, so the půlnoční hid behind the children's Mass
-      const most = new Date(t).toISOString().startsWith('2026-12-24') ? 2 : 1
-      expect(activeViews(VIEWS, new Date(t)).length).toBeLessThanOrEqual(most)
+      expect(activeViews(VIEWS, new Date(t)).length).toBeLessThanOrEqual(1)
     }
-  })
-
-  it('půlnoční, 24 Dec only: from 21:00, midnight included, the 16:00 left to the Vánoce pill (KCMT)', () => {
-    const p = VIEWS.find((v) => v.id === 'pulnocni')!
-    expect(activeViews(VIEWS, at('2026-12-24', '12:00')).map((v) => v.id)).toEqual(['vanoce', 'pulnocni'])
-    expect(activeViews(VIEWS, at('2026-12-25', '08:00')).map((v) => v.id)).toEqual(['vanoce'])
-    const label = (time: string, note: string) => viewLabel(p, up(extra('2026-12-24', time, 'mše sv.', note), '2026-12-24', time === '24:00' ? '23:59' : time), svc())
-    expect([label('16:00', 'štědrovečerní, pro děti'), label('22:00', 'půlnoční'), label('24:00', 'půlnoční')]).toEqual([null, 'půlnoční', 'půlnoční'])
   })
 
   it('lists the next 7 days', () => {
