@@ -81131,6 +81131,99 @@
    "checked": "2026-12-24",
    "kind": "dekanat",
    "reviewed": "2026-12-24"
+  },
+  {
+   "id": "5000946439358",
+   "church": "farní kostel sv. Stanislava, bisk. a muč.",
+   "town": "Bolatice",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "24:00",
+     "mše svatá",
+     "půlnoční"
+    ]
+   ],
+   "source": "https://farnostbolatice.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, 4. neděle adventní, 20. prosince 2026",
+   "quote": "Slavnost Narození Páně – pátek 25. prosince Mše svaté budou slouženy tři: o půlnoci ( v 0:00 hodin ), v 8:00 hodin , v 10:00 hodin .",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "5000261589548",
+   "church": "farní kostel sv. Jana Nepomuckého",
+   "town": "Stará Bělá, Ostrava",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "22:00",
+     "mše sv.",
+     "půlnoční"
+    ]
+   ],
+   "source": "https://www.farnost-starabela.cz/vanocni-porad-bohosluzeb-2026/",
+   "source_date": "Vánoční pořad bohoslužeb 2026",
+   "quote": "Štědrý den čtvrtek 24. 12. 2026 Stará Bělá … 22.00hod. Vigilie Slavnosti Narození Páně",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "50003569858872",
+   "church": "filiální kostel sv. Vojtěcha",
+   "town": "Město, Opava",
+   "date": "2026-12-25",
+   "add": [
+    [
+     "11:00",
+     "sv. liturgie",
+     "slavnost Narození Páně, řeckokatolická"
+    ]
+   ],
+   "source": "https://doo.cz/bohosluzby/dekanaty/?guid=63492f7d-a273-496c-83f2-9eb858db42aa",
+   "source_date": "Vánoční bohoslužby 2026, web diecéze ostravsko-opavské",
+   "quote": "filiální kostel sv. Vojtěcha, Město, Opava … 25. 12. 2026: 11:00 (Řeckokat. liturgie); 18:00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "50003569858872",
+   "church": "filiální kostel sv. Vojtěcha",
+   "town": "Město, Opava",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "11:00",
+     "sv. liturgie",
+     "svátek sv. Štěpána, řeckokatolická"
+    ]
+   ],
+   "source": "https://doo.cz/bohosluzby/dekanaty/?guid=63492f7d-a273-496c-83f2-9eb858db42aa",
+   "source_date": "Vánoční bohoslužby 2026, web diecéze ostravsko-opavské",
+   "quote": "filiální kostel sv. Vojtěcha, Město, Opava … 26. 12. 2026: 11:00 (Řeckokat. liturgie); 18:00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "3000657723816",
+   "church": "farní kostel sv. Antonína, poustevníka",
+   "town": "Opatov",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "11:30",
+     "mše sv.",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "10:30"
+   ],
+   "source": "https://www.cm-fatima.cz/files/other/program_farnost/2026/program_farnosti_21.12._-_27.12._2026.pdf",
+   "source_date": "Společné ohlášky 21. 12. – 27. 12. 2026",
+   "quote": "OPATOV … Neděle 27. 12. – Svátek sv. Rodiny – v 11 hod. sv. růženec a v 11.30 hod. mše sv.",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
   }
  ],
  "standing": [
