@@ -7,6 +7,8 @@ Format: what a user notices first, then what an agent needs to know.
 ## Unreleased (web: live · iOS/Android: next store build)
 - **25 and 26 Dec go by the feast schedule:** a regular weekly Mass nobody could confirm is no longer
   listed on those days (notices: 4% held on the 25th, 21% on the 26th). Data only, so installed apps get it too.
+- **Ostrava cathedral and Ostrava-Kunčičky have their Christmas times** (notices from Pavol, 24 Dec); Kunčičky and
+  Praha sv. Tomáš also 31 Dec and 1 Jan.
 - **Taken-over parish addresses are unlinked:** the registry's links for Český Brod, České Meziříčí and
   Litultovice now lead to casinos or an unrelated magazine (13 churches).
 - **Christmas times checked church by church:** 1740 notice records for 838 churches, read from 366 parish
