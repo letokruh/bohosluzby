@@ -212,9 +212,11 @@ export function applyCorrections(shards, corrections, today = new Date().toISOSt
   return { applied, missing, confirmed }
 }
 
-const isMassRow = (type, note) => (type.trim() ? /mše|liturgi/i.test(type) : !NOT_A_MASS.test(note))
+const isMassRow = (type, note) => (
+  type.trim() ? /mše|liturgi/i.test(type) : /mše/i.test(note.replace(/česk\S+ mš\S+/gi, '')) || !NOT_A_MASS.test(note)
+)
 // rows without a type say what they are in the note; these are the ones that aren't a Mass
-const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém|jesli|setkání|chvály|otevřen/i
+const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém(?!sk[ée]\w* světl)|jesli|setkání|chvály|otevřen|rozdáv/i
 
 /**
  * The parish's Christmas times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take

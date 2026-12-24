@@ -236,9 +236,15 @@ describe('the committed data carries every correction', () => {
       expect(c.source, 'every correction names its source').toMatch(/^https?:\/\//)
       const e = shard(cellOf.get(c.id))[c.id]
       expect(e).toBeTruthy()
-      const shown = servicesOn(e, c.date).map((s) => toMin(s.time))
+      const day = servicesOn(e, c.date)
+      const shown = day.map((s) => toMin(s.time))
       for (const [t] of c.add ?? []) expect(shown).toContain(toMin(t))
-      for (const t of c.drop ?? []) expect(shown).not.toContain(toMin(t))
+      for (const t of c.drop ?? []) {
+        // same hour, other service (a "Mass" that is a bohoslužba slova): one row, of the added type
+        const swap = (c.add ?? []).find(([a]) => a === t)
+        if (swap) expect(day.filter((s) => toMin(s.time) === toMin(t)).map((s) => s.type)).toEqual([swap[1]])
+        else expect(shown).not.toContain(toMin(t))
+      }
       const dow = String(new Date(`${c.date}T12:00:00Z`).getUTCDay() || 7)
       for (const t of c.drop ?? [])
         for (const r of e.s.filter((r) => r[0].includes(dow) && toMin(r[1]) === toMin(t) && !/zpov/i.test(r[4])))
@@ -258,6 +264,16 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     const dropped = dropSuperseded(shards, today)
     return { notes: shards.c.a.s.map((r) => r[5]), dropped, shards }
   }
+  it('Nový Hradec Králové: a Mass whose note mentions the Betlémské světlo is still a Mass', () => {
+    const e = { s: [S('3425', '18:30', '', '')], x: [X('2026-12-25', '08:30', '', 'slavnost Narození Páně, Vánoce, Betlémské světlo: 10-12h')] }
+    expect(run(e).notes[0]).toContain('kromě 25. 12. 2026')
+    const crib = { s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '14:00', '', 'Vánoce, otevřený betlém')] }
+    expect(run(crib).notes[0]).toBe('')
+    const row = (note) => run({ s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '10:00', '', note)] }).notes[0]
+    expect(row('vánoce, mše svatá a zpívání u jesliček')).toContain('kromě 25. 12. 2026')
+    expect(row('vánoce, bohoslužba slova s Českou mší vánoční J. J. Ryby')).toBe('')
+    expect(row('vánoce, mezi 14.00-16.00 rozdávání Betlémského světla')).toBe('')
+  })
   it('Petrovice: 16:30 and 24:00 are dated, so the Thursday 18:00 is not held on the 24th', () => {
     const { notes, dropped } = run({ s: [S('46', '18:00')], x: [X('2026-12-24', '16:30'), X('2026-12-24', '24:00')] })
     expect(notes).toEqual(['kromě 24. 12. 2026'])

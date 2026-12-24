@@ -5,6 +5,12 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas times checked church by church:** 1740 notice records for 838 churches, read from 366 parish
+  sites and each re-read by a second reader. Of 535 weekly Masses on 25–26 Dec with nothing announced,
+  64 are held and 471 are not; those are replaced or removed. With the
+  registry refreshed the same evening, 65% of churches have dated Christmas times (29% before). Still unconfirmed: docs/review/2026-12-23-one-by-one.json.
+- **Summer-only Masses no longer show in winter** when the note words it loosely ("2. a 4. sobota v měsíci
+  v letním období", "letní čas, nepravidelně"). The apps need a build for this one.
 - **Christmas days list only Masses that are held:** a regular weekly Mass is no longer shown on
   24 (from 15:00), 25 or 26 Dec when the parish's Christmas times say otherwise, nor on Christmas Eve
   where nothing is announced (Petrovice 18:00, Strahov 18:00). Data only, so installed apps get it too.
