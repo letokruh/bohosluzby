@@ -1,4 +1,4 @@
-Novinky ve verzi 1.7.2:
-• Hledání podle začátků slov: „č b“ najde České Budějovice, „u n l“ Ústí nad Labem, „sv jak“ kostely sv. Jakuba.
-• Odkaz na kostel, který vám někdo pošle, se otevře bez žádosti o polohu.
+Novinky ve verzi 1.7.4:
+• Mapa ukáže „+1“, když má kostel ten den víc mší, i se zapnutým filtrem, třeba Vánoce.
+• Čas, který farnost nepotvrdila, má na mapě otazník.
 Data z rejstříku bohoslužeb České biskupské konference a z ohlášek farností.
