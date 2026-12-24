@@ -285,10 +285,8 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
   it('the morning of the 24th is still Advent: untouched', () => {
     expect(run({ s: [S('4', '07:00')], x: [X('2026-12-24', '16:00')] }).dropped).toEqual([])
   })
-  it('Christmas Eve from 15:00 needs a dated time even where the parish announced nothing; so do the 25th and 26th', () => {
-    expect(run({ s: [S('456', '18:00')] }).dropped).toEqual(['a 2026-12-24 18:00', 'a 2026-12-25 18:00', 'a 2026-12-26 18:00'])
-    expect(run({ s: [S('5', '18:00', 'nepravidelně, jen slavnosti')] }).dropped).toEqual([])
-    expect(run({ s: [S('1234567', '10:00')], f: ['1234567', '2026-12-11', 'https://opatstvi-emauzy.cz/bohosluzby/'] }).dropped).toEqual([])
+  it('Christmas Eve from 15:00 needs a dated time even where the parish announced nothing; the 25th does not', () => {
+    expect(run({ s: [S('45', '18:00')] }).dropped).toEqual(['a 2026-12-24 18:00'])
   })
   it('a Greek-Catholic liturgy on Christmas Eve stays unless the church has a dated one', () => {
     const greek = ['4', '17:00', 'česky', 1, 'sv. liturgie', '']

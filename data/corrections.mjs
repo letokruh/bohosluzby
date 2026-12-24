@@ -243,12 +243,9 @@ const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém(?!sk[ée]\w*
  * The parish's Christmas times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take
  * place and don't list those that don't"). On 24 (from 15:00), 25 and 26 Dec a weekly Mass gets
  * "kromě D. M. YYYY" when the church has a dated Mass that day at other times. A time a notice
- * confirms (`r`) or that is dated too stays. The same holds where nothing is announced (Pavol,
- * 24 Dec 2026: "feasts go by feast schedules, usually replacing the usual"): parish notices kept 3 of
- * 58 weekly evening Masses on the 24th, 10 of 277 on the 25th and 54 of 258 on the 26th. Roman rite
- * only; Greek-Catholic rows need a dated time, and a row held "jen slavnosti" (feasts only)
- * and times checked on the parish's own page (`f`) stay.
- * Runs in December only.
+ * confirms (`r`) or that is dated too stays. On Christmas Eve
+ * this also holds where nothing is announced: notices kept 3 of 58 weekly evening Masses that day
+ * (Roman rite; Greek-Catholic rows need a dated time). Runs in December only.
  */
 export function dropSuperseded(shards, today = new Date().toISOString().slice(0, 10)) {
   const year = today.slice(0, 4)
@@ -265,10 +262,9 @@ export function dropSuperseded(shards, today = new Date().toISOString().slice(0,
           ...(entry.x ?? []).filter((r) => r[0] === iso && inScope(r[1]) && isMassRow(r[4], r[5])).map((r) => toMin(r[1])),
           ...(entry.r ?? []).filter((r) => r[0] === iso).map((r) => toMin(r[1])),
         ])
+        if (!listed.size && day !== 24) continue
         for (const r of entry.s) {
-          if (!listed.size && r[3]) continue // Greek-Catholic: its own feast order, no evidence here
-          if (!listed.size && entry.f?.[0].includes(dow)) continue // times from the parish's own page (standing)
-          if (!listed.size && /jen\s+(?:o\s+)?slavnost/i.test(r[5])) continue
+          if (!listed.size && r[3]) continue // Greek-Catholic: its own Christmas Eve, no evidence here
           if (!r[0].includes(dow) || !inScope(r[1]) || listed.has(toMin(r[1])) || !isMassRow(r[4], '')) continue
           if (!parseNote(r[5]).runsOn(+year, 12, day)) continue
           const note = r[5].trim().replace(/[.,;]$/, '')

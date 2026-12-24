@@ -70,8 +70,8 @@ describe('the Vánoce view leaves out no Christmas Mass in the data', () => {
         const dated = (e.x ?? []).filter((r) => r[0] === date && (r[4].trim() ? /mše|liturgi/i.test(r[4]) : !NOT_MASS.test(r[5])) && inView(date, r[1])).map((r) => minutes(r[1]))
         const confirmed = (e.r ?? []).filter((r) => r[0] === date).map((r) => minutes(r[1]))
         const listed = [...dated, ...confirmed]
-        // nothing announced: Roman-rite weekly Masses go too, on all three days (data/corrections.mjs)
-        if ((listed.length || (!s.greek && !e.f && !/jen\s+slavnost/i.test(s.note))) && !listed.includes(minutes(s.time))) wrong.push(`${u.church.id} ${u.church.name} ${date} ${s.time}`)
+        // Christmas Eve without any announced time: Roman-rite weekly Masses go too (data/corrections.mjs)
+        if ((listed.length || (from && !s.greek)) && !listed.includes(minutes(s.time))) wrong.push(`${u.church.id} ${u.church.name} ${date} ${s.time}`)
       }
     expect(wrong).toEqual([])
   })

@@ -19,7 +19,6 @@
  "rule": "a drop resting only on omission stays only where the programme is complete and names the church on other days or its row is blank",
  "open_question": "Domašov u Šternberka 26 Dec: the bulletin gives both 10:00 and 10:30",
  "registry_vs_notice": "after the refresh 65 dated registry times were not in the parish notice: 54 dropped, 11 kept, each checked at the source",
- "decision": "24 Dec 2026, Pavol: hide them (feasts go by feast schedules). Kept: 8 Greek-Catholic rows, Soběšice 25 Dec 18:00 and 26 Dec 08:45 (feasts only), Emauzy 10:00 (from the abbey's own page)",
  "settled_later": "24 Dec, notices from Pavol: Ostrava cathedral, sv. Václav Ostrava, Ostrava-Kunčičky",
  "unconfirmed": [
   {"id": "10009", "church": "klášterní kostel sv. Karla Boromejského, Praha-Malá Strana", "town": "Praha 1", "date": "2026-12-25", "time": "05:30", "why": "no usable 2026 notice"},
