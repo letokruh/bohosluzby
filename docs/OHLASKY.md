@@ -14,9 +14,10 @@ could also be offered to the register's keepers. Code in `ohlasky/`, no dependen
 | Drops that rested on "the programme doesn't mention it" were the reviewers' most common correction | silence is not evidence |
 
 ## How it works
-1. **Dioceses first** (`dioceses.mjs`). Four publish everyone's feast times in one place. One request there
-   replaces hundreds to parish sites. Readers exist for Ostrava-Opava and Hradec Králové; `cli.mjs` does not call
-   them yet.
+1. **Dioceses first** (`dioceses.mjs`, `cli.mjs dioceses`). Three diocesan lists, 1,072 churches, 17 requests: Prague (one
+   page), Ostrava-Opava (an index and its deaneries), Hradec Králové (one page). Not read yet: Brno (paged by day, about
+   47 pages a day) and Olomouc (a PDF per deanery, read by hand for Christmas 2026). A blank in a list says nothing: it is
+   never reported as "no Mass".
 2. **Each parish site has a memory** (`plan.mjs`, `state.json`): which page carries the schedule, its ETag,
    when to come back. 7 days, then 14, then 28 while nothing changes; one extra visit before Easter,
    All Saints and Christmas.
@@ -50,6 +51,10 @@ Christmas time in the app; the night's search had only covered churches with a d
 of our own: the comparison skipped times written as a span ("16:00 - 17:00"), so Praha-Nebušice looked empty and was not.
 Some of the 75 "right" questions were such cases: the page was read correctly and the app already had the time.
 
+The first run of the diocesan lists (24 Dec 2026) agreed with our data on 3,154 church-days. Its questions for 24–26 Dec led to
+two Christmas Eve Masses we had missed (Bolatice 24:00, Stará Bělá 22:00). In one case the parish's page and our data were
+right and the list was not. So here too, a question goes to the parish's page before anything changes.
+
 ## Traffic
 909 parish sites. First week: about 150 sites a day, a robots.txt and one to four pages each. After that mostly
 one "changed since?" per site every one to four weeks. In the sample 79 of 298 sites answer that question properly
@@ -63,6 +68,7 @@ reports carry only times and the link.
 ```bash
 node --experimental-strip-types ohlasky/cli.mjs plan              # what today would ask; no requests
 OHLASKY_UA='…' node --experimental-strip-types ohlasky/cli.mjs run --max 20
+node --experimental-strip-types ohlasky/cli.mjs dioceses          # the diocesan lists, about 2 minutes
 node --experimental-strip-types ohlasky/cli.mjs report            # docs/ohlasky-nalezy.md (not committed)
 ```
 Not scheduled yet. Before it is: Pavol picks the name and contact the reader introduces itself with (`OHLASKY_UA`),

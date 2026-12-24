@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { compareDay, findings } from './compare.mjs'
-import { bihk, doo, whichChurch } from './dioceses.mjs'
+import { apha, bihk, doo, gotFrom, midnight, whichChurch } from './dioceses.mjs'
 import { laneOf, robotsAllow, run } from './fetch.mjs'
 import { placesFor } from './match.mjs'
 import { yearOf } from './parse.mjs'
@@ -140,6 +140,27 @@ describe('diocesan lists', () => {
   it('Hradec Králové: a card per church', () => {
     const [r] = bihk(['Farnost', 'Bukov', 'Obec/část obce', 'Bukov', 'Kostel/kaple', 'farní kostel sv. Víta', '24. 12. - Štědrý den', '21:30', '1. 1. - Nový rok', '9:00*'], 2026)
     expect(r.days).toEqual({ '2026-12-24': [['21:30', '']], '2027-01-01': [['09:00', 'poznámka v katalogu']] })
+  })
+})
+
+describe('diocesan lists against the register', () => {
+  const head = (n, a) => `<tr><td colspan="2"><strong>${n}</strong></td><td><address>${a}</address></td></tr>`
+  const row = (d, t, w) => `<tr><td class="date">${d}</td><td class="time">${t}</td><td>${w}</td></tr>`
+  const html = `<table>${head('farní kostel sv. Víta, Bukov', 'Bukov, náves')}${row('25. 12. 2026', '00:00', 'půlnoční mše sv. - Mons. Jan')}${row('25. 12. 2026', '10:00', 'mše sv.')}${row('25. 12. 2026', '16:00', 'možnost návštěvy jesliček')}</table><table>${row('25. 12. 2026', '07:00', 'mše sv., jinde')}</table>`
+  it('Praha: Masses only, midnight on the 24th, and the "by hour" table belongs to nobody', () => {
+    expect(apha(html)).toEqual([{ name: 'farní kostel sv. Víta, Bukov', town: 'Bukov', days: { '2026-12-24': [['24:00', '']], '2026-12-25': [['10:00', '']] } }])
+    expect(whichChurch(apha(html)[0], NEAR).id).toBe('n')
+  })
+  it('three ways to write midnight are one (Bolatice, Broumov, Chotěboř 2026)', () => {
+    expect([midnight('2026-12-25', '00:00'), midnight('2026-12-24', '00:00'), midnight('2026-12-24', '23:59')]).toEqual(Array(3).fill(['2026-12-24', '24:00']))
+    expect(midnight('2026-12-24', '16:00')).toEqual(['2026-12-24', '16:00'])
+  })
+  it('a blank is not a "no", and a programme for children is not a Mass', () => {
+    const rows = [{ name: 'farní kostel sv. Víta', town: 'Bukov', days: { '2026-12-24': [['15:00', 'bohoslužba slova'], ['22:00', '']], '2026-12-26': [] } }]
+    const { got, lost } = gotFrom([...rows, { name: 'neznámý kostel', town: 'Nikde', days: {} }], NEAR, 'https://d.cz')
+    expect([...got.get('n 2026-12-24').times.keys()]).toEqual(['22:00'])
+    expect(got.has('n 2026-12-26')).toBe(false)
+    expect(lost).toEqual(['Nikde, neznámý kostel'])
   })
 })
 

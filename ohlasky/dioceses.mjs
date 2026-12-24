@@ -2,11 +2,11 @@
 // Each reader returns [{name, town, lat?, lng?, days: {date: [[time, note]]}}].
 // Measured 24 Dec 2026 against double-checked parish notices: Ostrava-Opava 309 of 325 church-days identical.
 // A blank is weaker than a time: Hradec Králové's and Brno's tables leave out some Masses that are held.
-import { cleanLines, plain } from './text.mjs'
+import { cleanLines, htmlToLines, plain } from './text.mjs'
 
 export const DIOCESES = [
-  { id: 'praha', name: 'Arcidiecéze pražská', url: 'https://katalog.apha.cz/api.php/export/worshipFrame', reader: null, note: 'čteno ručně při vánoční kontrole 2026' },
-  { id: 'ostrava', name: 'Diecéze ostravsko-opavská', url: 'https://doo.cz/bohosluzby/dekanaty', reader: 'doo', pages: /guid=[0-9a-f-]{36}/g },
+  { id: 'praha', name: 'Arcidiecéze pražská', url: 'https://katalog.apha.cz/api.php/export/worshipFrame', reader: 'apha' },
+  { id: 'ostrava', name: 'Diecéze ostravsko-opavská', url: 'https://doo.cz/bohosluzby/dekanaty', reader: 'doo', pages: /[^"']*guid=[0-9a-f-]{36}/g },
   { id: 'hradec', name: 'Diecéze královéhradecká', url: 'https://www.bihk.cz/biskupstvi/kancler-administrativni-odbor/svatecni-bohosluzby', reader: 'bihk' },
   { id: 'brno', name: 'Diecéze brněnská', url: 'https://katalog.biskupstvi.cz/bohosluzby_vanoce', reader: null, note: 'stránkováno po dnech (47 stran na den)' },
 ]
@@ -53,12 +53,78 @@ export function bihk(lines, year) {
   return out
 }
 
+/** katalog.apha.cz: a heading row per church ("kostel, Praha-Hradčany" + address), then a row per service. The list
+ *  appears twice (by place, by hour); 00:00 on the 25th is the midnight of the 24th (and so is
+ *  a 00:00 someone wrote on the 24th itself). Only Masses are kept. */
+export function apha(html) {
+  const by = new Map()
+  let cur = null
+  for (const [, end, row] of html.matchAll(/(<\/table>)|<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
+    if (end) { cur = null; continue } // the "by hour" table has no church headings: its rows belong to nobody
+    const head = /<strong>([\s\S]*?)<\/strong>/.exec(row)
+    if (head) {
+      const full = strip(head[1])
+      const address = strip(/<address>([\s\S]*?)<\/address>/.exec(row)?.[1] ?? '')
+      const key = `${full}|${address}`
+      cur = by.get(key) ?? { name: full, town: address.split(',')[0], days: {} }
+      by.set(key, cur)
+      continue
+    }
+    const d = /class="date">\s*(\d+)\. ?(\d+)\. ?(\d{4})/.exec(row)
+    const t = /class="time">\s*(\d\d:\d\d)/.exec(row)
+    if (!cur || !d || !t) continue
+    const what = strip(row.slice(row.indexOf('</td>', t.index)))
+    if (!/mše|liturgi/i.test(what)) continue
+    const iso = `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}`
+    const [date, time] = midnight(iso, t[1])
+    const list = (cur.days[date] ??= [])
+    if (!list.some((x) => x[0] === time)) list.push([time, ''])
+  }
+  return [...by.values()].filter((r) => Object.keys(r.days).length)
+}
+
 /** A list row → our church: coordinates and name, else name and town, else nobody. */
 export function whichChurch(row, all) {
-  const n = plain(row.name).replace(/\W+/g, ' ').trim()
-  const same = all.filter((c) => plain(c.name).replace(/\W+/g, ' ').trim() === n)
+  const key = (s) => plain(s).replace(/\W+/g, ' ').trim()
+  const names = new Set([key(row.name), key(row.name.replace(/, [^,]*$/, ''))]) // Prague's list adds the place to the name
+  const same = all.filter((c) => names.has(key(c.name)))
   const near = row.lat ? same.filter((c) => Math.abs(c.lat - row.lat) < 0.002 && Math.abs(c.lng - row.lng) < 0.002) : []
   const inTown = same.filter((c) => plain(c.town).includes(plain(row.town)) || plain(row.town).includes(plain(c.town)))
   const hit = near.length ? near : inTown
   return hit.length === 1 ? hit[0] : null
+}
+
+/** One diocese's page(s) → rows. `html` is one fetched page. */
+export function rowsOf(diocese, html, today) {
+  if (diocese.reader === 'apha') return apha(html)
+  if (diocese.reader === 'bihk') return bihk(htmlToLines(html), Number(today.slice(0, 4)) - (today.slice(5, 7) === '01' ? 1 : 0))
+  return doo(html, ['02', '03', '04'].includes(today.slice(5, 7)) ? 'Velikonoční' : 'Vánoční')
+}
+
+/** "0:00" on Christmas Day, "0:00" on Christmas Eve and "23:59" are all the same midnight: 24:00 on the 24th. */
+export function midnight(date, t) {
+  if (t === '23:59') return [date, '24:00']
+  if (t !== '00:00') return [date, t]
+  if (date.endsWith('-12-24')) return [date, '24:00']
+  return [new Date(Date.parse(date) - 86_400_000).toISOString().slice(0, 10), '24:00']
+}
+
+/** Rows → what compare.mjs takes: "id date" → {times, none, url}. A blank says nothing, so it is never "none". */
+export function gotFrom(rows, all, url) {
+  const got = new Map()
+  const lost = []
+  for (const r of rows) {
+    const c = whichChurch(r, all)
+    if (!c) { lost.push(`${r.town}, ${r.name}`); continue }
+    for (const [date, times] of Object.entries(r.days)) {
+      const add = (d, t) => {
+        const k = `${c.id} ${d}`
+        if (!got.has(k)) got.set(k, { times: new Map(), none: false, url })
+        got.get(k).times.set(t, { kind: 'mse', url })
+      }
+      // Ostrava's notes also mark what isn't a Mass
+      for (const [t, note] of times) if (!/bohoslužba slova|jesl|betl[ée]m|koncert|adorac|pobožnost|otevřen/i.test(note) || /mše/i.test(note)) add(...midnight(date, t))
+    }
+  }
+  return { got, lost }
 }

@@ -9,20 +9,20 @@ export function report({ items }, today) {
   const ok = items.filter((i) => i.verdict === 'potvrzeno' && i.date >= today).length
   const by = new Map()
   for (const i of ask) by.set(dioceseOf(i.id), [...(by.get(dioceseOf(i.id)) ?? []), i])
-  const say = { jinak: 'jiné časy', navic: 'v rejstříku chybí', neni: 'farnost píše, že není' }
+  const say = { jinak: 'jiné časy', navic: 'v rejstříku chybí', neni: 'píší, že není' }
   const out = [
     '# Rejstřík a weby farností: kde se liší',
     '',
-    `Stav ${day(today)}. Porovnání časů v rejstříku bohoslužeb s tím, co farnost sama zveřejnila na svém webu.`,
+    `Stav ${day(today)}. Porovnání časů v rejstříku bohoslužeb s tím, co zveřejnila farnost na svém webu nebo diecéze ve svém seznamu.`,
     '',
     '**Jsou to otázky, ne opravy.** Čte je program a ten se může splést; u každého řádku je odkaz, kde to ověřit. Rejstřík ani weby farností nikdo neměnil.',
     '',
     `Shoduje se: ${ok}. K ověření: ${ask.length}.`,
   ]
   for (const [d, list] of [...by].sort((a, b) => a[0].localeCompare(b[0], 'cs'))) {
-    out.push('', `## ${d} (${list.length})`, '', '| Kostel | Den | Rejstřík | Web farnosti | | Zdroj |', '| --- | --- | --- | --- | --- | --- |')
+    out.push('', `## ${d} (${list.length})`, '', '| Kostel | Den | Rejstřík | Zveřejněno | | Zdroj |', '| --- | --- | --- | --- | --- | --- |')
     for (const i of list.sort((a, b) => a.town.localeCompare(b.town, 'cs') || a.date.localeCompare(b.date)))
-      out.push(`| ${esc(i.town)}, ${esc(i.church)} | ${day(i.date)} | ${i.register.join(', ') || '–'} | ${i.page.join(', ') || '–'} | ${say[i.verdict]} | [web farnosti](${i.url}) |`)
+      out.push(`| ${esc(i.town)}, ${esc(i.church)} | ${day(i.date)} | ${i.register.join(', ') || '–'} | ${i.page.join(', ') || '–'} | ${say[i.verdict]} | [${i.list ? 'seznam diecéze' : 'web farnosti'}](${i.url}) |`)
   }
   return `${out.join('\n')}\n`
 }

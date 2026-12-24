@@ -8,6 +8,10 @@ Format: what a user notices first, then what an agent needs to know.
 - **Ohlášky (tool, not in the app):** `ohlasky/` compares the register with what parishes and dioceses publish, politely
   (robots.txt, "changed since?", 1–4 weeks between visits) and without AI. It confirms or asks; it never changes the data.
   Not scheduled. docs/OHLASKY.md.
+- **Christmas times checked against the Olomouc archdiocese's 22 deanery lists:** 19 corrections, among them tonight's Babice 19:30 and
+  Kudlovice 21:30 (they were swapped) and Tvarožná Lhota 24:00.
+- **iOS 1.7.4 brings the "+1" to the map with a seasonal filter on:** 1.7.3 shows only a church's first Mass there (KCMT: 16:00, no
+  sign of 24:00). A separate "půlnoční" button was up briefly on 24 Dec and removed: it is the same thing as Vánoce (Pavol).
 - **Churches that showed no Christmas time at all:** 181 with a Sunday Mass were looked up one by one, together with the
   questions the new checking tool raised (docs/OHLASKY.md, separate PR). Each record re-read by a second reader. Vápenná's midnight Mass carries a
   warning: the diocese says 22:00, the deanery 24:00.
