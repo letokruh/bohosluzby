@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **New Year goes by the feast times too:** on 31 Dec and 1 Jan a church's announced times replace its usual weekday Masses, and where
+  nothing is known for 1 Jan its Sunday times show with a "?". Measured on churches settled by a diocese or parish: usual weekday Masses
+  held 25 % on 31 Dec and 15 % on 1 Jan, Sunday times 81 % on 1 Jan. Plus the Olomouc deanery lists for 27 Dec and 31 Dec.
 - **The Vánoce filter shows Christmas Eve Masses from 13:30, not 15:00:** about 40 children's Masses at 13:30–14:30 were hidden.
 - **Midnight Masses are listed on Christmas Eve, where people look for them:** the register had about 30 of them as "25 December, 00:00",
   so they were missing from the 24th and headed the list of the 25th. `oneMidnight` in data/corrections.mjs files every one as 24:00.
