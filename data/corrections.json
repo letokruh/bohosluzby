@@ -43257,6 +43257,24 @@
      "slavnost Matky Boží, Panny Marie"
     ]
    ]
+  },
+  {
+   "id": "10004",
+   "church": "klášterní kostel sv. Benedikta, Praha-Hradčany",
+   "town": "praha",
+   "date": "2027-01-01",
+   "source": "https://fortna.eu/akce-a-nabidka/vanoce-mse-2026/",
+   "source_date": "Štědrodenní mše – všechny bohoslužby o Vánocích 2026",
+   "quote": "pátek 1. 1. v 9 hodin na Nový rok",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24",
+   "add": [
+    [
+     "09:00",
+     "mše sv.",
+     "slavnost Matky Boží, Panny Marie, Nový rok"
+    ]
+   ]
   }
  ],
  "standing": [
@@ -43391,6 +43409,15 @@
     ]
    ],
    "registry": "neděle 8:00 církevněslovansky + 12:00, út+čt 17:00, pá 18:00 (aktualizace 3. 4. 2019)"
+  },
+  {
+   "id": "10004",
+   "church": "klášterní kostel sv. Benedikta, Praha-Hradčany",
+   "www": "https://fortna.eu/",
+   "source": "https://fortna.eu/akce-a-nabidka/vanoce-mse-2026/",
+   "source_date": "24. 12. 2026",
+   "quote": "Fortna - kostel sv. Benedikta, Hradčanské nám. 3",
+   "checked": "2026-12-24"
   }
  ]
 }
