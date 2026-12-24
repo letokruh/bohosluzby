@@ -361,3 +361,10 @@ describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, mark
     expect(e.x).toEqual([])
   })
 })
+
+// bulletins name the people a Mass is offered for; the log is public, so a quote says "[úmysl]" instead
+it('no quote carries a Mass intention with a name', () => {
+  const NAMED = /(?:za|Za)\s+(?:[†+]|\p{L}*\s*(?:rodin|manžel|zemřel|živ))[^…;|]{0,40}\p{Lu}\p{Ll}+(?:u|a|ovu|ovy|ou)\b/u
+  const named = loadCorrections().filter((c) => c.date >= '2026-12-22' && NAMED.test(c.quote ?? '')).map((c) => c.quote)
+  expect(named).toEqual([])
+})
