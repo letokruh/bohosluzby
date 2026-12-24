@@ -19,8 +19,8 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
 - **Christmas data** (docs/VANOCE-PASS.md): days 1–4 done, then on 23 Dec Pavol found gaps. Fixed that
   night: Praha compared with the archdiocese export (#170), the Vánoce filter (#171), weekly Masses that
   Christmas times replace (#172), a registry refresh, and a church-by-church read of 366 parish sites
-  (docs/review/2026-12-23-one-by-one.json). Open: ~560 weekly Masses on 25–26 Dec
-  still unconfirmed; Pavol (24 Dec) wants them searched for, not hidden.
+  (docs/review/2026-12-23-one-by-one.json). Weekly Masses nobody could confirm are
+  searched for again (24 Dec); where nothing is found the Sunday times show as an estimate (`sundayEstimates`).
 - **31 Dec / 1 Jan**: the same problem (weekly times listed, nothing announced) is not covered yet.
 - **Next app build** (TestFlight): map +N and popup in seasonal views (#171), summer-only notes.
 - **Repo moved** to letokruh/bohosluzby (14 Dec). Push works since 15 Dec (Claude GitHub App on the org).
@@ -40,6 +40,8 @@ in docs/review/. The rule is in AGENTS.md › Working with the orchestrator. Las
   graphics; be bolder in proposals; the půlnoční is "24:00" on 24 Dec; one seasonal pill at a time.
 - 23 Dec: list Masses that take place, don't list those that don't; test for what is missing
   (AGENTS.md › Test).
+- 24 Dec (kaizen): no message to Pavol for GitHub's routine notices (preview built, checks passed); unsubscribe
+  from a pull request once its checks are green. Only write when something changed or needs him.
 
 ## Last three packages
 1. **Christmas data, one by one** (23–24 Dec): above.

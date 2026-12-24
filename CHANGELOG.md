@@ -5,6 +5,13 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas times searched for once more:** 717 more church-days from parish sites, posters, municipal pages and
+  krestanskevanoce.cz, each re-read by a second reader. 73% of churches now have confirmed Christmas times.
+- **The whole Ostrava-Opava diocese has its Christmas times:** 1,266 church-days in 340 churches, 24 Dec – 1 Jan, from the
+  diocese's own "Vánoční bohoslužby 2026" (95% identical to the parish notices we could compare).
+- **25 and 26 Dec where nobody could confirm the time:** the church's Sunday times show instead of its weekday Mass,
+  in red as "pravděpodobně jako v neděli, čas ověřte ve farnosti" (notices: Sunday times held 82% / 68%, weekday ones 4% / 21%).
+  Data only, so installed apps show it too; the "?" on the map and in the church's top line needs a build.
 - **Ostrava cathedral and Ostrava-Kunčičky have their Christmas times** (notices from Pavol, 24 Dec); Kunčičky and
   Praha sv. Tomáš also 31 Dec and 1 Jan; Fortna (Praha sv. Benedikt) 1 Jan and its own website link.
 - **Taken-over parish addresses are unlinked:** the registry's links for Český Brod, České Meziříčí and

@@ -6,9 +6,10 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww } from './corrections.mjs'
+import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww, ESTIMATE, sundayEstimates } from './corrections.mjs'
 import { normUrls } from './extract.mjs'
 import { servicesOn } from '../src/domain/feast.ts'
+import { isEstimate, noteUncertain } from '../src/domain/notes.ts'
 
 const entry = () => ({
   u: '2015-01-01', p: '', pa: '', c: [],
@@ -317,4 +318,53 @@ describe('taken-over parish addresses', () => {
     const all = readFileSync(`${DATA}/churches.json`, 'utf8') + readdirSync(`${DATA}/services`).map((f) => readFileSync(`${DATA}/services/${f}`, 'utf8')).join('')
     expect(hosts.filter((h) => all.includes(h))).toEqual([])
   })
+})
+
+// Pavol, 24 Dec 2026: "yes to unconfirmed Sunday times" where nobody could confirm the weekday Mass
+describe('sundayEstimates: an unconfirmed 25/26 Dec shows the Sunday times, marked', () => {
+  const S = (days, time, note = '', type = 'mše sv.', greek = 0) => [days, time, 'česky', greek, type, note]
+  const run = (e, settled = [], today = '2026-12-24') => {
+    const shards = { c: { a: { s: [], ...e } } }
+    const out = sundayEstimates(shards, new Set(settled), today)
+    return { out, e: shards.c.a, shards }
+  }
+  const church = () => ({ s: [S('5', '18:00'), S('7', '08:00'), S('7', '10:30', 'pro děti')] })
+  it('Friday 18:00 gives way to the Sunday 8:00 and 10:30 on the 25th; the 26th has no weekday Mass and stays empty', () => {
+    const { out, e } = run(church())
+    expect(out).toEqual(['a 2026-12-25 08:00', 'a 2026-12-25 10:30'])
+    expect(servicesOn(e, '2026-12-25').map((s) => [s.time, s.uncertain, s.extra])).toEqual([['08:00', true, false], ['10:30', true, false]])
+    expect(e.x[0][5]).toBe(`slavnost Narození Páně, ${ESTIMATE}`)
+  })
+  it('every app version prints the note as a warning, and the code knows an estimate', () => {
+    expect(noteUncertain(`svátek sv. Štěpána, ${ESTIMATE}`)).toBe(true)
+    expect([isEstimate(ESTIMATE), isEstimate('jako v neděli'), isEstimate(undefined)]).toEqual([true, false, false])
+  })
+  it('a notice, a registry date, a confirmed time or the parish page beats it', () => {
+    expect(run(church(), ['a 2026-12-25']).out).toEqual([])
+    expect(run({ ...church(), x: [['2026-12-25', '09:00', '', 0, '', 'Vánoce']] }).out).toEqual([])
+    expect(run({ ...church(), r: [['2026-12-25', '18:00', 'slavnost Narození Páně']] }).out).toEqual([])
+    expect(run({ ...church(), f: ['1234567', '2026-12-12', 'https://x.cz'] }).out).toEqual([])
+  })
+  it('leaves alone: no Sunday Mass, Greek-Catholic, a summer-only Sunday, other seasons', () => {
+    expect(run({ s: [S('6', '18:00')] }).out).toEqual([])
+    expect(run({ s: [S('5', '18:00', '', 'sv. liturgie', 1), S('7', '09:00', '', 'sv. liturgie', 1)] }).out).toEqual([])
+    expect(run({ s: [S('5', '18:00'), S('7', '09:00', 'letní čas')] }).out).toEqual([])
+    expect(run(church(), [], '2026-11-24').out).toEqual([])
+    expect(run({ s: [S('5', '07:00'), S('5', '18:00', 'nepravidelně, jen slavnosti'), S('7', '08:45')] }).out).toEqual([])
+  })
+  it('running again gives the same data; a notice that comes later removes it', () => {
+    const { shards, e } = run(church())
+    const once = JSON.stringify(shards)
+    sundayEstimates(shards, new Set(), '2026-12-24')
+    expect(JSON.stringify(shards)).toBe(once)
+    sundayEstimates(shards, new Set(['a 2026-12-25']), '2026-12-24')
+    expect(e.x).toEqual([])
+  })
+})
+
+// bulletins name the people a Mass is offered for; the log is public, so a quote says "[úmysl]" instead
+it('no quote carries a Mass intention with a name', () => {
+  const NAMED = /(?:za|Za)\s+(?:[†+]|\p{L}*\s*(?:rodin|manžel|zemřel|živ))[^…;|]{0,40}\p{Lu}\p{Ll}+(?:u|a|ovu|ovy|ou)\b/u
+  const named = loadCorrections().filter((c) => c.date >= '2026-12-22' && NAMED.test(c.quote ?? '')).map((c) => c.quote)
+  expect(named).toEqual([])
 })

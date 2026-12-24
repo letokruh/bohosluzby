@@ -10,6 +10,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './mapview.css'
 import type { Church, ChurchServices } from './domain/data'
+import { isEstimate } from './domain/notes'
 import { decodeShard } from './domain/data'
 import { loadShard as readShard } from './lib/dataStore'
 import { gridCluster } from './domain/cluster'
@@ -298,7 +299,7 @@ export default function MapView({
             (next && matches(u.service) && (!view || viewLabel(view, u, svc) !== null) ? '' : ' map-pop-row--off')
           const time = document.createElement('span')
           time.className = 'map-pop-time'
-          time.textContent = fmtTime(u.start)
+          time.textContent = fmtTime(u.start) + (isEstimate(u.service.note) ? '?' : '')
           const what = document.createElement('span')
           const s = u.service
           what.textContent =
@@ -533,7 +534,8 @@ export default function MapView({
         const otherDay = !view && day === 'now' && notToday
         if (otherDay) anyOtherDay = true
         if (otherDay && hide) return undefined
-        const label = otherDay || (view && notToday) ? `${fmtWeekdayShort(next.start)} ${chipTime(next.start)}` : chipTime(next.start)
+        const time = chipTime(next.start) + (isEstimate(next.service.note) ? '?' : '') // nobody confirmed it
+        const label = otherDay || (view && notToday) ? `${fmtWeekdayShort(next.start)} ${time}` : time
         return { next, start: next.start, otherDay, nonMass: !isMass(next.service.type), label }
       }
       for (const cl of gridCluster(pts, clusterCellPx(zoom))) {

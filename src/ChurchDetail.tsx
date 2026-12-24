@@ -10,7 +10,7 @@ import {
   type Service,
 } from './domain/data'
 import { nextOccurrences, pragueIsoDate, recentOccurrence } from './domain/occurrences'
-import { datedExclusionsOnDay, noteShownOnDay, noteUncertain, parseNote, runsAt } from './domain/notes'
+import { isEstimate, datedExclusionsOnDay, noteShownOnDay, noteUncertain, parseNote, runsAt } from './domain/notes'
 import { parseConfessionFromNote } from './domain/confession'
 import { dayLabel, fmtDateCz, fmtTime, withReferral } from './domain/format'
 import { dayLine, type Upcoming } from './domain/ranking'
@@ -291,7 +291,7 @@ function DetailHeading({
             <span key={i}>
               {i > 0 && <span className={text}> · </span>}
               <span className={u === head ? 'font-semibold' : undefined}>
-                {fmtTime(u.start)} {u.service.type || t('service_fallback')}
+                {fmtTime(u.start)}{isEstimate(u.service.note) ? '?' : ''} {u.service.type || t('service_fallback')}
               </span>
             </span>
           ))}

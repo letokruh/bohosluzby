@@ -278,6 +278,53 @@ export function dropSuperseded(shards, today = new Date().toISOString().slice(0,
   return dropped
 }
 
+/**
+ * 25 and 26 Dec where nobody could confirm the weekday Mass: the church's Sunday times stand in for it,
+ * marked as an estimate (Pavol, 24 Dec 2026). A feast goes by the Sunday order: where a notice settled such
+ * a church that year, 82 % of its Sunday times were held on the 25th and 68 % on the 26th, but 4 % and 21 % of
+ * its weekday ones. `settled` = "id date" of every church and day a notice covers. A later notice or
+ * registry date replaces the estimate: it is taken out and worked out again on every run.
+ * src/domain/notes.ts › isEstimate reads the wording; the words "čas ověřte" make every app version
+ * print the note as a warning.
+ */
+export const ESTIMATE = 'pravděpodobně jako v neděli, čas ověřte ve farnosti'
+export function sundayEstimates(shards, settled, today = new Date().toISOString().slice(0, 10)) {
+  const year = today.slice(0, 4)
+  for (const data of Object.values(shards))
+    for (const e of Object.values(data)) if (e.x?.some((r) => r[5].includes(ESTIMATE))) e.x = e.x.filter((r) => !r[5].includes(ESTIMATE))
+  if (today < `${year}-12-20` || today > `${year}-12-26`) return []
+  const out = []
+  const sunday = new Date(Date.UTC(+year, 11, 25))
+  while (sunday.getUTCDay()) sunday.setUTCDate(sunday.getUTCDate() + 1)
+  for (const [day, feast] of [[25, 'slavnost Narození Páně'], [26, 'svátek sv. Štěpána']]) {
+    const iso = `${year}-12-${day}`
+    const dow = String(new Date(Date.UTC(+year, 11, day)).getUTCDay() || 7)
+    if (iso < today || dow === '7') continue
+    for (const data of Object.values(shards))
+      for (const [id, e] of Object.entries(data)) {
+        if (settled.has(`${id} ${iso}`) || (e.r ?? []).some((r) => r[0] === iso)) continue
+        if ((e.x ?? []).some((r) => r[0] === iso && isMassRow(r[4], r[5]))) continue
+        if (e.f?.[0].includes(dow)) continue // the parish's own page gives that day
+        if (e.s.some((r) => r[0].includes(dow) && /jen\s+slavnost/i.test(r[5]))) continue // its feast Mass is listed (Soběšice)
+        const runs = (r) => parseNote(r[5].replace(exceptDate(iso), '')).runsOn(+year, 12, day) // an earlier run took it out
+        const weekday = e.s.filter((r) => r[0].includes(dow) && !r[3] && isMassRow(r[4], '') && runs(r))
+        const sundays = e.s.filter(
+          (r) => r[0].includes('7') && !r[3] && isMassRow(r[4], '') && /^\d\d:\d\d$/.test(r[1]) && !parseNote(r[5]).uncertain &&
+            parseNote(r[5]).runsOn(sunday.getUTCFullYear(), sunday.getUTCMonth() + 1, sunday.getUTCDate()),
+        )
+        if (!weekday.length || !sundays.length) continue
+        for (const r of weekday) if (!r[5].includes(exceptDate(iso))) r[5] = r[5].trim() ? `${r[5].trim().replace(/[.,;]$/, '')}, ${exceptDate(iso)}` : exceptDate(iso)
+        for (const time of [...new Set(sundays.map((r) => r[1]))].sort()) {
+          const r = sundays.find((s) => s[1] === time)
+          e.x = [...(e.x ?? []), [iso, time, r[2], 0, r[4], `${feast}, ${ESTIMATE}`]]
+          out.push(`${id} ${iso} ${time}`)
+        }
+        e.x.sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]))
+      }
+  }
+  return out
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = `${HERE}../public/data`
   const dir = `${out}/services`
@@ -290,8 +337,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const unlinked = dropTakenWww(index, shards, takenHosts)
   if (unlinked.length) console.log(`corrections: ${unlinked.length} church(es) unlinked from a taken-over address`)
   const standing = applyStanding(index, shards, loadStanding())
+  // out first: a notice must not confirm an estimate, it replaces it
+  for (const data of Object.values(shards)) for (const e of Object.values(data)) if (e.x) e.x = e.x.filter((r) => !r[5].includes(ESTIMATE))
   const { applied, missing, confirmed } = applyCorrections(shards, loadCorrections())
   const superseded = dropSuperseded(shards)
+  const estimated = sundayEstimates(shards, new Set(loadCorrections().map((c) => `${c.id} ${c.date}`)))
+  if (estimated.length) console.log(`corrections: ${estimated.length} estimated time(s) for 25–26 Dec from the Sunday order`)
   missing.push(...standing.missing)
   if (missing.length) console.error(`corrections: not applied: ${missing.join('; ')}`)
   if (JSON.stringify(index) !== indexBefore) writeFileSync(`${out}/churches.json`, JSON.stringify(index))

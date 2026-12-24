@@ -525,3 +525,6 @@ export function datedExclusionsOnDay(note: string, day: number): string {
     .replace(/^\s*[,;]\s*/, '')
     .trim()
 }
+
+/** A time nobody confirmed, taken from the church's Sunday order for a feast (data/corrections.mjs › sundayEstimates). */
+export const isEstimate = (note: string | undefined): boolean => /pravděpodobně jako v neděli/i.test(note ?? '')

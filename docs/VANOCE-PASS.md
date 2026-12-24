@@ -72,5 +72,10 @@ The Prague archdiocese publishes every church's dated Masses in one page,
 56 missing times in an hour, among them the půlnoční at sv. Ignác and sv. Jiljí. Next season: compare with
 this export first, and refresh the registry in the last week.
 
+The Ostrava-Opava diocese publishes the same per deanery: `https://doo.cz/bohosluzby/dekanaty` (Christmas and Easter
+tables, 11 pages, ~366 churches). On 24 Dec 2026 it matched 309 of 325 church-days checked against parish notices.
+
+A quote never carries a Mass intention: bulletins name the living and the dead, the log is public. Write "[úmysl]".
+
 ## Limits
 No store submissions, no emails or posts, no contact with parishes, no Supabase writes.
