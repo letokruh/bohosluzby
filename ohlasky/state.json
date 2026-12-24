@@ -1,0 +1,1073 @@
+{
+ "about": "What each parish site told us last time: which page has the schedule and whether it changed. No page text is kept.",
+ "optOut": [],
+ "sites": {
+  "praha.op.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://praha.op.cz",
+     "hash": "05b181506b2dedaf"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostnebusice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://farnostnebusice.cz/uncategorized/ohlasky/",
+     "hash": "b34ed24ec3f2f372"
+    }
+   ],
+   "dry": 0
+  },
+  "farnosthostivice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnosthostivice.cz/bohosluzby",
+     "hash": "a96c28ddd9511e7f"
+    }
+   ],
+   "dry": 0
+  },
+  "ludmilavinohrady.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://ludmilavinohrady.cz/2026/vanocni-koncert-jak-jsi-krasne-nevinatko/",
+     "hash": "ff67bc6d0609e691"
+    }
+   ],
+   "dry": 0
+  },
+  "dekanstvi-duba.wz.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 2
+  },
+  "farnostkunratice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostkunratice.cz",
+     "hash": "b71ae9ef0539028b"
+    }
+   ],
+   "dry": 0
+  },
+  "michlehabrovka.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.michlehabrovka.cz/bohosluzby-vanoce/",
+     "hash": "696981155d1bd862"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostprahapodoli.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostchvalyjirny.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostchvalyjirny.cz/",
+     "hash": "740d4b6412b92e7f"
+    },
+    {
+     "url": "https://www.farnostchvalyjirny.cz/oznameni/vanocni-bohosluzby-ve-farnosti-11080",
+     "hash": "9f652c2c561dbe56"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostberoun.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnosthorovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnosthorovice.cz/blog_clanek/vanoce-2026-ve-farnosti-horovice-porad-bohosluzeb-28742",
+     "hash": "618462702d228218"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost.mnisek.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostvelis.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostvelis.cz",
+     "hash": "d453a9243f0d159f"
+    },
+    {
+     "url": "https://farnostvelis.cz/ohlasky-4-nedele-adventni-vanocni-mse-sv/",
+     "hash": "affd27c017d5751f"
+    }
+   ],
+   "dry": 0
+  },
+  "opatstvi-emauzy.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 2
+  },
+  "farnostbela.webnode.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "postoloprty.farnost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://postoloprty.farnost.cz/blog/prehled-bohosluzeb-v-postoloprtech-a-okoli-v-tydnu-od-20-12-do-27-12-2026/",
+     "hash": "fcf15d385e6a4e6a"
+    }
+   ],
+   "dry": 0
+  },
+  "marianske-radcice.com": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.marianske-radcice.com/bohoslu%C5%BEby/",
+     "hash": "eb582c372eb9ac13"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-hradek.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://farnost-hradek.cz/",
+     "hash": "04a51369297dadfd"
+    }
+   ],
+   "dry": 0
+  },
+  "katedralasvatehovita.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "augustiniani.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostcvikov.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "pms.ofm.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostkosire.webnode.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "matejstranti.com": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "norbertstresovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.norbertstresovice.cz/clanky/bohosluzby-a-ohlasky/informace-k-nedeli-20.-12.-2026.html",
+     "hash": "89ca5052bd2b4ff0"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostnb.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostmelnik.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostmelnik.cz",
+     "hash": "a2ccedbc5228c05d"
+    }
+   ],
+   "dry": 0
+  },
+  "dekanstvimh.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostbohnice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostcakovice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostprosek.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://farnostprosek.cz/porad_bohosluzeb",
+     "hash": "9b43f83343c6cf22"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostkrecovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostkrecovice.cz/static13/bohosluzby",
+     "hash": "509925fcbfe8b62b"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-benesov.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnost-benesov.cz",
+     "modified": "Wed, 23 Dec 2026 20:50:45 GMT",
+     "hash": "5652508077a3038b"
+    },
+    {
+     "url": "https://www.farnost-benesov.cz/vanocni-bohosluzby-2026/",
+     "modified": "Thu, 24 Dec 2026 00:32:18 GMT",
+     "hash": "2f3acbc389fc5ea3"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostporici.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "HTTP 403",
+   "next": "2027-03-24"
+  },
+  "kosteluhonice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.kosteluhonice.cz/clanky/rozvrh-bohosluzeb/",
+     "hash": "e5550b4c59cf9a74"
+    }
+   ],
+   "dry": 0
+  },
+  "cestlice.farnost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.cestlice.farnost.cz",
+     "hash": "4b43a87e5b28dcd8"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-mnichovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnost-mnichovice.cz/clanky/nedelni-ohlasky/ohlasky--nedele-20.12.2026.html",
+     "hash": "b8bc12b187bd3401"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-unhost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnost-unhost.cz",
+     "hash": "57bba3f94ac35019"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostzlonice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostzlonice.cz",
+     "modified": "Sun, 13 Dec 2026 21:18:58 GMT",
+     "hash": "3306b1f53f2879d5"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostkolin.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostkolin.cz/ohlasky-4-nedele-adventni-5/",
+     "hash": "620c3323eb279d0c"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostkostelec.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostkostelec.cz/porad_bohosluzeb",
+     "hash": "39aafd5899471687"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostneratovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farapribram.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "rkfrakovnik.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostbenatky.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostbenatky.cz/clanky/aktualni-prehled-bohosluzeb/",
+     "hash": "c09d64066d9d2995"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-brandys.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://farnost-brandys.cz/farni-ohlasky/",
+     "hash": "a14826a52fecfc6e"
+    }
+   ],
+   "dry": 0
+  },
+  "staraboleslav.com": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.staraboleslav.com",
+     "hash": "58c0ac7b1ac8b9c0"
+    }
+   ],
+   "dry": 0
+  },
+  "rkflysa.wz.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostkeblov.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostkeblov.cz/wp-content/uploads/2026/12/Prosinec-2026-1.pdf",
+     "etag": "\"6b185576-3eb72\"",
+     "modified": "Tue, 08 Dec 2026 19:07:34 GMT",
+     "hash": "c23c90fd224b2f70"
+    }
+   ],
+   "dry": 0
+  },
+  "hradek.speaker.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnoststetsko.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostlouny.com": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostlouny.com/index.php?id=-1",
+     "hash": "0506250f02dde32d"
+    }
+   ],
+   "dry": 0
+  },
+  "svaty-stepan.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostceskakamenice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostzakupy.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostpoustevna.estranky.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostpoustevna.estranky.cz/",
+     "hash": "54a46b359b7c71ea"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostvratislavice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostvelkysenov.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostvelkysenov.cz/",
+     "hash": "a884a0fa1049d0b0"
+    },
+    {
+     "url": "https://farnostvelkysenov.cz/2026/12/ctvrtecni-bohosluzby/",
+     "hash": "a1153a185907d9d8"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostvejprty.webnode.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "proboststvi-jh.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farpel.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostdvurkralove.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnosti-na-lipne.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnosti-na-lipne.cz",
+     "hash": "a49445e354c5850d"
+    }
+   ],
+   "dry": 0
+  },
+  "svaty-mikulas.mozello.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "tachovskafarnost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostvysokepopovice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "nechanice.farnost.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "letohrad.farnost.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostnachod.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostnachod.cz",
+     "hash": "464c80a21fb472cb"
+    }
+   ],
+   "dry": 0
+  },
+  "vikariatjilemnice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.vikariatjilemnice.cz/farnost/krizlice",
+     "hash": "d17f9fcf5dbd189c"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostchrast.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "khfarnost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.khfarnost.cz/blog_clanek/vanocni-bohosluzby-v-nasich-farnostech-20720",
+     "hash": "1dd8ae4199c402f1"
+    }
+   ],
+   "dry": 0
+  },
+  "rkfvmyto.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.rkfvmyto.cz/ohlasky/",
+     "hash": "dcea219544fb6288"
+    },
+    {
+     "url": "https://www.rkfvmyto.cz/kalendar/",
+     "hash": "08090077d14eef91"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostdobruska.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostjistebnice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnost-strakonice.wbs.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostveseli.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostveseli.cz/clanky/aktualni-porad-bohosluzeb.html",
+     "hash": "9278f3b068476aad"
+    }
+   ],
+   "dry": 0
+  },
+  "congregatio-jesu.tode.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "ruzenec.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.ruzenec.cz",
+     "etag": "\"efcb3301bde2b372b00ec3f1b44baf94\"",
+     "modified": "Thu, 24 Dec 2026 07:33:53 GMT",
+     "hash": "a61a217c08a4c4de"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostdobra.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnost-karvina.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnost-karvina.cz/aktualne/rozpis-vanocnich-bohosluzeb",
+     "hash": "6fddb5562104a0d8"
+    },
+    {
+     "url": "https://www.farnost-karvina.cz/bohosluzby",
+     "hash": "c19ce6750d7c0191"
+    },
+    {
+     "url": "https://www.farnost-karvina.cz/ohlasky",
+     "hash": "684825643c6afccf"
+    }
+   ],
+   "dry": 0
+  },
+  "omifarnostizapad.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnost-horsovsky-tyn.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "koinonia.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostdomazlice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "reckokatolikkv.estranky.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostkolovec.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "svatymichal.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "kyjov.farnost.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://kyjov.farnost.cz/porad_bohosluzeb",
+     "hash": "4e25db0b244e8e05"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost.sumvald.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnoststity.webnode.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostslavkov.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostbrankovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnost-telc.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnost-telc.cz/radkov/porad-bohosluzeb-radkov",
+     "etag": "W/\"1798100255\"",
+     "modified": "Thu, 24 Dec 2026 08:17:35 GMT",
+     "hash": "68c406ae63af4b21"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostvaltice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnost-husovice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostmoutnice.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostvelkyujezd.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://www.farnostvelkyujezd.cz/bohosluzby",
+     "modified": "Thu, 24 Dec 2026 08:17:26 GMT",
+     "hash": "61441f11218164e2"
+    }
+   ],
+   "dry": 0
+  },
+  "farnost-zeleznice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnost-zeleznice.cz",
+     "hash": "35001ab4e831beb8"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostrudoltice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnosthb.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnosthb.cz",
+     "hash": "fa34dd25ae0c757f"
+    },
+    {
+     "url": "https://www.farnosthb.cz/2026/12/mse-svate-o-vanocich-2026",
+     "hash": "8b8967a7725cf020"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostlb.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostkorouhevsadek.webnode.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "farnostvk.cz": {
+   "seen": "2026-12-24",
+   "fails": 1,
+   "next": "2026-12-31"
+  },
+  "farnostlisov.cz": {
+   "seen": "2026-12-24",
+   "rest": "2027-03-24",
+   "why": "robots.txt",
+   "next": "2027-03-24"
+  },
+  "farnostostravice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostostravice.cz",
+     "hash": "a3f4376cb754d75d"
+    }
+   ],
+   "dry": 0
+  },
+  "senov.krestane.net": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "rymarovskafarnost.wz.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostopava.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://farnostopava.cz/wp-content/uploads/2026/12/2026-Vanoce-1.pdf",
+     "modified": "Wed, 16 Dec 2026 18:37:57 GMT",
+     "hash": "9e58a9447b0d3e79"
+    }
+   ],
+   "dry": 0
+  },
+  "antoninek.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostzelesice.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://farnostzelesice.cz",
+     "hash": "eef9608fdd2418de"
+    },
+    {
+     "url": "https://www.farnostzelesice.cz/ohlasky",
+     "hash": "2d1e6646981536c6"
+    }
+   ],
+   "dry": 0
+  },
+  "farnostlisen.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [],
+   "dry": 1
+  },
+  "farnostblansko.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "http://www.farnostblansko.cz",
+     "hash": "76c379e6514a5245"
+    },
+    {
+     "url": "http://www.farnostblansko.cz/ohlasky/ohlasky.php",
+     "hash": "48b0747935b4616f"
+    }
+   ],
+   "dry": 0
+  },
+  "farnosthornislatina.cz": {
+   "seen": "2026-12-24",
+   "every": 7,
+   "next": "2026-12-31",
+   "pages": [
+    {
+     "url": "https://farnosthornislatina.cz/bohosluzby.php",
+     "hash": "178cdd2d3cf4b5b3"
+    }
+   ],
+   "dry": 0
+  }
+ }
+}

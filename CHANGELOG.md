@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Ohlášky (tool, not in the app):** `ohlasky/` compares the register with what parishes and dioceses publish, politely
+  (robots.txt, "changed since?", 1–4 weeks between visits) and without AI. It confirms or asks; it never changes the data.
+  Not scheduled. docs/OHLASKY.md.
 - **Christmas times searched for once more:** 717 more church-days from parish sites, posters, municipal pages and
   krestanskevanoce.cz, each re-read by a second reader. 73% of churches now have confirmed Christmas times.
 - **The whole Ostrava-Opava diocese has its Christmas times:** 1,266 church-days in 340 churches, 24 Dec – 1 Jan, from the
