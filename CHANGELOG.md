@@ -5,6 +5,7 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **The Vánoce filter shows Christmas Eve Masses from 13:30, not 15:00:** about 40 children's Masses at 13:30–14:30 were hidden.
 - **Midnight Masses are listed on Christmas Eve, where people look for them:** the register had about 30 of them as "25 December, 00:00",
   so they were missing from the 24th and headed the list of the 25th. `oneMidnight` in data/corrections.mjs files every one as 24:00.
 - **Two Christmas Eve Masses we had missed:** Bolatice 24:00 (the parish lists it under the 25th as "0:00") and Stará Bělá 22:00, found by
