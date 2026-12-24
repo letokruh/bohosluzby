@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww, ESTIMATE, sundayEstimates } from './corrections.mjs'
+import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww, ESTIMATE, oneMidnight, sundayEstimates } from './corrections.mjs'
 import { normUrls } from './extract.mjs'
 import { servicesOn } from '../src/domain/feast.ts'
 import { isEstimate, noteUncertain } from '../src/domain/notes.ts'
@@ -303,6 +303,24 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     expect(notes).toEqual(['mimo červenec až srpen, kromě 25. 12. 2026'])
     expect(dropSuperseded(shards, '2026-12-23')).toEqual([])
     expect(run({ s: [S('5', '18:00')], x: [X('2026-12-25', '09:00')] }, '2026-10-01').dropped).toEqual([])
+  })
+})
+
+describe('oneMidnight: every midnight Mass is filed last on Christmas Eve', () => {
+  const e = (...x) => ({ s: [], x: x.map(([d, t]) => [`2026-12-${d}`, t, '', 0, '', 'Vánoce']) })
+  const times = (entry) => entry.x.map((r) => `${r[0].slice(8)} ${r[1]}`)
+  it('moves 25 Dec 00:00 and 24 Dec 23:59, keeps one of two, and changes nothing the second time', () => {
+    const shards = { c: { a: e([24, '16:00'], [25, '00:00'], [25, '10:00']), b: e([24, '23:59']), c: e([24, '22:00'], [24, '24:00'], [25, '00:00']), d: e([26, '00:00'], [31, '23:59']) } }
+    expect(oneMidnight(shards)).toHaveLength(3)
+    expect(Object.values(shards.c).map(times)).toEqual([['24 16:00', '24 24:00', '25 10:00'], ['24 24:00'], ['24 22:00', '24 24:00'], ['26 00:00', '31 23:59']])
+    expect(oneMidnight(shards)).toEqual([])
+  })
+  it('the committed data has no midnight Mass left under another name', () => {
+    const wrong = readdirSync(`${DATA}/services`).flatMap((f) =>
+      Object.entries(JSON.parse(readFileSync(`${DATA}/services/${f}`, 'utf8'))).flatMap(([id, x]) =>
+        (x.x ?? []).filter((r) => (r[0].endsWith('-12-25') && /^0?0:00/.test(r[1])) || (r[0].endsWith('-12-24') && /^(?:0?0:00|23:59)/.test(r[1]))).map((r) => `${id} ${r[0]} ${r[1]}`)),
+    )
+    expect(wrong).toEqual([])
   })
 })
 
