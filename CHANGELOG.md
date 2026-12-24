@@ -5,6 +5,8 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Christmas times checked against the Olomouc archdiocese's 22 deanery lists:** 19 corrections, among them tonight's Babice 19:30 and
+  Kudlovice 21:30 (they were swapped) and Tvarožná Lhota 24:00.
 - **iOS 1.7.4 brings the "+1" to the map with a seasonal filter on:** 1.7.3 shows only a church's first Mass there (KCMT: 16:00, no
   sign of 24:00). A separate "půlnoční" button was up briefly on 24 Dec and removed: it is the same thing as Vánoce (Pavol).
 - **Churches that showed no Christmas time at all:** 181 with a Sunday Mass were looked up one by one, together with the
