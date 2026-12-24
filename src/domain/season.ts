@@ -14,7 +14,7 @@
 // Each page also has a Markdown twin (index.md) for assistants, with more detail.
 // Node imports this via type stripping: explicit .ts specifiers.
 import type { RawEntry } from './churchPage.ts'
-import { parseNote } from './notes.ts'
+import { isEstimate, parseNote } from './notes.ts'
 import { isConfession, normalizeLang } from './registry.ts'
 import { churchUrl, SITE_ORIGIN } from './site.ts'
 
@@ -259,7 +259,7 @@ function datesSpan(ds: string[]): string {
 /** One church's rows dated `date` (Christmas), from `fromMin` on. */
 function datedRows(id: string, entry: RawEntry, date: string, fromMin: number, corrections: SeasonCorrection[]): SeasonRow[] {
   const rows: SeasonRow[] = (entry.x ?? [])
-    .filter((r) => r[0] === date && !isConfession(r[4]) && toMin(r[1]) >= fromMin)
+    .filter((r) => r[0] === date && !isConfession(r[4]) && !isEstimate(r[5]) && toMin(r[1]) >= fromMin) // confirmed times only
     .map((r) => ({
       churchId: id,
       dates: [date],

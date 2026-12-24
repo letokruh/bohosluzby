@@ -6,7 +6,7 @@
 // weekday whose note doesn't provably exclude it, plus one-offs dated that day.
 // Node imports this via type stripping: explicit .ts specifiers.
 import type { RawEntry } from './churchPage.ts'
-import { parseNote, withoutDatedExclusions } from './notes.ts'
+import { isEstimate, parseNote, withoutDatedExclusions } from './notes.ts'
 import { isConfession, isStale, normalizeLang } from './registry.ts'
 import { churchUrl, SITE_ORIGIN } from './site.ts'
 import { DIOCESES } from './diocese.ts'
@@ -86,7 +86,7 @@ export function servicesOn(entry: RawEntry | undefined, iso: string): FeastServi
     extra,
     uncertain: !extra && parseNote(r[5]).uncertain,
   })
-  const extras = (entry.x ?? []).filter((r) => r[0] === iso && !isConfession(r[4])).map((r) => row(r, true))
+  const extras = (entry.x ?? []).filter((r) => r[0] === iso && !isConfession(r[4])).map((r) => (isEstimate(r[5]) ? { ...row(r, false), uncertain: true } : row(r, true)))
   const weekly = entry.s
     .filter((r) => r[0].includes(dow) && !isConfession(r[4]) && parseNote(r[5]).runsOn(y, m, d))
     .map((r) => row(r, false))
