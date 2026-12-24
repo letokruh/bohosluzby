@@ -3,10 +3,10 @@
 // (a typo'd id, a weekly row whose note degrades to "uncertain") would leave
 // the wrong time on the busiest weekend of the year.
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded } from './corrections.mjs'
+import { applyCorrections, applyStanding, exceptDate, expandCorrections, loadCorrections, loadStanding, dropSuperseded, dropTakenWww } from './corrections.mjs'
 import { normUrls } from './extract.mjs'
 import { servicesOn } from '../src/domain/feast.ts'
 
@@ -267,15 +267,15 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
   it('Nový Hradec Králové: a Mass whose note mentions the Betlémské světlo is still a Mass', () => {
     const e = { s: [S('3425', '18:30', '', '')], x: [X('2026-12-25', '08:30', '', 'slavnost Narození Páně, Vánoce, Betlémské světlo: 10-12h')] }
     expect(run(e).notes[0]).toContain('kromě 25. 12. 2026')
-    const crib = { s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '14:00', '', 'Vánoce, otevřený betlém')] }
-    expect(run(crib).notes[0]).toBe('')
-    const row = (note) => run({ s: [S('5', '18:30', '', '')], x: [X('2026-12-25', '10:00', '', note)] }).notes[0]
+    // a Greek-Catholic row goes only for a dated Mass, so it shows which notes count as one
+    const row = (note) => run({ s: [['5', '18:30', 'česky', 1, '', '']], x: [X('2026-12-25', '10:00', '', note)] }).notes[0]
     expect(row('vánoce, mše svatá a zpívání u jesliček')).toContain('kromě 25. 12. 2026')
     expect(row('vánoce, bohoslužba slova s Českou mší vánoční J. J. Ryby')).toBe('')
+    expect(row('Vánoce, otevřený betlém')).toBe('')
     expect(row('vánoce, mezi 14.00-16.00 rozdávání Betlémského světla')).toBe('')
   })
   it('Petrovice: 16:30 and 24:00 are dated, so the Thursday 18:00 is not held on the 24th', () => {
-    const { notes, dropped } = run({ s: [S('46', '18:00')], x: [X('2026-12-24', '16:30'), X('2026-12-24', '24:00')] })
+    const { notes, dropped } = run({ s: [S('4', '18:00')], x: [X('2026-12-24', '16:30'), X('2026-12-24', '24:00')] })
     expect(notes).toEqual(['kromě 24. 12. 2026'])
     expect(dropped).toEqual(['a 2026-12-24 18:00'])
   })
@@ -294,7 +294,7 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     expect(run({ s: [[...greek]], x: [X('2026-12-24', '15:00', 'sv. liturgie')] }).dropped).toHaveLength(1)
   })
   it('only a dated Mass replaces a Mass: not a concert or a bohoslužba slova, and adoration stays', () => {
-    expect(run({ s: [S('5', '18:00')], x: [X('2026-12-25', '15:00', 'duchovní koncert'), X('2026-12-25', '16:00', '', 'Vánoce, bohoslužba slova')] }).dropped).toEqual([])
+    expect(run({ s: [['5', '18:00', 'česky', 1, 'sv. liturgie', '']], x: [X('2026-12-25', '15:00', 'duchovní koncert'), X('2026-12-25', '16:00', '', 'Vánoce, bohoslužba slova')] }).dropped).toEqual([])
     expect(run({ s: [S('5', '17:00', '', 'adorace')], x: [X('2026-12-25', '09:00')] }).dropped).toEqual([])
   })
   it('keeps the note, runs twice without change, and does nothing outside December', () => {
@@ -302,5 +302,19 @@ describe('dropSuperseded: Christmas times replace the weekly ones', () => {
     expect(notes).toEqual(['mimo červenec až srpen, kromě 25. 12. 2026'])
     expect(dropSuperseded(shards, '2026-12-23')).toEqual([])
     expect(run({ s: [S('5', '18:00')], x: [X('2026-12-25', '09:00')] }, '2026-10-01').dropped).toEqual([])
+  })
+})
+
+describe('taken-over parish addresses', () => {
+  it('unlinks the church, keeps other contacts and other churches', () => {
+    const index = [['a', '', '', 0, 0, 0, 'c', 'http://www.farnostbrod.cz'], ['b', '', '', 0, 0, 0, 'c', 'https://jina.cz']]
+    const shards = { c: { a: { c: [['www', 'http://www.farnostbrod.cz'], ['tel', '123']] }, b: { c: [['www', 'https://jina.cz']] } } }
+    expect(dropTakenWww(index, shards, ['farnostbrod.cz'])).toEqual(['a'])
+    expect([index[0][7], index[1][7], shards.c.a.c, shards.c.b.c]).toEqual(['', 'https://jina.cz', [['tel', '123']], [['www', 'https://jina.cz']]])
+  })
+  it('no committed church links to one', () => {
+    const hosts = JSON.parse(readFileSync(`${DATA}/../../data/corrections.json`, 'utf8')).taken_www.map((t) => t.host)
+    const all = readFileSync(`${DATA}/churches.json`, 'utf8') + readdirSync(`${DATA}/services`).map((f) => readFileSync(`${DATA}/services/${f}`, 'utf8')).join('')
+    expect(hosts.filter((h) => all.includes(h))).toEqual([])
   })
 })

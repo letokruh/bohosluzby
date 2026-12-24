@@ -5,6 +5,10 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Ostrava cathedral and Ostrava-Kunčičky have their Christmas times** (notices from Pavol, 24 Dec); Kunčičky and
+  Praha sv. Tomáš also 31 Dec and 1 Jan; Fortna (Praha sv. Benedikt) 1 Jan and its own website link.
+- **Taken-over parish addresses are unlinked:** the registry's links for Český Brod, České Meziříčí and
+  Litultovice now lead to casinos or an unrelated magazine (13 churches).
 - **Christmas times checked church by church:** 1740 notice records for 838 churches, read from 366 parish
   sites and each re-read by a second reader. Of 535 weekly Masses on 25–26 Dec with nothing announced,
   64 are held and 471 are not; those are replaced or removed. With the

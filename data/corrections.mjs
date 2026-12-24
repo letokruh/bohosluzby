@@ -45,6 +45,27 @@ export function loadStanding(file = `${HERE}corrections.json`) {
   return JSON.parse(readFileSync(file, 'utf8')).standing ?? []
 }
 
+/** Parish addresses that now belong to someone else (casinos, magazines): the registry still links them. */
+export function dropTakenWww(index, shards, hosts) {
+  const taken = new Set(hosts)
+  const isTaken = (url) => {
+    try {
+      return taken.has(new URL(url).hostname.replace(/^www\./, ''))
+    } catch {
+      return false
+    }
+  }
+  const out = []
+  for (const row of index)
+    if (isTaken(row[7])) {
+      row[7] = ''
+      out.push(row[0])
+    }
+  for (const data of Object.values(shards))
+    for (const e of Object.values(data)) if (e.c?.some(([, v]) => isTaken(v))) e.c = e.c.filter(([, v]) => !isTaken(v))
+  return out
+}
+
 /** Apply standing corrections to `index` (churches.json rows) and `shards` in place. */
 export function applyStanding(index, shards, list) {
   const rows = new Map(index.map((r) => [r[0], r]))
@@ -222,9 +243,9 @@ const NOT_A_MASS = /slova|nešpor|koncert|adorac|pobožnost|betlém(?!sk[ée]\w*
  * The parish's Christmas times replace its weekly ones (Pavol, 23 Dec 2026: "list masses that take
  * place and don't list those that don't"). On 24 (from 15:00), 25 and 26 Dec a weekly Mass gets
  * "kromě D. M. YYYY" when the church has a dated Mass that day at other times. A time a notice
- * confirms (`r`) or that is dated too stays. On Christmas Eve this also holds where nothing is
- * announced: notices kept 3 of 58 weekly evening Masses that day (Roman rite; Greek-Catholic
- * rows need a dated time). Runs in December only.
+ * confirms (`r`) or that is dated too stays. On Christmas Eve
+ * this also holds where nothing is announced: notices kept 3 of 58 weekly evening Masses that day
+ * (Roman rite; Greek-Catholic rows need a dated time). Runs in December only.
  */
 export function dropSuperseded(shards, today = new Date().toISOString().slice(0, 10)) {
   const year = today.slice(0, 4)
@@ -265,6 +286,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const index = JSON.parse(readFileSync(`${out}/churches.json`, 'utf8'))
   const before = Object.fromEntries(Object.entries(shards).map(([cell, data]) => [cell, JSON.stringify(data)]))
   const indexBefore = JSON.stringify(index)
+  const takenHosts = (JSON.parse(readFileSync(`${HERE}corrections.json`, 'utf8')).taken_www ?? []).map((t) => t.host)
+  const unlinked = dropTakenWww(index, shards, takenHosts)
+  if (unlinked.length) console.log(`corrections: ${unlinked.length} church(es) unlinked from a taken-over address`)
   const standing = applyStanding(index, shards, loadStanding())
   const { applied, missing, confirmed } = applyCorrections(shards, loadCorrections())
   const superseded = dropSuperseded(shards)
