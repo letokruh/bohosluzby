@@ -10401,7 +10401,7 @@
    "date": "2026-12-24",
    "add": [
     [
-     "23:59",
+     "24:00",
      "mše sv.",
      "půlnoční"
     ]
@@ -81222,6 +81222,20 @@
    "source": "https://www.cm-fatima.cz/files/other/program_farnost/2026/program_farnosti_21.12._-_27.12._2026.pdf",
    "source_date": "Společné ohlášky 21. 12. – 27. 12. 2026",
    "quote": "OPATOV … Neděle 27. 12. – Svátek sv. Rodiny – v 11 hod. sv. růženec a v 11.30 hod. mše sv.",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "80003850278796",
+   "church": "kostel farní sv. Martina",
+   "town": "Dambořice",
+   "date": "2026-12-24",
+   "drop": [
+    "00:00"
+   ],
+   "source": "https://www.farnostdamborice.cz/",
+   "source_date": "Vánoční bohoslužby ve farnosti",
+   "quote": "ČT 24.12.2026 - Vigilie Slavnosti narození Páně 15:00 Uhřice 22:00 Dambořice",
    "checked": "2026-12-24",
    "reviewed": "2026-12-24"
   }

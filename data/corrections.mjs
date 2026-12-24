@@ -233,6 +233,26 @@ export function applyCorrections(shards, corrections, today = new Date().toISOSt
   return { applied, missing, confirmed }
 }
 
+/**
+ * The registry writes the Christmas midnight Mass three ways: 24 Dec 24:00, 24 Dec 23:59 and 25 Dec 00:00. All become 24 Dec 24:00, the last Mass of Christmas Eve. As "25 Dec 00:00" 32 churches' půlnoční
+ * was missing from the 24th and headed the list of the 25th (24 Dec 2026). Two rows for it become one.
+ */
+export function oneMidnight(shards) {
+  const moved = []
+  for (const data of Object.values(shards))
+    for (const [id, e] of Object.entries(data)) {
+      const night = (e.x ?? []).filter((r) => (/^0?0:00$/.test(r[1]) && r[0].endsWith('-12-25')) || (r[1] === '23:59' && r[0].endsWith('-12-24')))
+      for (const r of night) {
+        moved.push(`${id} ${r[0]} ${r[1]}`)
+        const date = `${r[0].slice(0, 8)}24`
+        if (e.x.some((o) => o !== r && o[0] === date && o[1] === '24:00')) e.x = e.x.filter((o) => o !== r)
+        else [r[0], r[1]] = [date, '24:00']
+      }
+      if (night.length) e.x.sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]))
+    }
+  return moved
+}
+
 const isMassRow = (type, note) => (
   type.trim() ? /mše|liturgi/i.test(type) : /mše/i.test(note.replace(/česk\S+ mš\S+/gi, '')) || !NOT_A_MASS.test(note)
 )
@@ -340,6 +360,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // out first: a notice must not confirm an estimate, it replaces it
   for (const data of Object.values(shards)) for (const e of Object.values(data)) if (e.x) e.x = e.x.filter((r) => !r[5].includes(ESTIMATE))
   const { applied, missing, confirmed } = applyCorrections(shards, loadCorrections())
+  const nights = oneMidnight(shards) // after the notices: some of them drop the registry's 00:00 by that name
+  if (nights.length) console.log(`corrections: ${nights.length} midnight Mass(es) filed as 24 Dec 24:00`)
   const superseded = dropSuperseded(shards)
   const estimated = sundayEstimates(shards, new Set(loadCorrections().map((c) => `${c.id} ${c.date}`)))
   if (estimated.length) console.log(`corrections: ${estimated.length} estimated time(s) for 25–26 Dec from the Sunday order`)

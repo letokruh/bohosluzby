@@ -5,6 +5,8 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **Midnight Masses are listed on Christmas Eve, where people look for them:** the register had about 30 of them as "25 December, 00:00",
+  so they were missing from the 24th and headed the list of the 25th. `oneMidnight` in data/corrections.mjs files every one as 24:00.
 - **Two Christmas Eve Masses we had missed:** Bolatice 24:00 (the parish lists it under the 25th as "0:00") and Stará Bělá 22:00, found by
   comparing with the Ostrava-Opava diocese's list. Also the Greek-Catholic liturgy in Opava (25 and 26 Dec 11:00) and Opatov 27 Dec 11:30.
 - **Christmas times checked against the Olomouc archdiocese's 22 deanery lists:** 19 corrections, among them tonight's Babice 19:30 and
