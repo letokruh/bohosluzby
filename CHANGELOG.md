@@ -8,6 +8,14 @@ Format: what a user notices first, then what an agent needs to know.
 - **Ohlášky (tool, not in the app):** `ohlasky/` compares the register with what parishes and dioceses publish, politely
   (robots.txt, "changed since?", 1–4 weeks between visits) and without AI. It confirms or asks; it never changes the data.
   Not scheduled. docs/OHLASKY.md.
+- **New Year goes by the feast times too:** on 31 Dec and 1 Jan a church's announced times replace its usual weekday Masses, and where
+  nothing is known for 1 Jan its Sunday times show with a "?". Measured on churches settled by a diocese or parish: usual weekday Masses
+  held 25 % on 31 Dec and 15 % on 1 Jan, Sunday times 81 % on 1 Jan. Plus the Olomouc deanery lists for 27 Dec and 31 Dec.
+- **The Vánoce filter shows Christmas Eve Masses from 13:30, not 15:00:** about 40 children's Masses at 13:30–14:30 were hidden.
+- **Midnight Masses are listed on Christmas Eve, where people look for them:** the register had about 30 of them as "25 December, 00:00",
+  so they were missing from the 24th and headed the list of the 25th. `oneMidnight` in data/corrections.mjs files every one as 24:00.
+- **Two Christmas Eve Masses we had missed:** Bolatice 24:00 (the parish lists it under the 25th as "0:00") and Stará Bělá 22:00, found by
+  comparing with the Ostrava-Opava diocese's list. Also the Greek-Catholic liturgy in Opava (25 and 26 Dec 11:00) and Opatov 27 Dec 11:30.
 - **Christmas times checked against the Olomouc archdiocese's 22 deanery lists:** 19 corrections, among them tonight's Babice 19:30 and
   Kudlovice 21:30 (they were swapped) and Tvarožná Lhota 24:00.
 - **iOS 1.7.4 brings the "+1" to the map with a seasonal filter on:** 1.7.3 shows only a church's first Mass there (KCMT: 16:00, no

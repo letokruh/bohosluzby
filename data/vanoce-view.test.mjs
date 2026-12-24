@@ -62,17 +62,33 @@ describe('the Vánoce view leaves out no Christmas Mass in the data', () => {
   // ...and the other way round: no regular weekly Mass where the parish's Christmas times say otherwise
   it('lists no weekly Mass that the dated ones replace, with or without the view', () => {
     const wrong = []
-    for (const [offset, { date, from }] of dates.entries())
+    for (const [offset, { date }] of dates.entries()) {
+      const from = date.endsWith('-12-24') ? '15:00' : undefined // dropSuperseded's own limit, not the view's start
       for (const u of selectUpcoming(now, { lat: 49.8, lng: 15.5 }, index, byId, NO_FILTERS, null, offset, { limit: Infinity })) {
         const s = u.service
         if ('date' in s || (s.type.trim() && !/mše|liturgi/i.test(s.type)) || (from && minutes(s.time) < minutes(from))) continue
         const e = raw[u.church.id]
-        const dated = (e.x ?? []).filter((r) => r[0] === date && (r[4].trim() ? /mše|liturgi/i.test(r[4]) : !NOT_MASS.test(r[5])) && inView(date, r[1])).map((r) => minutes(r[1]))
+        const dated = (e.x ?? []).filter((r) => r[0] === date && (r[4].trim() ? /mše|liturgi/i.test(r[4]) : !NOT_MASS.test(r[5])) && (!from || minutes(r[1]) >= minutes(from))).map((r) => minutes(r[1]))
         const confirmed = (e.r ?? []).filter((r) => r[0] === date).map((r) => minutes(r[1]))
         const listed = [...dated, ...confirmed]
         // Christmas Eve without any announced time: Roman-rite weekly Masses go too (data/corrections.mjs)
         if ((listed.length || (from && !s.greek)) && !listed.includes(minutes(s.time))) wrong.push(`${u.church.id} ${u.church.name} ${date} ${s.time}`)
       }
+    }
     expect(wrong).toEqual([])
   })
+})
+
+// The filter started at 15:00 and hid about 40 children's Masses at 13:30, 14:00 and 14:30 (Bolatice, 24 Dec 2026).
+// The test above takes the start time from the view itself, so it could not see that; this one reads only the data.
+it('no Christmas Eve Mass from noon on falls before the time the view starts', () => {
+  const from = VIEWS_FILE.views.find((v) => v.id === 'vanoce').days.dates.find((d) => d.date === '2026-12-24').from
+  const early = readdirSync(`${DATA}/services`).flatMap((f) =>
+    Object.entries(JSON.parse(readFileSync(`${DATA}/services/${f}`, 'utf8'))).flatMap(([id, e]) =>
+      (e.x ?? [])
+        .filter((r) => r[0] === '2026-12-24' && r[1] >= '12:00' && r[1].slice(0, 5) < from)
+        .filter((r) => /mše|liturgi/i.test(r[4]) || (!r[4] && !/slova|rozdáv|otevřen|jesli|adventní/i.test(r[5])))
+        .map((r) => `${id} ${r[1]} ${r[4]} ${r[5]}`)),
+  )
+  expect(early).toEqual([])
 })

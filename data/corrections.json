@@ -10401,7 +10401,7 @@
    "date": "2026-12-24",
    "add": [
     [
-     "23:59",
+     "24:00",
      "mše sv.",
      "půlnoční"
     ]
@@ -81130,6 +81130,988 @@
    "reason": "v řádku kostela je u 26. 12. x",
    "checked": "2026-12-24",
    "kind": "dekanat",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "5000946439358",
+   "church": "farní kostel sv. Stanislava, bisk. a muč.",
+   "town": "Bolatice",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "24:00",
+     "mše svatá",
+     "půlnoční"
+    ]
+   ],
+   "source": "https://farnostbolatice.cz/porad_bohosluzeb",
+   "source_date": "Pořad bohoslužeb, 4. neděle adventní, 20. prosince 2026",
+   "quote": "Slavnost Narození Páně – pátek 25. prosince Mše svaté budou slouženy tři: o půlnoci ( v 0:00 hodin ), v 8:00 hodin , v 10:00 hodin .",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "5000261589548",
+   "church": "farní kostel sv. Jana Nepomuckého",
+   "town": "Stará Bělá, Ostrava",
+   "date": "2026-12-24",
+   "add": [
+    [
+     "22:00",
+     "mše sv.",
+     "půlnoční"
+    ]
+   ],
+   "source": "https://www.farnost-starabela.cz/vanocni-porad-bohosluzeb-2026/",
+   "source_date": "Vánoční pořad bohoslužeb 2026",
+   "quote": "Štědrý den čtvrtek 24. 12. 2026 Stará Bělá … 22.00hod. Vigilie Slavnosti Narození Páně",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "50003569858872",
+   "church": "filiální kostel sv. Vojtěcha",
+   "town": "Město, Opava",
+   "date": "2026-12-25",
+   "add": [
+    [
+     "11:00",
+     "sv. liturgie",
+     "slavnost Narození Páně, řeckokatolická"
+    ]
+   ],
+   "source": "https://doo.cz/bohosluzby/dekanaty/?guid=63492f7d-a273-496c-83f2-9eb858db42aa",
+   "source_date": "Vánoční bohoslužby 2026, web diecéze ostravsko-opavské",
+   "quote": "filiální kostel sv. Vojtěcha, Město, Opava … 25. 12. 2026: 11:00 (Řeckokat. liturgie); 18:00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "50003569858872",
+   "church": "filiální kostel sv. Vojtěcha",
+   "town": "Město, Opava",
+   "date": "2026-12-26",
+   "add": [
+    [
+     "11:00",
+     "sv. liturgie",
+     "svátek sv. Štěpána, řeckokatolická"
+    ]
+   ],
+   "source": "https://doo.cz/bohosluzby/dekanaty/?guid=63492f7d-a273-496c-83f2-9eb858db42aa",
+   "source_date": "Vánoční bohoslužby 2026, web diecéze ostravsko-opavské",
+   "quote": "filiální kostel sv. Vojtěcha, Město, Opava … 26. 12. 2026: 11:00 (Řeckokat. liturgie); 18:00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "3000657723816",
+   "church": "farní kostel sv. Antonína, poustevníka",
+   "town": "Opatov",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "11:30",
+     "mše sv.",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "10:30"
+   ],
+   "source": "https://www.cm-fatima.cz/files/other/program_farnost/2026/program_farnosti_21.12._-_27.12._2026.pdf",
+   "source_date": "Společné ohlášky 21. 12. – 27. 12. 2026",
+   "quote": "OPATOV … Neděle 27. 12. – Svátek sv. Rodiny – v 11 hod. sv. růženec a v 11.30 hod. mše sv.",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "80003850278796",
+   "church": "kostel farní sv. Martina",
+   "town": "Dambořice",
+   "date": "2026-12-24",
+   "drop": [
+    "00:00"
+   ],
+   "source": "https://www.farnostdamborice.cz/",
+   "source_date": "Vánoční bohoslužby ve farnosti",
+   "quote": "ČT 24.12.2026 - Vigilie Slavnosti narození Páně 15:00 Uhřice 22:00 Dambořice",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002852814195",
+   "church": "farní kostel sv. Jana Nepomuckého",
+   "town": "Hruška",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "07:30",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "07:45"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Hruška … 27. 12. … 7.30",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000225871672",
+   "church": "farní kostel sv. Bartoloměje",
+   "town": "Krumsín",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "09:00",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "08:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Krumsín … 27. 12. … 9.00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001784567206",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Mostkovice",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "10:30",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "09:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Mostkovice … 27. 12. … 10.30",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002136387284",
+   "church": "farní kostel Zvěstování Panně Marii",
+   "town": "Myslejovice",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "10:30",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "09:15"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Myslejovice … 27. 12. … 10.30",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001686155661",
+   "church": "farní kostel sv. Petra a Pavla",
+   "town": "Tištín",
+   "date": "2026-12-27",
+   "drop": [
+    "08:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Tištín … 27. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002048600239",
+   "church": "farní kostel sv. Jana Křtitele",
+   "town": "Určice",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "09:00",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "08:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Určice … 27. 12. … 9.00",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003215128560",
+   "church": "farní kostel sv. Kunhuty",
+   "town": "Vranovice, Vranovice-Kelčice",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "07:45",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "08:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Vranovice u Prostějova … 27. 12. … 7.45",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001085662454",
+   "church": "farní kostel sv. Prokopa",
+   "town": "Čehovice",
+   "date": "2026-12-27",
+   "drop": [
+    "09:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Čehovice … 27. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000490410528",
+   "church": "farní kostel sv. Cyrila a Metoděje",
+   "town": "Žešov, Prostějov",
+   "date": "2026-12-27",
+   "add": [
+    [
+     "11:15",
+     "mše svatá",
+     "svátek Svaté rodiny"
+    ]
+   ],
+   "drop": [
+    "10:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Žešov … 27. 12. … 11.15",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001703189325",
+   "church": "farní kostel sv. Cyrila a Metoděje",
+   "town": "Kladky",
+   "date": "2026-12-31",
+   "drop": [
+    "15:35"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-konice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Konice, Vánoce 2026 (ado.cz)",
+   "quote": "Kladky … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002554926283",
+   "church": "farní kostel sv. Jana Křtitele",
+   "town": "Čechy pod Kosířem",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-konice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Konice, Vánoce 2026 (ado.cz)",
+   "quote": "Čechy p. Kosířem … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000975192880",
+   "church": "farní kostel sv. Jana Křtitele",
+   "town": "Bzenec",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kyjov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kyjov, Vánoce 2026 (ado.cz)",
+   "quote": "BZENEC / farní kostel … 31. 12. … 16:00 kaple sv. Floriána",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002598404800",
+   "church": "farní kostel Obrácení sv. Pavla, apoštola",
+   "town": "Syrovín",
+   "date": "2026-12-31",
+   "drop": [
+    "16:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kyjov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kyjov, Vánoce 2026 (ado.cz)",
+   "quote": "SYROVÍN / farní kostel … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003191172067",
+   "church": "filiální kostel sv. Floriána",
+   "town": "Skoronice",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kyjov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kyjov, Vánoce 2026 (ado.cz)",
+   "quote": "VLKOŠ / Skoronice … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003131861473",
+   "church": "farní kostel sv. Václava",
+   "town": "Nezamyslice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Nezamyslice na Hané … 31. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003866975835",
+   "church": "farní kostel sv. Maří Magdaleny",
+   "town": "Němčice nad Hanou",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Němčice nad Hanou … 31. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003776293603",
+   "church": "farní kostel sv. Floriána",
+   "town": "Vícov",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Vícov … 31. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001085662454",
+   "church": "farní kostel sv. Prokopa",
+   "town": "Čehovice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-prostejov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Prostějov, Vánoce 2026 (ado.cz)",
+   "quote": "Čehovice … 31. 12. … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002264681871",
+   "church": "farní kostel sv. Vavřince",
+   "town": "Chornice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-svitavy2.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Svitavy, Vánoce 2026 (ado.cz)",
+   "quote": "Chornice … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002424119534",
+   "church": "farní kostel sv. Kateřiny Alexandrijské",
+   "town": "Staré Město",
+   "date": "2026-12-31",
+   "drop": [
+    "16:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-svitavy2.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Svitavy, Vánoce 2026 (ado.cz)",
+   "quote": "Staré Město u MT … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001962505488",
+   "church": "farní kostel Nejsvětější Trojice",
+   "town": "Třebařov",
+   "date": "2026-12-31",
+   "drop": [
+    "16:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-svitavy2.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Svitavy, Vánoce 2026 (ado.cz)",
+   "quote": "Třebařov … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002989385211",
+   "church": "farní kostel sv. Petra a Pavla",
+   "town": "Horní Němčí",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-uhersky-brod.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Uherský Brod, Vánoce 2026 (ado.cz)",
+   "quote": "Horní Němčí … 31. 12. … -",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001453362043",
+   "church": "farní kostel Neposkvrněného Početí Panny Marie",
+   "town": "Branky",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-valasske-mezirici.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Valašské Meziříčí, Vánoce 2026 (ado.cz)",
+   "quote": "Branky … 31. 12. … 15.00 (kaple Police)",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002011613966",
+   "church": "farní kostel sv. Bartoloměje",
+   "town": "Hlinsko",
+   "date": "2026-12-31",
+   "drop": [
+    "16:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-hranice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Hranice, Vánoce 2026 (ado.cz)",
+   "quote": "Hlinsko … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000630660693",
+   "church": "farní kostel Narození Panny Marie",
+   "town": "Horní Újezd",
+   "date": "2026-12-31",
+   "drop": [
+    "16:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-hranice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Hranice, Vánoce 2026 (ado.cz)",
+   "quote": "Horní Újezd u Všechovic … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001414744610",
+   "church": "farní kostel sv. Markéty, mučednice",
+   "town": "Paršovice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-hranice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Hranice, Vánoce 2026 (ado.cz)",
+   "quote": "Paršovice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000508565252",
+   "church": "farní kostel sv. Havla",
+   "town": "Lipník nad Bečvou V-Podhoří, Lipník nad Bečvou",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-hranice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Hranice, Vánoce 2026 (ado.cz)",
+   "quote": "Podhoří … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000336461274",
+   "church": "farní kostel sv. Bartoloměje",
+   "town": "Potštát",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-hranice.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Hranice, Vánoce 2026 (ado.cz)",
+   "quote": "Potštát … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001326402308",
+   "church": "farní kostel sv. Martina",
+   "town": "Pačlavice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kromeriz.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kroměříž, Vánoce 2026 (ado.cz)",
+   "quote": "Pačlavice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "700039906354",
+   "church": "farní kostel sv. Petra a Pavla",
+   "town": "Těšnovice, Kroměříž",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kromeriz.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kroměříž, Vánoce 2026 (ado.cz)",
+   "quote": "Těšnovice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003658002005",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Záhlinice, Hulín",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kromeriz.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kroměříž, Vánoce 2026 (ado.cz)",
+   "quote": "Záhlinice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002956316372",
+   "church": "farní kostel sv. Bartoloměje",
+   "town": "Zborovice",
+   "date": "2026-12-31",
+   "drop": [
+    "07:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-kromeriz.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Kroměříž, Vánoce 2026 (ado.cz)",
+   "quote": "Zborovice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000881235212",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Slatinice",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-olomouc-venkov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Olomouc (venkov), Vánoce 2026 (ado.cz)",
+   "quote": "Slatinice … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001435082199",
+   "church": "filiální kostel sv. Antonína Paduánského",
+   "town": "Bukovany",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-olomouc-venkov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Olomouc (venkov), Vánoce 2026 (ado.cz)",
+   "quote": "Bukovany … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002923981459",
+   "church": "kaple sv. Jana Nepomuckého",
+   "town": "Grygov",
+   "date": "2026-12-31",
+   "drop": [
+    "08:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-olomouc-venkov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Olomouc (venkov), Vánoce 2026 (ado.cz)",
+   "quote": "Grygov … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000711324988",
+   "church": "farní kostel sv. Jakuba Staršího, apoštola",
+   "town": "Velký Újezd",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-olomouc-venkov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Olomouc (venkov), Vánoce 2026 (ado.cz)",
+   "quote": "Velký Újezd … 31. 12.: ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002549307255",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Rychtářov, Vyškov",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-vyskov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Vyškov, Vánoce 2026 (ado.cz)",
+   "quote": "Rychtářov, kostel Panny Marie … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002904120912",
+   "church": "farní kostel sv. Martina",
+   "town": "Tlumačov",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "Tlumačov … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002263997059",
+   "church": "filiální kostel sv. Cyrila a Metoděje",
+   "town": "Žlutava",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "Žlutava … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000598059645",
+   "church": "kaple sv. Antonína Paduánského",
+   "town": "Komárov",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "f. Pohořelice / Komárov … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002882663051",
+   "church": "kaple Navštívení Panny Marie",
+   "town": "Bohuslavice u Zlína",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "Bohuslavice u Zlína … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70004185600060",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Spytihněv",
+   "date": "2026-12-31",
+   "drop": [
+    "16:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "Spytihněv … 31. 12.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002878367470",
+   "church": "kaple sv. Zdislavy",
+   "town": "Oldřichovice",
+   "date": "2027-01-01",
+   "drop": [
+    "07:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-zlin.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zlín, Vánoce 2026 (ado.cz)",
+   "quote": "f. Pohořelice / Oldřichovice … 1. 1.: x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70004247122374",
+   "church": "farní kostel sv. Jiří, mučedníka",
+   "town": "Citov",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-prerov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Přerov, Vánoce 2026 (ado.cz)",
+   "quote": "Citov … 31. 12 2026 … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003390882290",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Horní Moštěnice",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-prerov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Přerov, Vánoce 2026 (ado.cz)",
+   "quote": "Horní Moštěnice … 31. 12 2026 … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002560793702",
+   "church": "farní kostel sv. Cyrila a Metoděje",
+   "town": "Majetín",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-prerov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Přerov, Vánoce 2026 (ado.cz)",
+   "quote": "Majetín … 31. 12 2026 … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003285781545",
+   "church": "farní kostel sv. Jiljí",
+   "town": "Pavlovice u Přerova",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-prerov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Přerov, Vánoce 2026 (ado.cz)",
+   "quote": "Pavlovice u Př. … 31. 12 2026 … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001381482003",
+   "church": "farní kostel sv. Prokopa",
+   "town": "Vlkoš",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-prerov.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Přerov, Vánoce 2026 (ado.cz)",
+   "quote": "Vlkoš u Př. … 31. 12 2026 … ---",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001057130149",
+   "church": "farní kostel Nanebevzetí Panny Marie",
+   "town": "Renoty, Uničov",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-sternberk.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Šternberk, Vánoce 2026 (ado.cz)",
+   "quote": "Renoty … 31. prosince … x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "700094836733",
+   "church": "farní kostel sv. Floriána",
+   "town": "Oskava",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-sternberk.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Šternberk, Vánoce 2026 (ado.cz)",
+   "quote": "Oskava (sv. Florián) … 31. prosince … x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003365030183",
+   "church": "farní kostel sv. Floriána",
+   "town": "Skrbeň",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-sternberk.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Šternberk, Vánoce 2026 (ado.cz)",
+   "quote": "Skrbeň … 31. prosince … x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000277572106",
+   "church": "klášterní kostel sv. Alfonse",
+   "town": "Červenka",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-sternberk.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Šternberk, Vánoce 2026 (ado.cz)",
+   "quote": "Červenka … 31. prosince … x",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003560577292",
+   "church": "kaple sv. Dona Boska a Panny Marie Pomocnice křesťanů",
+   "town": "Ořechov",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-uherske-hradiste.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Uherské Hradiště, Vánoce 2026 (ado.cz)",
+   "quote": "Ořechov … 31. prosince … 0",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002308186466",
+   "church": "filiální kostel Panny Marie Růžencové",
+   "town": "Louka",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-veseli-nad-moravou.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Veselí nad Moravou, Vánoce 2026 (ado.cz)",
+   "quote": "Louka … 31. prosince … —",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001733576518",
+   "church": "farní kostel sv. Matouše, apoštola a evangelisty",
+   "town": "Nová Lhota",
+   "date": "2026-12-31",
+   "drop": [
+    "18:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-veseli-nad-moravou.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Veselí nad Moravou, Vánoce 2026 (ado.cz)",
+   "quote": "Nová Lhota … 31. prosince … ----------------------",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70001236576676",
+   "church": "filiální kostel sv. Václava",
+   "town": "Petrov",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-veseli-nad-moravou.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Veselí nad Moravou, Vánoce 2026 (ado.cz)",
+   "quote": "Petrov … 31. prosince … —",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "7000447654579",
+   "church": "kaple Svatého Ducha",
+   "town": "Milokošť, Veselí nad Moravou",
+   "date": "2026-12-31",
+   "drop": [
+    "17:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/11/dekanat-veseli-nad-moravou.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Veselí nad Moravou, Vánoce 2026 (ado.cz)",
+   "quote": "Veselí nad Moravou - Milokošť … 31. prosince … —",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70003144268946",
+   "church": "farní kostel sv. Linharta ( = Leonarda)",
+   "town": "Horní Studénky",
+   "date": "2026-12-31",
+   "drop": [
+    "16:00"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-zabreh.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zábřeh, Vánoce 2026 (ado.cz)",
+   "quote": "Horní Studénky/sv. Linharta … 31. prosince … X",
+   "checked": "2026-12-24",
+   "reviewed": "2026-12-24"
+  },
+  {
+   "id": "70002570314683",
+   "church": "farní kostel sv. Anny",
+   "town": "Hoštejn",
+   "date": "2026-12-31",
+   "drop": [
+    "17:30"
+   ],
+   "source": "https://www.ado.cz/wp-content/uploads/2026/12/dekanat-zabreh.pdf",
+   "source_date": "Přehled bohoslužeb, děkanát Zábřeh, Vánoce 2026 (ado.cz)",
+   "quote": "Hoštejn/sv. Anny … 31. prosince … X",
+   "checked": "2026-12-24",
    "reviewed": "2026-12-24"
   }
  ],
