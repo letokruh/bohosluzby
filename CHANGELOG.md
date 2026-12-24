@@ -5,6 +5,9 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **"půlnoční" button, 24 Dec only:** iOS 1.7.3 shows only a church's first Mass on the map when a seasonal filter is on
+  (KCMT: 16:00, no sign of 24:00). A second pill lists Masses from 21:00; it reaches installed apps as data. The "+1" itself
+  comes with iOS 1.7.4.
 - **Churches that showed no Christmas time at all:** 181 with a Sunday Mass were looked up one by one, together with the
   questions the new checking tool raised (docs/OHLASKY.md, separate PR). Each record re-read by a second reader. Vápenná's midnight Mass carries a
   warning: the diocese says 22:00, the deanery 24:00.
