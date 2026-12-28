@@ -23,6 +23,8 @@ export const laneOf = (host) => {
   return p.length > 2 && ['webnode.cz', 'farnost.cz', 'estranky.cz', 'wz.cz', 'dpv.cz', 'rkf.cz', 'signaly.cz', 'webnode.page'].includes(base) ? base : host
 }
 
+const CLAUDE = /^(?:claude[\w-]*|anthropic[\w-]*)$/
+const CLAUDE_LINE = /^[ \t]*user-agent[ \t]*:[ \t]*(?:claude[\w-]*|anthropic[\w-]*)[ \t]*$/gim
 /** robots.txt → may `ua` read `path`? Longest matching rule wins (RFC 9309); no file = yes. */
 export function robotsAllow(txt, path, ua = UA) {
   const name = ua.toLowerCase().split('/')[0]
@@ -41,6 +43,12 @@ export function robotsAllow(txt, path, ua = UA) {
     }
   }
   const mine = groups.filter((g) => g.agents.some((a) => a !== '*' && a && name.includes(a)))
+  // a site that turns Claude away by name turns this reader away too, whatever it calls itself: Claude reads its findings
+  const claude = groups.filter((g) => g.agents.some((a) => CLAUDE.test(a)))
+  if (claude.length && !mine.length && name !== 'claude') {
+    const r = robotsAllow(txt.replace(CLAUDE_LINE, 'user-agent: claude'), path, 'claude/1')
+    if (!r.ok) return r
+  }
   const use = mine.length ? mine : groups.filter((g) => g.agents.includes('*'))
   let best = [true, -1]
   for (const [ok, pat] of use.flatMap((g) => g.rules)) {

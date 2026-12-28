@@ -128,6 +128,13 @@ describe('good manners', () => {
   })
 })
 
+it('a site that refuses Claude by name refuses this reader too', () => {
+  const txt = 'User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nUser-agent: anthropic-ai\nDisallow: /'
+  expect(robotsAllow(txt, '/ohlasky', 'ohlasky-reader/0.1').ok).toBe(false)
+  expect(robotsAllow('User-agent: *\nDisallow:\n\nUser-agent: GPTBot\nDisallow: /', '/ohlasky', 'ohlasky-reader/0.1').ok).toBe(true)
+  expect(robotsAllow('User-agent: *\nDisallow: /x\n\nUser-agent: ClaudeBot\nDisallow: /y', '/x', 'ohlasky-reader/0.1').ok).toBe(false)
+})
+
 describe('diocesan lists', () => {
   it('Ostrava-Opava: a row per church, a column per date', () => {
     const cell = (t) => `<td>${t.map(([h, n]) => `${h} <span class="tooltip"><span class="tooltiptext">${n}</span></span><br>`).join('') || '&nbsp;'}</td>`
