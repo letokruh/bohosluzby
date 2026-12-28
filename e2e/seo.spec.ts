@@ -101,7 +101,7 @@ test('P7: /vanoce/ and /advent/ town pages are honest, dated and have a Markdown
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await ctx.newPage()
   await page.goto('/vanoce/praha/')
-  await expect(page).toHaveTitle(/Vánoce \d{4} — půlnoční a mše svatá Praha/)
+  await expect(page).toHaveTitle(/Půlnoční mše Praha — Vánoce \d{4}/)
   await expect(page.locator('h2#den-1')).toContainText('24. prosince')
   await expect(page.locator('main')).toContainText('Aktualizováno')
   await expect(page.locator('main')).toContainText('bohosluzby.cirkev.cz')
