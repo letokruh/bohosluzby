@@ -28,3 +28,7 @@ ios/App/fastlane/README.md
 # agent tool state
 .omc/
 .tmp/
+
+# ohlasky: findings name parishes; they stay local until the diocese has seen its own
+ohlasky/findings.json
+docs/ohlasky-nalezy.md
