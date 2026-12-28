@@ -5,6 +5,8 @@ The web app deploys continuously from `main` (bohosluzby.dravec.org). Store vers
 Format: what a user notices first, then what an agent needs to know.
 
 ## Unreleased (web: live · iOS/Android: next store build)
+- **New Year times read from the parishes' own notices** (28 Dec): 496 church-days at 354 churches for 31 Dec and 1 Jan, each read
+  twice. Sites whose robots.txt refuses Claude by name were left out.
 - **New Year goes by the feast times too:** on 31 Dec and 1 Jan a church's announced times replace its usual weekday Masses, and where
   nothing is known for 1 Jan its Sunday times show with a "?". Measured on churches settled by a diocese or parish: usual weekday Masses
   held 25 % on 31 Dec and 15 % on 1 Jan, Sunday times 81 % on 1 Jan. Plus the Olomouc deanery lists for 27 Dec and 31 Dec.
