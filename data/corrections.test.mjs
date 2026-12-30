@@ -332,9 +332,11 @@ describe('oneMidnight: every midnight Mass is filed last on Christmas Eve', () =
     expect(oneMidnight(shards)).toEqual([])
   })
   it('the committed data has no midnight Mass left under another name', () => {
+    // "24 Dec 00:00" is removed by a notice, and a refresh run later skips past notices
+    const { generated } = JSON.parse(readFileSync(`${DATA}/version.json`, 'utf8'))
     const wrong = readdirSync(`${DATA}/services`).flatMap((f) =>
       Object.entries(JSON.parse(readFileSync(`${DATA}/services/${f}`, 'utf8'))).flatMap(([id, x]) =>
-        (x.x ?? []).filter((r) => (r[0].endsWith('-12-25') && /^0?0:00/.test(r[1])) || (r[0].endsWith('-12-24') && /^(?:0?0:00|23:59)/.test(r[1]))).map((r) => `${id} ${r[0]} ${r[1]}`)),
+        (x.x ?? []).filter((r) => (r[0].endsWith('-12-25') && /^0?0:00/.test(r[1])) || (r[0].endsWith('-12-24') && (r[1] === '23:59' || (r[0] >= generated && /^0?0:00/.test(r[1]))))).map((r) => `${id} ${r[0]} ${r[1]}`)),
     )
     expect(wrong).toEqual([])
   })
