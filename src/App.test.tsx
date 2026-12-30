@@ -1083,6 +1083,20 @@ describe('Marie finds the nearest mass', () => {
     expect(screen.queryByText('Bez přístupu k poloze')).not.toBeInTheDocument()
   })
 
+  it('founder case: a stored position shows the list at once while a fresh fix is still pending', async () => {
+    // airplane mode: geolocation never answers
+    Object.defineProperty(navigator, 'geolocation', {
+      value: { getCurrentPosition: vi.fn() },
+      configurable: true,
+    })
+    localStorage.setItem('bohosluzby:lastOrigin', JSON.stringify({ lat: 50.0875, lng: 14.4213 }))
+    render(<App />)
+    expect(await screen.findByText('kostel Nejsvětějšího Salvátora')).toBeInTheDocument()
+    expect(screen.getByText(/poslední známá poloha/)).toBeInTheDocument()
+    expect(screen.getByText(/zjišťuji aktuální…/)).toBeInTheDocument()
+    expect(screen.queryByText('Hledám bohoslužby poblíž…')).not.toBeInTheDocument()
+  })
+
   it('remembers a granted position for the next visit', async () => {
     stubGeolocation('granted')
     render(<App />)
