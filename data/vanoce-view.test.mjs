@@ -17,6 +17,8 @@ const minutes = (t) => {
   const m = /(\d{1,2}):(\d{2})/.exec(t)
   return +m[1] * 60 + +m[2]
 }
+// a refresh run after a day has passed no longer carries that day's notices (applyCorrections skips past dates)
+const built = json(`${DATA}/version.json`).generated
 const inView = (date, time) => {
   const day = dates.find((d) => d.date === date)
   return !!day && (!day.from || minutes(time) >= minutes(day.from))
@@ -55,7 +57,7 @@ describe('the Vánoce view leaves out no Christmas Mass in the data', () => {
     const missing = []
     for (const c of json(`${process.cwd()}/data/corrections.json`).corrections)
       for (const [time] of c.add ?? [])
-        if (c.date && known.has(c.id) && inView(c.date, time) && !shown.has(`${c.id} ${c.date} ${minutes(time)}`)) missing.push(`${c.id} ${c.date} ${time}`)
+        if (c.date >= built && known.has(c.id) && inView(c.date, time) && !shown.has(`${c.id} ${c.date} ${minutes(time)}`)) missing.push(`${c.id} ${c.date} ${time}`)
     expect(missing).toEqual([])
   })
 
@@ -63,6 +65,7 @@ describe('the Vánoce view leaves out no Christmas Mass in the data', () => {
   it('lists no weekly Mass that the dated ones replace, with or without the view', () => {
     const wrong = []
     for (const [offset, { date }] of dates.entries()) {
+      if (date < built) continue
       const from = date.endsWith('-12-24') ? '15:00' : undefined // dropSuperseded's own limit, not the view's start
       for (const u of selectUpcoming(now, { lat: 49.8, lng: 15.5 }, index, byId, NO_FILTERS, null, offset, { limit: Infinity })) {
         const s = u.service
