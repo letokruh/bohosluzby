@@ -1,7 +1,7 @@
 # linkcheck-www report
 
-Run: 2026-12-23T23:16:26.586Z
-Unique www URLs checked: 1058
+Run: 2026-12-30T08:38:57.152Z
+Unique www URLs checked: 1054
 Dropped (hard failure on all 3 rounds): 60
 Inconclusive (logged, kept): 261
 
@@ -16,31 +16,29 @@ Inconclusive (logged, kept): 261
 - http://www.farnost-mb.cz/Kontakty/Sprava-pridruzenych-farnosti/Rimskokatolicka-farnost-Krnsko — round1: http 404, round2: http 404, round3: http 404
 - http://www.farnost-mb.cz/Kontakty/Sprava-pridruzenych-farnosti/Rimskokatolicka-farnost-Plazy — round1: http 404, round2: http 404, round3: http 404
 - http://www.farnost-mb.cz/Kontakty/Sprava-pridruzenych-farnosti/Rimskokatolicka-farnost-Strenice — round1: http 404, round2: http 404, round3: http 404
-- http://www.farnost-dlouhymost.cz/farnost-jitrava/ — round1: http 404, round2: http 404, round3: http 404
 - http://www.farnost-mb.cz/Kontakty/Sprava-pridruzenych-farnosti/Rimskokatolicka-farnost-Chotetov — round1: http 404, round2: http 404, round3: http 404
 - http://rimskokatolicka-farnost-bechyne.webnode.cz/ — round1: http 404, round2: http 404, round3: http 404
+- http://farnostkraslice.estranky.cz — round1: http 404, round2: http 404, round3: http 404
 - http://www.habry.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.chotebor.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.farnostmladavozice.cz/farnost/sebirov — round1: http 404, round2: http 404, round3: http 404
 - http://www.farnostchotoviny.cz — round1: dns, round2: dns, round3: dns
 - http://www.klaster.cz/farnosti/horni-stropnice — round1: http 404, round2: http 404, round3: http 404
 - http://www.bcb.cz/Katalog/Farnosti/CHELCICE — round1: http 404, round2: http 404, round3: http 404
+- http://domusmaria.cz/ — round1: dns, round2: dns, round3: dns
 - http://farnost.hrabova.net — round1: http 500, round2: http 500, round3: http 500
 - https://www.farnostostravahrusov.cz/ — round1: dns, round2: dns, round3: dns
 - http://www.farnost-zator.webnode.cz — round1: http 404, round2: http 404, round3: http 404
 - http://www.farnostkasejovice.cz — round1: dns, round2: dns, round3: dns
 - http://farnost.nezamyslice.cz — round1: http 404, round2: http 404, round3: http 404
 - http://farnosthutisko.cz — round1: http 404, round2: http 404, round3: http 404
-- http://vlcnov.farnost.cz — round1: http 500, round2: http 500, round3: http 500
 - http://farnostborsice.cz — round1: dns, round2: dns, round3: dns
 - http://farnost.dacice.cz — round1: dns, round2: dns, round3: dns
 - http://farnostostrivno.webnode.cz — round1: http 404, round2: http 404, round3: http 404
 - http://www.dolnocermenska.farnost.eu — round1: http 404, round2: http 404, round3: http 404
 - http://www.kfarnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.neratov.cz/o-nas/farnost — round1: http 404, round2: http 404, round3: http 404
-- http://www.petrini.cz/clanky/komunity/pisek/Mirotice_Radobytce — round1: http 404, round2: http 404, round3: http 404
-- http://www.klaster.cz/farnosti/dobra-voda — round1: http 404, round2: http 404, round3: http 404
-- http://www.petrini.cz/clanky/komunity/pisek/Putim — round1: http 404, round2: http 404, round3: http 404
+- https://farnostkorouhevsadek.webnode.cz — round1: http 410, round2: http 410, round3: http 410
 - http://www.pelhrimov.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.sedlice.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.farnostmladavozice.cz/farnost/smilovyhory — round1: http 404, round2: http 404, round3: http 404
@@ -51,13 +49,15 @@ Inconclusive (logged, kept): 261
 - http://farnost-mostyujablunkova.webnode.cz — round1: http 404, round2: http 404, round3: http 404
 - https://farnost-rychaltice.cz/index.html — round1: http 404, round2: http 404, round3: http 404
 - http://farnost-vapenna.cz/index.html — round1: dns, round2: dns, round3: dns
+- https://svjiribrusperk.webnode.cz/ — round1: http 410, round2: http 410, round3: http 410
 - http://www.svaty-benedikt.cz — round1: http 404, round2: http 404, round3: http 404
 - http://trinec.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://www.koberice.farnost.cz — round1: dns, round2: dns, round3: dns
 - http://farnostsady.wz.cz — round1: http 404, round2: http 404, round3: http 404
 - http://farnost-jakubovice.cz — round1: dns, round2: dns, round3: dns
-- http://farnost-olomouc-slavonin.cz — round1: dns, round2: dns, round3: dns
+- http://farnostbojkovice.cz — round1: http 404, round2: http 404, round3: http 404
 - http://farnostnovesady.cz — round1: http 502, round2: http 502, round3: http 502
+- http://farhustenovice-cz.webnode.cz — round1: http 410, round2: http 410, round3: http 410
 - http://farnostprerov.cz/mostenice — round1: http 404, round2: http 404, round3: http 404
 - http://krenov.websnadno.cz — round1: http 404, round2: http 404, round3: http 404
 - http://choryne.farnost.cz — round1: dns, round2: dns, round3: dns
@@ -68,15 +68,14 @@ Inconclusive (logged, kept): 261
 - http://www.rkfkostomlaty.unas.cz — round1: http 404, round2: http 404, round3: http 404
 
 ## Inconclusive (kept — timeout or ambiguous, never dropped on that alone)
-- http://www.augustiniani.cz — round1: timeout, round2: ok
 - https://farnostcvikov.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://www.trs-farnosti.cz — round1: timeout, round2: ok
 - http://www.farnoststodulky.cz/ — round1: http 403, round2: http 403, round3: http 403
+- http://www.srdcepane.cz — round1: timeout, round2: ok
 - http://mimon.farnost.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://farnostsluknov.cz — round1: http 403, round2: http 403, round3: http 403
-- http://www.saletini.cz — round1: timeout, round2: timeout, round3: ok
+- http://www.saletini.cz — round1: timeout, round2: ok
 - http://www.farnostmelnik.cz — round1: timeout, round2: ok
-- http://www.dekanstvimh.cz/ — round1: timeout, round2: ok
 - http://www.lhoteckafarnost.cz — round1: http 403, round2: http 403, round3: http 403
 - https://farnosthostivar.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostcakovice.cz — round1: http 403, round2: http 403, round3: http 403
@@ -84,18 +83,21 @@ Inconclusive (logged, kept): 261
 - http://kbely.farnost.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostporici.cz/index.php — round1: http 403, round2: http 403, round3: http 403
 - http://www.revnice.farnost.cz — round1: other, round2: other, round3: other
+- http://www.kosteluhonice.cz — round1: timeout, round2: timeout, round3: ok
 - http://www.svprokop-sazava.cz — round1: http 403, round2: http 403, round3: http 403
 - https://www.farnost-smecno.webnode.cz — round1: other, round2: other, round3: other
-- http://www.farnostbrod.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostbudyne.cz — round1: timeout, round2: timeout, round3: timeout
 - https://farnostjince.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farapribram.cz — round1: timeout, round2: timeout, round3: timeout
-- http://nymburk.farnost.cz — round1: http 403, round2: ok
+- http://www.farnostbenatky.cz — round1: timeout, round2: timeout, round3: ok
+- http://www.farnostvlasim.cz — round1: timeout, round2: timeout, round3: ok
 - http://www.farnostmcely.cz/ — round1: http 403, round2: http 403, round3: http 403
 - https://farnoststetsko.cz/ — round1: http 403, round2: http 403, round3: http 403
 - https://farnostlibochovice.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://farnosttanvald.cz/index.php — round1: http 403, round2: http 403, round3: http 403
 - http://www.arcidekanstvi-lbc.cz — round1: http 403, round2: http 403, round3: http 403
+- http://www.farnostprepere.estranky.cz/ — round1: timeout, round2: ok
+- http://www.farnostpoustevna.estranky.cz/ — round1: timeout, round2: ok
 - https://farnostvratislavice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.proboststvi-jh.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farpel.cz/ — round1: http 403, round2: http 403, round3: http 403
@@ -104,17 +106,15 @@ Inconclusive (logged, kept): 261
 - https://rokytnickefarnosti.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.rkfbreznice.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://prelaturakrumlov.cz/misto.php?id=734 — round1: http 403, round2: http 403, round3: http 403
+- http://www.farnosti-na-lipne.cz — round1: timeout, round2: ok
 - http://www.farnost-hnojnik.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnosthavirov.cz — round1: http 403, round2: http 403, round3: http 403
-- http://farnostostrov.cz — round1: http 429, round2: http 429, round3: http 429
-- http://farnostkraslice.estranky.cz — round1: timeout, round2: timeout, round3: timeout
 - http://www.svaty-mikulas.mozello.cz — round1: other, round2: other, round3: other
 - http://farnostvsechovice.cz — round1: http 403, round2: http 403, round3: http 403
+- http://farnost.valasskapolanka.cz — round1: other, round2: other, round3: other
 - http://farnostkromeriz.cz — round1: http 403, round2: http 403, round3: http 403
-- http://farnost-senice.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnosthradecna.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostbobrova.cz — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostluka.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnoststarec.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostmiroslav.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostvysokepopovice.cz — round1: http 403, round2: http 403, round3: http 403
@@ -129,13 +129,11 @@ Inconclusive (logged, kept): 261
 - http://www.farnostpribyslav.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.rkfvmyto.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostlipnice.cz — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostrychnov.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostrana.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostnm.cz — round1: http 403, round2: http 403, round3: http 403
-- http://www.ousteckefarnosti.cz — round1: dns, round2: timeout, round3: timeout
 - http://farnostjistebnice.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostsevetin.cz — round1: http 429, round2: http 429, round3: http 429
-- http://vimperk.farnost.cz — round1: http 403, round2: http 403, round3: timeout
+- http://vimperk.farnost.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.blatna.farnost.cz/ — round1: other, round2: other, round3: other
 - http://www.farnostprachatice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.dekanstvicb.cz — round1: http 403, round2: http 403, round3: http 403
@@ -148,44 +146,36 @@ Inconclusive (logged, kept): 261
 - http://www.farnosttesin.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostskorosice.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostzlatehory.cz — round1: http 429, round2: http 429, round3: http 429
-- http://farnost-starabela.cz — round1: timeout, round2: timeout, round3: ok
 - http://www.rkfhostalkovice.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostpribor.cz — round1: http 429, round2: http 429, round3: http 429
 - http://kostelberoun.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostfrydek.cz — round1: http 403, round2: http 403, round3: http 403
-- http://www.farnostbruntal.cz — round1: timeout, round2: ok
 - http://www.albel.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://farnostdobratice.cz/ — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostfulnek.cz — round1: timeout, round2: ok
 - http://www.farnostkozlovice.cz — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostpustkovec.cz — round1: timeout, round2: ok
-- http://fma.cz/pcs — round1: timeout, round2: ok
-- http://farnostplana.eu — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostcheb.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.rkfpz.mozello.cz — round1: other, round2: other, round3: other
-- http://farnost-sak.cz — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostbartolomej.cz — round1: timeout, round2: ok
+- http://www.farnostbartolomej.cz — round1: http 403, round2: ok
 - http://www.mariakulm.eu/cs — round1: http 429, round2: http 429, round3: http 429
 - http://farnostspaleneporici.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostbecovnadteplou.cz — round1: http 429, round2: http 429, round3: http 429
-- http://www.farnostrokycany.cz — round1: other, round2: other, round3: other
 - http://arcidekanstvi-nepomuk.cz — round1: http 403, round2: http 403, round3: http 403
+- http://farnost-sak.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostdomazlice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://rkfzabreh.cz — round1: http 403, round2: http 403, round3: http 403
-- http://farnostruda.cz — round1: http 403, round2: ok
 - http://farnostholesov.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostuh.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostzubri.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostzlin.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnosthornilhota.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnost-veseli.cz — round1: http 429, round2: http 429, round3: http 429
-- http://farnostlidecko.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostroznov.cz — round1: http 403, round2: http 403, round3: http 403
 - http://fapohorelice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostkelc.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostvizovice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostzeranovice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostzdounky.cz — round1: http 403, round2: http 403, round3: http 403
+- http://vlcnov.farnost.cz — round1: http 500, round2: http 403, round3: http 403
 - http://farnost-vbystrice.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostotrokovice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostmyslocovice.cz — round1: http 403, round2: http 403, round3: http 403
@@ -214,14 +204,16 @@ Inconclusive (logged, kept): 261
 - http://farnosttvarozna.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnosttesany.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostzeletava.cz — round1: http 429, round2: http 429, round3: http 429
-- http://brezi.farnost.cz — round1: http 403, round2: http 403, round3: http 403
+- http://brezi.farnost.cz — round1: http 403, round2: timeout, round3: http 403
 - http://farnostdrnovice.cz — round1: http 403, round2: http 403, round3: http 403
-- http://www.farnost-slatinany.cz — round1: http 429, round2: http 429, round3: http 429
+- http://www.farnostrychnov.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnostbojanov.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostsebranice.cz — round1: http 403, round2: http 403, round3: http 403
 - https://farnostnekor.cz — round1: http 403, round2: http 403, round3: http 403
-- http://www.farnispolecenstvi.cz — round1: http 429, round2: http 429, round3: http 429
+- http://www.farnispolecenstvi.cz — round1: timeout, round2: http 429, round3: http 429
+- http://www.ousteckefarnosti.cz — round1: timeout, round2: timeout, round3: timeout
 - http://www.farnosthb.cz — round1: http 429, round2: http 429, round3: http 429
+- http://www.farnost-slatinany.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.lovcice.eu — round1: other, round2: other, round3: other
 - http://www.klasterkraliky.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnost.krouna.cz — round1: timeout, round2: timeout, round3: timeout
@@ -231,12 +223,16 @@ Inconclusive (logged, kept): 261
 - http://www.farnostvelhartice.cz — round1: http 403, round2: http 403, round3: http 403
 - https://www.prelaturakrumlov.cz/misto.php?id=728 — round1: http 403, round2: http 403, round3: http 403
 - http://chysky.klastermilevsko.cz/ — round1: http 429, round2: http 429, round3: http 429
+- http://www.petrini.cz/clanky/komunity/pisek/Mirotice_Radobytce — round1: timeout, round2: http 404, round3: http 404
+- http://www.klaster.cz/farnosti/dobra-voda — round1: timeout, round2: http 404, round3: http 404
 - http://www.farnostlisov.cz — round1: http 403, round2: http 403, round3: http 403
+- http://www.petrini.cz/clanky/komunity/pisek/Putim — round1: timeout, round2: http 404, round3: http 404
 - http://www.farnostprachatice.cz/ — round1: http 403, round2: http 403, round3: http 403
 - http://farnostlukavec.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://bernartice.klastermilevsko.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://farnostsuchevrbne.cz — round1: http 403, round2: http 403, round3: http 403
 - https://www.ktispromlade.cz/ — round1: http 403, round2: http 403, round3: http 403
+- http://www.rkfmilicin.estranky.cz — round1: timeout, round2: ok
 - http://www.proboststvi-jh.cz/novabystrice — round1: http 403, round2: http 403, round3: http 403
 - http://proboststvi-jh.cz/kunzak/index.php — round1: http 403, round2: http 403, round3: http 403
 - http://sepekov.klastermilevsko.cz/ — round1: http 429, round2: http 429, round3: http 429
@@ -252,6 +248,7 @@ Inconclusive (logged, kept): 261
 - http://farnostvresina.cz/ — round1: http 429, round2: http 429, round3: http 429
 - http://www.fnj.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.farnostoz.cz — round1: http 429, round2: http 429, round3: http 429
+- http://farnostmelc.cz/ — round1: timeout, round2: timeout, round3: timeout
 - http://www.farnostopava.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostsedliste.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.farnosthat.cz — round1: http 429, round2: http 429, round3: http 429
@@ -268,10 +265,12 @@ Inconclusive (logged, kept): 261
 - http://farnoststepankovice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://privoz.farnost.cz — round1: http 403, round2: http 403, round3: http 403
 - http://rkfarnostklenci.cz — round1: http 403, round2: http 403, round3: http 403
+- http://farnostplana.eu — round1: http 429, round2: http 429, round3: http 429
 - http://www.arcidekanstvi-nepomuk.cz/pradlo — round1: http 403, round2: http 403, round3: http 403
 - http://www.arcidekanstvi-nepomuk.cz/vrcen — round1: http 403, round2: http 403, round3: http 403
 - http://www.arcidekanstvi-nepomuk.cz/mysliv — round1: http 403, round2: http 403, round3: http 403
 - http://farnostmalenovice.cz — round1: http 403, round2: http 403, round3: http 403
+- http://antoninek.cz — round1: http 403, round2: ok
 - http://farnostvyskov.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostcervenavoda.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnost-francovalhota.cz — round1: timeout, round2: timeout, round3: timeout
@@ -280,6 +279,7 @@ Inconclusive (logged, kept): 261
 - http://farnostnapajedla.cz — round1: http 403, round2: http 403, round3: http 403
 - http://fapitin.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnost-laskov.cz — round1: http 403, round2: http 403, round3: http 403
+- http://farnostlidecko.cz — round1: http 403, round2: http 403, round3: http 403
 - http://farnostvelkytynec.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnosthluk.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.hostyn.cz — round1: http 403, round2: http 403, round3: http 403
@@ -321,10 +321,10 @@ Inconclusive (logged, kept): 261
 - http://farnosthorniujezd.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.zabrdovice.cz — round1: http 429, round2: http 429, round3: http 429
 - http://farnostsyrovice.cz — round1: http 429, round2: http 429, round3: http 429
+- http://www.farnostnikolcice.cz — round1: http 403, round2: http 403, round3: http 403
 - http://www.kapucini.cz — round1: http 429, round2: http 429, round3: http 429
 - http://www.kvetnov-quinau.cz/ — round1: http 429, round2: http 429, round3: http 429
 - www.facebook.com/otvksb/ — round1: other, round2: other, round3: other
-- http://farnostodolenavoda.cz — round1: timeout, round2: ok
 - www.kaplevelkadobra.webnode.cz — round1: other, round2: other, round3: other
 - https://www.farnostcbrod.cz — round1: http 403, round2: http 403, round3: http 403
 - http://milovice.farnost.cz — round1: http 403, round2: http 403, round3: http 403
