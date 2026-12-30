@@ -110,7 +110,7 @@ it('the late window closes: a read that never answers ends with one final deadli
   expect(onLate).toHaveBeenCalledTimes(1)
 })
 
-it('a late failure is passed on (the caller stops "locating…"), not logged twice', async () => {
+it('a late failure is passed on (the caller stops "locating…"), reported once', async () => {
   stubGeo((_ok, err) => {
     setTimeout(() => err({ code: 3 }), 15_000)
   })
@@ -119,7 +119,8 @@ it('a late failure is passed on (the caller stops "locating…"), not logged twi
   await vi.advanceTimersByTimeAsync(15_000)
   await p
   expect(onLate).toHaveBeenCalledWith({ coords: null, error: 'timeout' })
-  expect(track).not.toHaveBeenCalled()
+  expect(track).toHaveBeenCalledTimes(1)
+  expect(track).toHaveBeenCalledWith('key_action', expect.objectContaining({ action: 'geo_fail', reason: 'timeout' }))
 })
 
 it('the read itself waits longer than the UI deadline, so a slow fix has room to land', async () => {
@@ -168,21 +169,83 @@ it('a deadline that a late fix rescues logs no error', async () => {
   expect(logError).not.toHaveBeenCalled()
 })
 
-it('a deadline with no late fix logs geo_deadline once, when the window closes', async () => {
+// Telemetry 2026-12-30: every geo_deadline / geo_timeout visitor in 28 days either had
+// the list already (last known position) or was shown the town picker with guidance;
+// 18 of 20 then got a list. These are outcomes of the phone and the reader's choice, so
+// they go out as key_action geo_fail, not as `error` — the error rate is for our faults.
+const geoFail = (reason: string) =>
+  expect(track).toHaveBeenCalledWith('key_action', expect.objectContaining({ action: 'geo_fail', reason }))
+
+it('a deadline with no late fix reports geo_fail once, when the window closes — not an error', async () => {
   stubGeo(() => {})
   const p = getCurrentPosition({ deadlineMs: 10_000, lateWindowMs: 60_000, onLate: vi.fn() })
   await vi.advanceTimersByTimeAsync(10_000)
   await p
-  expect(logError).not.toHaveBeenCalled()
+  expect(track).not.toHaveBeenCalled()
   await vi.advanceTimersByTimeAsync(50_000)
-  expect(logError).toHaveBeenCalledTimes(1)
-  expect(logError).toHaveBeenCalledWith('geo_deadline', expect.objectContaining({ where: 'geolocation' }))
+  expect(track).toHaveBeenCalledTimes(1)
+  geoFail('deadline')
+  expect(logError).not.toHaveBeenCalled()
 })
 
-it('without a late window a deadline is logged at once (as before)', async () => {
+it('without a late window a deadline is reported at once', async () => {
   stubGeo(() => {})
   const p = getCurrentPosition({ deadlineMs: 10_000 })
   await vi.advanceTimersByTimeAsync(10_000)
   await p
-  expect(logError).toHaveBeenCalledWith('geo_deadline', expect.objectContaining({ where: 'geolocation' }))
+  geoFail('deadline')
+  expect(logError).not.toHaveBeenCalled()
+})
+
+it('a refused permission and a browser timeout are outcomes, not errors', async () => {
+  stubGeo((_ok, err) => err({ code: 1 }))
+  await getCurrentPosition()
+  geoFail('denied')
+  stubGeo((_ok, err) => err({ code: 3 }))
+  await getCurrentPosition()
+  geoFail('timeout')
+  expect(logError).not.toHaveBeenCalled()
+})
+
+// The native plugin rejects with a code (OS-PLUG-GLOC-00NN). iOS says "Location services
+// are not enabled." — no "disabled" in it, so services-off read as a timeout before.
+async function nativeRead(rejection: unknown) {
+  vi.useRealTimers()
+  vi.resetModules()
+  const perm = { location: 'granted', coarseLocation: 'granted' }
+  const Geolocation = {
+    checkPermissions: vi.fn(async () => perm),
+    requestPermissions: vi.fn(async () => perm),
+    getCurrentPosition: vi.fn(async () => {
+      throw rejection
+    }),
+  }
+  vi.doMock('./native', () => ({ isNative: true }))
+  vi.doMock('@capacitor/geolocation', () => ({ Geolocation }))
+  vi.doMock('../analytics', () => ({ logError, track }))
+  try {
+    const geo = await import('./geo')
+    return await geo.getCurrentPosition()
+  } finally {
+    vi.doUnmock('./native')
+    vi.doUnmock('@capacitor/geolocation')
+    vi.resetModules()
+  }
+}
+
+it('native: location services off (iOS and Android wording) → unavailable', async () => {
+  const off = { code: 'OS-PLUG-GLOC-0007', message: 'Location services are not enabled.' }
+  await expect(nativeRead(off)).resolves.toEqual({ coords: null, error: 'unavailable' })
+  const both = { code: 'OS-PLUG-GLOC-0017', message: 'Unable to retrieve location because device has both Network and Location turned off.' }
+  await expect(nativeRead(both)).resolves.toEqual({ coords: null, error: 'unavailable' })
+  expect(logError).not.toHaveBeenCalled()
+})
+
+it('native: the plugin timing out is an outcome; a plugin fault stays an error', async () => {
+  const slow = { code: 'OS-PLUG-GLOC-0010', message: 'Could not obtain location in time.' }
+  await expect(nativeRead(slow)).resolves.toEqual({ coords: null, error: 'timeout' })
+  expect(logError).not.toHaveBeenCalled()
+  const fault = { code: 'OS-PLUG-GLOC-0015', message: 'Google Play Services error.' }
+  await expect(nativeRead(fault)).resolves.toEqual({ coords: null, error: 'timeout' })
+  expect(logError).toHaveBeenCalledWith(fault, expect.objectContaining({ where: 'geolocation', code: 'OS-PLUG-GLOC-0015' }))
 })

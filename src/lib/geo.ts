@@ -71,16 +71,18 @@ export async function getCurrentPosition(
   })
   const result = await Promise.race([deadline, reading])
   clearTimeout(deadlineTimer) // no-op if deadline already fired; avoids dangling timer
-  // fire-and-forget telemetry: which failure class do real devices hit?
-  const report = (error: GeoFailure) => {
+  // fire-and-forget telemetry: which failure class do real devices hit? These are
+  // outcomes (a refused prompt, no fix indoors), each with its own guidance on
+  // screen — a key_action, not an `error`. Plugin faults are logged in read().
+  const report = (reason: GeoFailure) => {
     try {
-      logError(`geo_${error}`, { where: 'geolocation', native: isNative })
+      track('key_action', { action: 'geo_fail', reason, native: isNative })
     } catch {
       /* analytics unavailable — never break the flow */
     }
   }
   // A deadline with a late window open is not a failure yet: every native
-  // geo_deadline in Nov 2026 was rescued by the late fix (9 of 9 visitors got
+  // deadline in Nov 2026 was rescued by the late fix (9 of 9 visitors got
   // their list). It's reported only if the window closes empty (settle below).
   if (result.error && !(timedOut && opts.onLate)) report(result.error)
   if (timedOut && opts.onLate) {
@@ -114,6 +116,19 @@ export async function getCurrentPosition(
   return result
 }
 
+/** @capacitor/geolocation rejection codes (iOS GeolocationError.swift, Android
+ * GeolocationErrors.kt) that are outcomes, not faults. iOS words services-off as
+ * "Location services are not enabled." — matching on "disabled" missed it. */
+const PLUGIN_FAILURES: Record<string, GeoFailure> = {
+  'OS-PLUG-GLOC-0002': 'timeout', // position unavailable: no fix
+  'OS-PLUG-GLOC-0003': 'denied',
+  'OS-PLUG-GLOC-0007': 'unavailable', // location services off
+  'OS-PLUG-GLOC-0008': 'denied', // restricted (parental controls, MDM)
+  'OS-PLUG-GLOC-0009': 'unavailable', // Android: declined to turn location on
+  'OS-PLUG-GLOC-0010': 'timeout',
+  'OS-PLUG-GLOC-0017': 'unavailable', // Android: network and location both off
+}
+
 async function read(
   opts: { timeout?: number; maximumAge?: number } = {},
 ): Promise<GeoResult> {
@@ -136,9 +151,17 @@ async function read(
       })
       return { coords: { lat: pos.coords.latitude, lng: pos.coords.longitude } }
     } catch (e) {
-      // CoreLocation throws "location disabled" when OS services are off
-      const msg = String((e as Error)?.message ?? e).toLowerCase()
-      return { coords: null, error: msg.includes('disabled') ? 'unavailable' : 'timeout' }
+      const code = String((e as { code?: unknown })?.code ?? '')
+      const failure = PLUGIN_FAILURES[code]
+      if (failure) return { coords: null, error: failure }
+      // anything else is the plugin failing, not the phone: a real error. The
+      // reader still gets the no-fix guidance and the town picker.
+      try {
+        logError(e, { where: 'geolocation', native: true, code })
+      } catch {
+        /* analytics unavailable */
+      }
+      return { coords: null, error: 'timeout' }
     }
   }
 
